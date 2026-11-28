@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F068606A31F
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 14:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0AB606A31C
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 14:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=0dq4+fXy
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=NA0+Do1i
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id BC28684625
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 15:34:42 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id B93C980E26
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 15:35:13 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1795876482;
- b=DGJMCYvtlTnYvWMsCSL0vDOkBm9IJ+IrC7ktaEZquy/2+pMfNxnQ2GsAO13l4AWZ5WTSC
- g/cN5ty/TkN6JjPzfEgezi9VaPt5UDHU45Smq9/zaFBsWCNHIcIH5CbJEpHLZ6qiiMZ08zx
- gkm8qHbRwf3As2MWTOsK+4PI6bUOTrE=
+ t=1795876513;
+ b=31OQcUICAzbmwu2esQiM3aY6CDdgVCQcL9LLNkARoPbm7PdQvHwda8YH1EFznFjLl4yGG
+ Tg8UAHqu4hJDw1/si0iMO+feZRGmCBcaqI0rGMklyRFCqzGDSwgiWNG1kK2MjuDK2mj/R3V
+ ADfhB4dsuA2NUx8S20VCd51Mg8FF3zU=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1795876482; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1795876513; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=YT1TywGy0bOKULF2n+jtEke/bSZwU26YuSfNMV1vYUA=;
- b=G1dtOtvxUX6rIvFVymUcu5oO7AkkBrQAvjD57P3xdo6uRUxWmjAt8E32VDBrLRAaXSi5P
- PB0w2ySWQzSO39AjFi9TxlfPsGLDih9+qTwiCUchcovByja7tg5cszm+OFOBmMc19THQxBt
- bMpKx7TsCbmTmGZvhYFyzE8tIvyo2aU=
+ list-archive; bh=gSG5Xr3dohAtMlgmvEouPSgyd+vgNwmjsTkdH+Ue1WU=;
+ b=f2FDPk+nU5VjdvcvSWzCVIG6yY4Dwf+hl68zjhZC306uKF7z852WcvdQTzwgqtZNyjJzo
+ js+BmemURqVHqAaR69HiN+CxSRFbBZJjp6hVbl//gyq5pBtrG5DRPuZcjJwTxkxdMr1JfTm
+ dYH8I5XlolsoCYl9t3FzEzIAw1sO4dY=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=narfation.org;
  arc=pass;
@@ -32,65 +32,66 @@ ARC-Authentication-Results: i=2; open-mesh.org;
 Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
-Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 3734984184
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 15:32:51 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795876381;
-	b=in8xPRH994ptp4HauRGwTAYqNkshypSUgpMZFfylbU8rqaGM3emA1bC2qLdRZmJsKXRxOe
-	19tKtrW4tyfEmo37v9gQK8/UAL88Ej2jpjfio7ffBKc7z2kkm95lL4tD3kK/X1y343yA2f
-	ewKiHKroN3cD+MuXEbnGKBrWjr1V+6M=
+Received: from dvalin.narfation.org (dvalin.narfation.org
+ [IPv6:2a00:17d8:100::8b1])
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 25A4384134
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 15:33:05 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795876395;
+	b=1ovpiKDAIB9hkHX69wdPtHEG6+ThUH5eFEc+zKZxF0DKqBSo9zGJIu4h9+WHwqyyf1itS6
+	xGRkAdao/Oh5BVZxH7Muz3NRalNV23+vjNnnAxx4FoR2FQ6ge4YDEeM9ECPWshh9kGM+Zf
+	IIxS5alsSfH+75vmoVM1O4hwcHTWXVo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1795876381;
+	s=20121; t=1795876395;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YT1TywGy0bOKULF2n+jtEke/bSZwU26YuSfNMV1vYUA=;
-	b=UI+drec0FYZaSsf6nnzDoDKtouxs+pnWtOa5s2HLByXpy3Vn04/9zjov7hip+qzdJtwrw9
-	JdIee7Y0woFEbyl7lzxXpH4kQ0wYTNw4tjpJhdhb7HygpZKPbWuHjonD6J/y4vgpnG+B2S
-	NyvE4gKUPLmt/JtVzSPoirzmtWkJOSU=
+	bh=gSG5Xr3dohAtMlgmvEouPSgyd+vgNwmjsTkdH+Ue1WU=;
+	b=pXqbpMdnLppNnYvwu0dRAdp4oV7wYUw3OlVcCLi/gp1bU2MDuJFXUL5uIxecFDxnK+tr4m
+	p9Nq9HCQWaIa3lkmqWgN5RiTcIGGZa5cDxgMSET936/15jQNVUeEUNXt1iixyIrdX42x7w
+	hUx+yy1Jn8MNGoqP6NBXz9oj3P4/oVU=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=narfation.org header.s=20121 header.b=0dq4+fXy;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=NA0+Do1i;
 	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
- 213.160.73.56 as permitted sender) smtp.mailfrom=sven@narfation.org;
+ 2a00:17d8:100::8b1 as permitted sender) smtp.mailfrom=sven@narfation.org;
 	dmarc=pass (policy=none) header.from=narfation.org
-Received: by dvalin.narfation.org (Postfix) id 9FC2220581;
-	Sat, 28 Nov 2026 14:32:50 +0000 (UTC)
+Received: by dvalin.narfation.org (Postfix) id 1392F1FEB6;
+	Sat, 28 Nov 2026 14:33:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1795876370;
+	s=20121; t=1795876384;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=YT1TywGy0bOKULF2n+jtEke/bSZwU26YuSfNMV1vYUA=;
-	b=0dq4+fXy2VixVB1DamZ6s3CpHtY4Hl/+GyOGK2aocoNolMNIKu+2R3aAbHzLO8B6LjKP4T
-	/NipqaVHLOCpVBkXnGzjn3QIncbBAKXcUwZIhvfwenRUscE4WDnOesPCu6g4utvJ8JKtMN
-	khtmwZnkIm4kXRDLaUYCeRZkVdoVLik=
+	bh=gSG5Xr3dohAtMlgmvEouPSgyd+vgNwmjsTkdH+Ue1WU=;
+	b=NA0+Do1iTsHEDLx81YNJtctuv7eWgzMEViK6+NBN4TMfBKfCNJkT/BY9lVTTP90MGoURD1
+	j9Rzw9ahZGFIs4my9mZ51N0Fal8odl1REDutUgICe+r8T1WtX9RqE/vl7r+zXr6c2Fh5vu
+	3leMDgARdNwUSbrWq/3rHmsqgGKVpZo=
 From: Sven Eckelmann <sven@narfation.org>
-Date: Sat, 28 Nov 2026 15:32:38 +0100
-Subject: [PATCH batadv 3/9] batman-adv: correct kernel-doc of function
- parameters
+Date: Sat, 28 Nov 2026 15:32:39 +0100
+Subject: [PATCH batadv 4/9] batman-adv: correct function descriptions in
+ kernel-doc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-kdoc-further-cleanups-v1-3-625367a19853@narfation.org>
+Message-Id: <20261128-kdoc-further-cleanups-v1-4-625367a19853@narfation.org>
 References: <20261128-kdoc-further-cleanups-v1-0-625367a19853@narfation.org>
 In-Reply-To: <20261128-kdoc-further-cleanups-v1-0-625367a19853@narfation.org>
 To: b.a.t.m.a.n@lists.open-mesh.org
 Cc: Sven Eckelmann <sven@narfation.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14960; i=sven@narfation.org;
- h=from:subject:message-id; bh=WOPn2HX/0ora/tlZc2AgO75YTMckOk/mQqkA56OD4Uw=;
- b=owGbwMvMwCXmy1+ufVnk62nG02pJDNlcz1h7fs26I3dxr8Gq7j28Sm3yO2Zr+mfvjZ9UsHYZh
- +5K/gL5jlIWBjEuBlkxRZY9V/LPb2Z/K/952sejMHNYmUCGMHBxCsBEtpYyMuySCLYTD7a5xnxp
- qqpUlFjPN9F3728dsWP80OJaN+n8OklGhrPveZYFTv9w+77cHEHXnN+ZM9brWLb3xN6WmhFzPCo
- nkx8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14683; i=sven@narfation.org;
+ h=from:subject:message-id; bh=Pjjl97IUFA6TDKdX8qpSdI8yWqY31Oa3wJfkNaDzePo=;
+ b=owGbwMvMwCXmy1+ufVnk62nG02pJDNlcz1iF3aq+6p26kvJjtafQ69Nt9/dona1IzPsc0LPA6
+ pT9xCkKHaUsDGJcDLJiiix7ruSf38z+Vv7ztI9HYeawMoEMYeDiFICJFDUy/DPQifpfwBib3y3M
+ urpASOr63ps7TY5U3k9qlI49v1Z3wl5GhreZN2//CVr5+XGSNe/Wlpt6a67F7q9w+V/9zzsxcKV
+ hKQMA
 X-Developer-Key: i=sven@narfation.org; a=openpgp;
  fpr=522D7163831C73A635D12FE5EC371482956781AF
-Message-ID-Hash: DG53JOMNL6H3VDSK3A6MKPJRS4542K4Q
-X-Message-ID-Hash: DG53JOMNL6H3VDSK3A6MKPJRS4542K4Q
+Message-ID-Hash: S743XYHSC2XSRIVXFLEEAMNPMHVNWRRR
+X-Message-ID-Hash: S743XYHSC2XSRIVXFLEEAMNPMHVNWRRR
 X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -104,7 +105,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/DG53JOMNL6H3VDSK3A6MKPJRS4542K4Q/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/S743XYHSC2XSRIVXFLEEAMNPMHVNWRRR/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -118,307 +119,325 @@ X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some parameter descriptions don't match the code. They were copied from
-similar functions or not updated when the code changed. Correct them,
-e.g.:
+Some function summaries and descriptions no longer match the code.
+Correct them, e.g.:
 
-* Swapped backbone and claim address in batadv_handle_claim().
-* Inverted meaning of @is_unsnoopable.
-* @best, which marks the best neighbour and not the best originator.
-* @tvlv_value of handlers which don't receive gateway data.
+* TT global functions which were described as TT local functions.
+* Functions which were described as worker but are only called by one.
+* Descriptions of parameters and behavior which no longer exist, like in
+  batadv_send_skb_packet() and batadv_forw_packet_bcasts_left().
+* Stale names of functions and struct members.
+
+Also drop the descriptions of the tp_meter lookup functions which only
+repeat the "Return:" section.
 
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 ---
- net/batman-adv/bat_iv_ogm.c            |  2 +-
- net/batman-adv/bat_v.c                 |  2 +-
- net/batman-adv/bridge_loop_avoidance.c | 10 +++++-----
- net/batman-adv/distributed-arp-table.c |  9 +++++----
- net/batman-adv/mesh-interface.c        |  2 +-
- net/batman-adv/multicast.c             |  6 +++---
- net/batman-adv/multicast_forw.c        |  2 +-
- net/batman-adv/originator.c            |  2 +-
- net/batman-adv/routing.c               |  2 +-
- net/batman-adv/send.c                  |  2 +-
- net/batman-adv/translation-table.c     | 12 ++++++------
- net/batman-adv/tvlv.c                  |  2 +-
- 12 files changed, 27 insertions(+), 26 deletions(-)
+ net/batman-adv/bat_iv_ogm.c            | 12 +++++++-----
+ net/batman-adv/bat_v.c                 |  3 +--
+ net/batman-adv/bat_v_elp.c             |  4 ++--
+ net/batman-adv/bat_v_ogm.c             |  2 +-
+ net/batman-adv/distributed-arp-table.c |  4 ++--
+ net/batman-adv/fragmentation.c         |  4 ++--
+ net/batman-adv/hard-interface.c        | 10 +++++-----
+ net/batman-adv/multicast_forw.c        |  4 +---
+ net/batman-adv/send.c                  | 16 +++-------------
+ net/batman-adv/tp_meter.c              | 13 +------------
+ net/batman-adv/translation-table.c     | 13 ++++++-------
+ 11 files changed, 31 insertions(+), 54 deletions(-)
 
 diff --git a/net/batman-adv/bat_iv_ogm.c b/net/batman-adv/bat_iv_ogm.c
-index 7f64ce72..5c163f61 100644
+index 5c163f61..dde91e8f 100644
 --- a/net/batman-adv/bat_iv_ogm.c
 +++ b/net/batman-adv/bat_iv_ogm.c
-@@ -2035,7 +2035,7 @@ batadv_iv_ogm_neigh_get_tq_avg(struct batadv_neigh_node *neigh_node,
-  * @if_outgoing: Limit dump to entries with this outgoing interface
-  * @orig_node: Originator to dump
-  * @neigh_node: Single hops neighbour
-- * @best: Is the best originator
-+ * @best: Is the best neighbour
+@@ -792,7 +792,8 @@ static bool batadv_iv_ogm_queue_add(struct batadv_priv *bat_priv,
   *
-  * Return: Error code, or 0 on success
+  * Decrement the TTL, apply the hop penalty and queue the OGM for
+  * retransmission. OGMs that do not arrive over the best next hop are only
+- * forwarded for link-quality measurement reasons (and marked accordingly).
++ * forwarded (and marked accordingly) when they come from a single hop
++ * neighbour, for link-quality measurement reasons.
   */
-diff --git a/net/batman-adv/bat_v.c b/net/batman-adv/bat_v.c
-index 8de71a2c..6a2ae751 100644
---- a/net/batman-adv/bat_v.c
-+++ b/net/batman-adv/bat_v.c
-@@ -291,7 +291,7 @@ batadv_v_neigh_dump(struct sk_buff *msg, struct netlink_callback *cb,
-  * @if_outgoing: Limit dump to entries with this outgoing interface
-  * @orig_node: Originator to dump
-  * @neigh_node: Single hops neighbour
-- * @best: Is the best originator
-+ * @best: Is the best neighbour
+ static void batadv_iv_ogm_forward(struct batadv_orig_node *orig_node,
+ 				  const struct ethhdr *ethhdr,
+@@ -1892,8 +1893,9 @@ static void batadv_iv_ogm_process(const struct sk_buff *skb, int ogm_offset,
+  *  queued forward packet
+  * @work: work item embedded in the forward packet
   *
-  * Return: Error code, or 0 on success
+- * Emit the queued OGM forward packet and, for own primary-interface packets,
+- * schedule the next periodic OGM. The forward packet is freed afterwards.
++ * Emit the queued OGM forward packet and, for an own OGM sent on its
++ * originating interface, schedule the next periodic OGM. The forward packet is
++ * freed afterwards.
   */
-diff --git a/net/batman-adv/bridge_loop_avoidance.c b/net/batman-adv/bridge_loop_avoidance.c
-index cbf448dc..2d05c5b9 100644
---- a/net/batman-adv/bridge_loop_avoidance.c
-+++ b/net/batman-adv/bridge_loop_avoidance.c
-@@ -581,7 +581,7 @@ batadv_bla_update_own_backbone_gw(struct batadv_priv *bat_priv,
- /**
-  * batadv_bla_answer_request() - answer a bla request by sending own claims
-  * @bat_priv: the bat priv with all the mesh interface information
-- * @primary_if: interface where the request came on
-+ * @primary_if: the selected primary interface
-  * @vid: the vid where the request came on
-  *
-  * Repeat all of our own claims, and finally send an ANNOUNCE frame
-@@ -974,8 +974,8 @@ static bool batadv_handle_unclaim(struct batadv_priv *bat_priv,
-  * batadv_handle_claim() - check for CLAIM frame
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @primary_if: the primary hard interface of this batman mesh interface
-- * @backbone_addr: originator address of the backbone (Ethernet Source)
-- * @claim_addr: client mac address to be claimed (ARP sender HW MAC)
-+ * @backbone_addr: originator address of the backbone (ARP sender HW MAC)
-+ * @claim_addr: client mac address to be claimed (Ethernet Source)
-  * @vid: the VLAN ID of the frame
-  *
-  * Return: true if handled
-@@ -1834,7 +1834,7 @@ bool batadv_bla_is_backbone_gw_orig(struct batadv_priv *bat_priv,
-  * batadv_bla_is_backbone_gw() - check if originator is a backbone gw for a VLAN
-  * @skb: the frame to be checked
-  * @orig_node: the orig_node of the frame
-- * @hdr_size: maximum length of the frame
-+ * @hdr_size: size of the batman-adv header preceding the ethernet header
-  *
-  * Warning: This function may reallocate the skb data buffer via
-  * pskb_may_pull()/batadv_get_vid()/... Any pointer into the skb data (e.g.
-@@ -1899,7 +1899,7 @@ void batadv_bla_free(struct batadv_priv *bat_priv)
-  * batadv_bla_loopdetect_check() - check and handle a detected loop
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @skb: the packet to check
-- * @primary_if: interface where the request came on
-+ * @primary_if: the selected primary interface
-  * @vid: the VLAN ID of the frame
-  *
-  * Checks if this packet is a loop detect frame which has been sent by us,
-diff --git a/net/batman-adv/distributed-arp-table.c b/net/batman-adv/distributed-arp-table.c
-index 96c62d29..82f20bcd 100644
---- a/net/batman-adv/distributed-arp-table.c
-+++ b/net/batman-adv/distributed-arp-table.c
-@@ -217,7 +217,7 @@ static bool batadv_dat_to_purge(struct batadv_dat_entry *dat_entry)
-  * @to_purge: function in charge to decide whether an entry has to be purged or
-  *	      not. This function takes the dat_entry as argument and has to
-  *	      returns a boolean value: true is the entry has to be deleted,
-- *	      false otherwise
-+ *	      false otherwise. NULL deletes all entries
-  *
-  * Loops over each entry in the DAT local storage and deletes it if and only if
-  * the to_purge function passed as argument returns true.
-@@ -581,7 +581,7 @@ static void batadv_dbg_arp(struct batadv_priv *bat_priv, struct sk_buff *skb,
-  * @max: current round max address
-  * @last_max: address of the last selected candidate
-  * @candidate: orig_node under evaluation
-- * @max_orig_node: last selected candidate
-+ * @max_orig_node: current round max candidate
-  *
-  * Return: true if the node has been elected as next candidate or false
-  * otherwise.
-@@ -857,7 +857,7 @@ void batadv_dat_status_update(struct net_device *net_dev)
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @orig: the orig_node of the ogm
-  * @flags: flags indicating the tvlv state (see batadv_tvlv_handler_flags)
-- * @tvlv_value: tvlv buffer containing the gateway data
-+ * @tvlv_value: tvlv buffer (unused, the dat container is empty)
-  * @tvlv_value_len: tvlv buffer length
-  */
- static void batadv_dat_tvlv_ogm_handler_v1(struct batadv_priv *bat_priv,
-@@ -1152,7 +1152,8 @@ static u16 batadv_arp_get_type(struct batadv_priv *bat_priv,
- /**
-  * batadv_dat_get_vid() - extract the VLAN identifier from skb if any
-  * @skb: the buffer containing the packet to extract the VID from
-- * @hdr_size: the size of the batman-adv header encapsulating the packet
-+ * @hdr_size: the size of the batman-adv header encapsulating the packet,
-+ *  increased by VLAN_HLEN if the packet is vlan tagged
-  *
-  * The caller must ensure that at least @hdr_size + ETH_HLEN bytes are
-  * accessible after skb->data.
-diff --git a/net/batman-adv/mesh-interface.c b/net/batman-adv/mesh-interface.c
-index 90c30453..f2197748 100644
---- a/net/batman-adv/mesh-interface.c
-+++ b/net/batman-adv/mesh-interface.c
-@@ -1094,7 +1094,7 @@ static void batadv_meshif_free(struct net_device *dev)
+ static void batadv_iv_send_outstanding_bat_ogm_packet(struct work_struct *work)
+ {
+@@ -2466,8 +2468,8 @@ batadv_iv_ogm_neigh_is_sob(struct batadv_neigh_node *candidate,
+ }
  
  /**
-  * batadv_meshif_init_early() - early stage initialization of mesh interface
-- * @dev: registered network device to modify
-+ * @dev: network device to modify
+- * batadv_iv_iface_enabled() - notification handler for activated interfaces
+- * @hard_iface: interface that was just activated
++ * batadv_iv_iface_enabled() - notification handler for enabled interfaces
++ * @hard_iface: interface that was just enabled
+  *
+  * Set up the per-interface reschedule work and start sending periodic OGMs.
   */
- static void batadv_meshif_init_early(struct net_device *dev)
- {
-diff --git a/net/batman-adv/multicast.c b/net/batman-adv/multicast.c
-index 2656f88f..147bb39b 100644
---- a/net/batman-adv/multicast.c
-+++ b/net/batman-adv/multicast.c
-@@ -993,7 +993,7 @@ static bool batadv_mcast_is_report_ipv4(struct sk_buff *skb)
-  *  potential
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @skb: the IPv4 packet to check
-- * @is_unsnoopable: stores whether the destination is snoopable
-+ * @is_unsnoopable: stores whether the destination is unsnoopable
-  * @is_routable: stores ETH_P_IP when destination is routable
-  *
-  * Checks whether the given IPv4 packet has the potential to be forwarded with a
-@@ -1061,7 +1061,7 @@ static bool batadv_mcast_is_report_ipv6(struct sk_buff *skb)
-  *  potential
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @skb: the IPv6 packet to check
-- * @is_unsnoopable: stores whether the destination is snoopable
-+ * @is_unsnoopable: stores whether the destination is unsnoopable
-  * @is_routable: stores ETH_P_IPV6 when destination is routable
-  *
-  * Checks whether the given IPv6 packet has the potential to be forwarded with a
-@@ -1103,7 +1103,7 @@ static int batadv_mcast_forw_mode_check_ipv6(struct batadv_priv *bat_priv,
-  * batadv_mcast_forw_mode_check() - check for optimized forwarding potential
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @skb: the multicast frame to check
-- * @is_unsnoopable: stores whether the destination is snoopable
-+ * @is_unsnoopable: stores whether the destination is unsnoopable
-  * @is_routable: stores the protocol (ETH_P_IP or ETH_P_IPV6) if the destination
-  *  is routable
-  *
-diff --git a/net/batman-adv/multicast_forw.c b/net/batman-adv/multicast_forw.c
-index be5eac9e..cce47391 100644
---- a/net/batman-adv/multicast_forw.c
-+++ b/net/batman-adv/multicast_forw.c
-@@ -1175,7 +1175,7 @@ bool batadv_mcast_forw_push(struct batadv_priv *bat_priv, struct sk_buff *skb,
+diff --git a/net/batman-adv/bat_v.c b/net/batman-adv/bat_v.c
+index 6a2ae751..0e89a6a9 100644
+--- a/net/batman-adv/bat_v.c
++++ b/net/batman-adv/bat_v.c
+@@ -234,8 +234,7 @@ batadv_v_neigh_dump_hardif(struct sk_buff *msg, u32 portid, u32 seq,
+ }
+ 
  /**
-  * batadv_mcast_forw_mcsend() - send a self prepared batman-adv multicast packet
-  * @bat_priv: the bat priv with all the mesh interface information
-- * @skb: the multicast packet to encapsulate and send
-+ * @skb: the multicast packet to send
-  *
-  * Transmits a batman-adv multicast packet that was locally prepared and
-  * consumes/frees it.
-diff --git a/net/batman-adv/originator.c b/net/batman-adv/originator.c
-index 8f4c0553..3e43c218 100644
---- a/net/batman-adv/originator.c
-+++ b/net/batman-adv/originator.c
-@@ -1028,7 +1028,7 @@ struct batadv_orig_node *batadv_orig_node_new(struct batadv_priv *bat_priv,
+- * batadv_v_neigh_dump() - Dump the neighbours of a hard interface  into a
+- *  message
++ * batadv_v_neigh_dump() - Dump the neighbours into a message
+  * @msg: Netlink message to dump into
+  * @cb: Control block containing additional options
+  * @bat_priv: The bat priv with all the mesh interface information
+diff --git a/net/batman-adv/bat_v_elp.c b/net/batman-adv/bat_v_elp.c
+index 8b83b077..1ff0aa82 100644
+--- a/net/batman-adv/bat_v_elp.c
++++ b/net/batman-adv/bat_v_elp.c
+@@ -198,8 +198,8 @@ static bool batadv_v_elp_get_throughput(struct batadv_hardif_neigh_node *neigh,
+ }
+ 
  /**
-  * batadv_purge_neigh_ifinfo() - purge obsolete ifinfo entries from neighbor
-  * @bat_priv: the bat priv with all the mesh interface information
-- * @neigh: orig node which is to be checked
-+ * @neigh: neighbor which is to be checked
+- * batadv_v_elp_throughput_metric_update() - worker updating the throughput
+- *  metric of a single hop neighbour
++ * batadv_v_elp_throughput_metric_update() - update the throughput metric of a
++ *  single hop neighbour
+  * @neigh: the neighbour to probe
   */
  static void
- batadv_purge_neigh_ifinfo(struct batadv_priv *bat_priv,
-diff --git a/net/batman-adv/routing.c b/net/batman-adv/routing.c
-index 821fb5ad..ad081d88 100644
---- a/net/batman-adv/routing.c
-+++ b/net/batman-adv/routing.c
-@@ -1001,7 +1001,7 @@ static bool batadv_check_unicast_ttvn(struct batadv_priv *bat_priv,
+diff --git a/net/batman-adv/bat_v_ogm.c b/net/batman-adv/bat_v_ogm.c
+index 108bb144..87e0a24a 100644
+--- a/net/batman-adv/bat_v_ogm.c
++++ b/net/batman-adv/bat_v_ogm.c
+@@ -268,7 +268,7 @@ static void batadv_v_ogm_queue_on_if(struct sk_buff *skb,
+ }
+ 
  /**
-  * batadv_recv_unhandled_unicast_packet() - receive and process packets which
-  *	are in the unicast number space but not yet known to the implementation
-- * @skb: unicast tvlv packet to process
-+ * @skb: unicast packet to process
-  * @recv_if: pointer to interface this packet was received on
+- * batadv_v_ogm_send_meshif() - periodic worker broadcasting the own OGM
++ * batadv_v_ogm_send_meshif() - broadcast the own OGM
+  * @bat_priv: the bat priv with all the mesh interface information
+  */
+ static void batadv_v_ogm_send_meshif(struct batadv_priv *bat_priv)
+diff --git a/net/batman-adv/distributed-arp-table.c b/net/batman-adv/distributed-arp-table.c
+index 82f20bcd..d46765d6 100644
+--- a/net/batman-adv/distributed-arp-table.c
++++ b/net/batman-adv/distributed-arp-table.c
+@@ -748,8 +748,8 @@ batadv_dat_select_candidates(struct batadv_priv *bat_priv, __be32 ip_dst,
+  * @vid: VLAN identifier
+  * @packet_subtype: unicast4addr packet subtype to use
   *
-  * Return: NET_RX_SUCCESS on success or NET_RX_DROP in case of failure
+- * This function copies the skb with pskb_copy() and is sent as a unicast packet
+- * to each of the selected candidates.
++ * This function copies the skb with pskb_copy_for_clone() and is sent as a
++ * unicast packet to each of the selected candidates.
+  *
+  * Return: true if the packet is sent to at least one candidate, false
+  * otherwise.
+diff --git a/net/batman-adv/fragmentation.c b/net/batman-adv/fragmentation.c
+index 1224155b..9a529694 100644
+--- a/net/batman-adv/fragmentation.c
++++ b/net/batman-adv/fragmentation.c
+@@ -470,8 +470,8 @@ int batadv_frag_skb_fwd(struct batadv_priv *bat_priv, struct sk_buff *skb,
+  * @frag_head: header to use in new fragment
+  * @fragment_size: size of new fragment
+  *
+- * Split the passed skb into two fragments: A new one with size matching the
+- * passed mtu and the old one with the rest. The new skb contains data from the
++ * Split the passed skb into two fragments: A new one with @fragment_size bytes
++ * of payload and the old one with the rest. The new skb contains data from the
+  * tail of the old skb.
+  *
+  * Return: the new fragment, NULL on error.
+diff --git a/net/batman-adv/hard-interface.c b/net/batman-adv/hard-interface.c
+index 20100727..f9e4bbe7 100644
+--- a/net/batman-adv/hard-interface.c
++++ b/net/batman-adv/hard-interface.c
+@@ -724,13 +724,13 @@ void batadv_update_min_mtu(struct net_device *mesh_iface)
+ }
+ 
+ /**
+- * batadv_hardif_activate_interface() - move a hard interface to the active
+- *  state
++ * batadv_hardif_activate_interface() - start activation of a hard interface
+  * @hard_iface: the interface that has come up
+  *
+- * Activate an interface, select it as the primary interface if no
+- * primary is currently active and invoke the algorithm-specific
+- * activate hook.
++ * Move an inactive interface to BATADV_IF_TO_BE_ACTIVATED, select it as the
++ * primary interface if no primary is currently active and invoke the
++ * algorithm-specific activate hook. The routing algorithm then moves it to
++ * BATADV_IF_ACTIVE.
+  */
+ static void
+ batadv_hardif_activate_interface(struct batadv_hard_iface *hard_iface)
+diff --git a/net/batman-adv/multicast_forw.c b/net/batman-adv/multicast_forw.c
+index cce47391..6c05b367 100644
+--- a/net/batman-adv/multicast_forw.c
++++ b/net/batman-adv/multicast_forw.c
+@@ -610,8 +610,6 @@ batadv_mcast_forw_push_tvlvs(struct batadv_priv *bat_priv, struct sk_buff *skb,
+  * Pushes a batman-adv multicast packet header onto the given skb and sets
+  * the provided total TVLV length value in it.
+  *
+- * Caller needs to ensure enough skb headroom is available.
+- *
+  * Return: -ENOMEM if there is not enough skb headroom available. Otherwise, on
+  * success 0.
+  */
+@@ -817,7 +815,7 @@ batadv_mcast_forw_shrink_align_offset(unsigned int num_dests_old,
+  * by the reduced number of destinations in the multicast tracker TVLV. In
+  * particular this updates:
+  *
+- * The num_dest field of the multicast tracker TVLV.
++ * The num_dests field of the multicast tracker TVLV.
+  * The TVLV length field of the according generic TVLV header.
+  * The batman-adv multicast packet's total TVLV length field.
+  *
 diff --git a/net/batman-adv/send.c b/net/batman-adv/send.c
-index 72d01bfd..16e0111a 100644
+index 16e0111a..84fac90d 100644
 --- a/net/batman-adv/send.c
 +++ b/net/batman-adv/send.c
-@@ -43,7 +43,7 @@ static void batadv_send_outstanding_bcast_packet(struct work_struct *work);
- /**
-  * batadv_send_skb_packet() - send an already prepared packet
-  * @skb: the packet to send
-- * @hard_iface: the interface to use to send the broadcast packet
-+ * @hard_iface: the interface to use to send the packet
+@@ -46,11 +46,8 @@ static void batadv_send_outstanding_bcast_packet(struct work_struct *work);
+  * @hard_iface: the interface to use to send the packet
   * @dst_addr: the payload destination
   *
-  * Send out an already prepared packet to the given neighbor or broadcast it
+- * Send out an already prepared packet to the given neighbor or broadcast it
+- * using the specified interface. Either hard_iface or neigh_node must be not
+- * NULL.
+- * If neigh_node is NULL, then the packet is broadcasted using hard_iface,
+- * otherwise it is sent as unicast to the given neighbor.
++ * Send out an already prepared packet to @dst_addr using the specified
++ * interface.
+  *
+  * Regardless of the return value, the skb is consumed.
+  *
+@@ -437,7 +434,7 @@ int batadv_send_skb_via_tt_generic(struct batadv_priv *bat_priv,
+  * @vid: the vid to be used to search the translation table
+  *
+  * Look up the currently selected gateway. Wrap the given skb into a batman-adv
+- * unicast header and send this frame to this gateway node.
++ * unicast-4addr header and send this frame to this gateway node.
+  *
+  * The skb is always consumed by this function.
+  *
+@@ -1005,13 +1002,6 @@ void batadv_send_bcast_packet(struct batadv_priv *bat_priv,
+  * batadv_forw_packet_bcasts_left() - check if a retransmission is necessary
+  * @forw_packet: the forwarding packet to check
+  *
+- * Checks whether a given packet has any (re)transmissions left on the provided
+- * interface.
+- *
+- * hard_iface may be NULL: In that case the number of transmissions this skb had
+- * so far is compared with the maximum amount of retransmissions independent of
+- * any interface instead.
+- *
+  * Return: True if (re)transmissions are left, false otherwise.
+  */
+ static bool
+diff --git a/net/batman-adv/tp_meter.c b/net/batman-adv/tp_meter.c
+index 52271848..714f7af4 100644
+--- a/net/batman-adv/tp_meter.c
++++ b/net/batman-adv/tp_meter.c
+@@ -259,9 +259,6 @@ static void batadv_tp_batctl_error_notify(enum batadv_tp_meter_reason reason,
+  * @bat_priv: the bat priv with all the mesh interface information
+  * @dst: the other endpoint MAC address to look for
+  *
+- * Look for a tp_vars object matching dst as end_point and return it after
+- * having increment the refcounter. Return NULL is not found
+- *
+  * Return: matching tp_vars or NULL when no tp_vars with @dst was found.
+  * The returned object has an increased refcounter.
+  */
+@@ -324,10 +321,6 @@ static bool batadv_tp_list_active(struct batadv_priv *bat_priv, const u8 *dst)
+  * @dst: the other endpoint MAC address to look for
+  * @session: session identifier
+  *
+- * Look for a tp_vars object matching dst as end_point, session as tp meter
+- * session and return it after having increment the refcounter. Return NULL
+- * is not found
+- *
+  * Return: matching tp_vars or NULL when no tp_vars was found.
+  * The returned object has an increased refcounter.
+  */
+@@ -1208,10 +1201,6 @@ void batadv_tp_stop(struct batadv_priv *bat_priv, const u8 *dst,
+  * @dst: the other endpoint MAC address to look for
+  * @session: session identifier
+  *
+- * Look for a tp_vars object matching dst as end_point, session as tp meter
+- * session and return it after having increment the refcounter. Return NULL
+- * is not found
+- *
+  * Return: matching tp_vars or NULL when no tp_vars was found.
+  * The returned object has an increased refcounter.
+  */
+@@ -1299,7 +1288,7 @@ static void batadv_tp_reset_receiver_timer(struct batadv_tp_receiver *tp_vars)
+ 
+ /**
+  * batadv_tp_receiver_shutdown() - stop a tp meter receiver when timeout is
+- *  reached without received ack
++ *  reached without received message
+  * @t: address to timer_list inside tp_vars
+  */
+ static void batadv_tp_receiver_shutdown(struct timer_list *t)
 diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index 9c63572d..a2bc0aee 100644
+index a2bc0aee..357b7d5c 100644
 --- a/net/batman-adv/translation-table.c
 +++ b/net/batman-adv/translation-table.c
-@@ -632,7 +632,7 @@ static void batadv_tt_global_size_mod(struct batadv_orig_node *orig_node,
+@@ -2756,7 +2756,7 @@ batadv_transtable_best_orig(struct batadv_priv *bat_priv,
+ }
+ 
  /**
-  * batadv_tt_global_size_inc() - increase by one the global table size for the
-  *  given vid
-- * @orig_node: the originator which global table size has to be decreased
-+ * @orig_node: the originator which global table size has to be increased
-  * @vid: the vlan identifier
-  */
- static void batadv_tt_global_size_inc(struct batadv_orig_node *orig_node,
-@@ -2824,7 +2824,7 @@ batadv_tt_global_dump_subentry(struct sk_buff *msg, u32 portid, u32 seq,
+- * batadv_tt_global_dump_subentry() - Dump all TT local entries into a message
++ * batadv_tt_global_dump_subentry() - Dump one TT orig entry into a message
+  * @msg: Netlink message to dump into
+  * @portid: Port making netlink request
   * @seq: Sequence number of netlink message
-  * @bat_priv: The bat priv with all the mesh interface information
-  * @common: tt local & tt global common data
-- * @sub_s: Number of entries to skip
-+ * @sub_s: Number of orig entries to skip
-  *
-  * This function assumes the caller holds rcu_read_lock().
-  *
-@@ -2872,7 +2872,7 @@ batadv_tt_global_dump_entry(struct sk_buff *msg, u32 portid, u32 seq,
-  * @bat_priv: The bat priv with all the mesh interface information
-  * @head: Pointer to the list containing the global tt entries
-  * @idx_s: Number of entries to skip
-- * @sub: Number of entries to skip
-+ * @sub: Number of orig entries to skip in the first entry
-  *
-  * Return: Error code, or 0 on success
-  */
-@@ -3777,7 +3777,7 @@ static bool batadv_tt_local_valid(void *entry_ptr,
+@@ -2865,7 +2865,7 @@ batadv_tt_global_dump_entry(struct sk_buff *msg, u32 portid, u32 seq,
+ }
+ 
  /**
-  * batadv_tt_global_valid() - verify global tt entry and get flags
-  * @entry_ptr: to be checked global tt entry
-- * @data_ptr: an orig_node object (may be NULL)
-+ * @data_ptr: the orig_node which has to announce the entry
+- * batadv_tt_global_dump_bucket() - Dump one TT local bucket into a message
++ * batadv_tt_global_dump_bucket() - Dump one TT global bucket into a message
+  * @msg: Netlink message to dump into
+  * @portid: Port making netlink request
+  * @seq: Sequence number of netlink message
+@@ -3440,7 +3440,7 @@ struct batadv_orig_node *batadv_transtable_search(struct batadv_priv *bat_priv,
+ }
+ 
+ /**
+- * batadv_tt_global_crc() - calculates the checksum of the local table belonging
++ * batadv_tt_global_crc() - calculates the checksum of the global table belonging
+  *  to the given orig_node
+  * @bat_priv: the bat priv with all the mesh interface information
+  * @orig_node: originator for which the CRC should be computed
+@@ -3781,8 +3781,7 @@ static bool batadv_tt_local_valid(void *entry_ptr,
   * @flags: a pointer to store TT flags for this client to
   *
   * Checks the validity of the given global TT entry. If it is, then the provided
-@@ -4486,7 +4486,7 @@ bool batadv_is_my_client(struct batadv_priv *bat_priv, const u8 *addr,
- /**
-  * batadv_handle_tt_response() - process incoming tt reply
-  * @bat_priv: the bat priv with all the mesh interface information
-- * @tt_data: tt data containing the tt request information
-+ * @tt_data: tt data containing the tt response information
-  * @resp_src: mac address of tt reply sender
-  * @num_entries: number of tt change entries appended to the tt data
+- * flags pointer is updated either with the common (summed) TT flags if data_ptr
+- * is NULL or the specific, per originator TT flags otherwise.
++ * flags pointer is updated with the per originator TT flags of @data_ptr.
+  *
+  * Return: true if the entry is valid and announced by @data_ptr, false
+  * otherwise.
+@@ -5219,8 +5218,8 @@ bool batadv_tt_add_temporary_global_entry(struct batadv_priv *bat_priv,
+  *  maximum packet size that can be transported through the mesh
+  * @mesh_iface: netdev struct of the mesh interface
+  *
+- * Remove entries older than 'timeout' and half timeout if more entries need
+- * to be removed.
++ * Remove entries older than half of BATADV_TT_LOCAL_TIMEOUT and halve the
++ * timeout again if more entries need to be removed.
   */
-@@ -5263,7 +5263,7 @@ void batadv_tt_local_resize_to_mtu(struct net_device *mesh_iface)
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @orig: the orig_node of the ogm
-  * @flags: flags indicating the tvlv state (see batadv_tvlv_handler_flags)
-- * @tvlv_value: tvlv buffer containing the gateway data
-+ * @tvlv_value: tvlv buffer containing the tt data
-  * @tvlv_value_len: tvlv buffer length
-  */
- static void batadv_tt_tvlv_ogm_handler_v1(struct batadv_priv *bat_priv,
-diff --git a/net/batman-adv/tvlv.c b/net/batman-adv/tvlv.c
-index 2d367dce..caab5ffa 100644
---- a/net/batman-adv/tvlv.c
-+++ b/net/batman-adv/tvlv.c
-@@ -214,7 +214,7 @@ static void batadv_tvlv_container_remove(struct batadv_priv *bat_priv,
-  *  provided type and version (both need to match)
-  * @bat_priv: the bat priv with all the mesh interface information
-  * @type: tvlv container type to unregister
-- * @version: tvlv container type to unregister
-+ * @version: tvlv container version to unregister
-  */
- void batadv_tvlv_container_unregister(struct batadv_priv *bat_priv,
- 				      u8 type, u8 version)
+ void batadv_tt_local_resize_to_mtu(struct net_device *mesh_iface)
+ {
 
 -- 
 2.47.3
