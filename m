@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3B2606A6B9
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 12:40:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C666A606A31C
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 14:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=mjCl4xiS
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=dIBdMd9b
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id A48F8841F1
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 13:40:57 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id E7B308430A
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 15:33:02 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1795869657;
- b=pjl7XB0GpBBEL7Ex/feqGl2Xfmyk1ySrc+uYGryR+m56wAEdUuI8tcH7KxlZXY2eQoTgX
- GHWe0L6dGD0H1U3poVuPDHkA2GWcAO9MosZClCzfndSh8ulh/pA2ro1/5IuvevVyjne8N+K
- 6CKMaYfRoJzwCULATbqCPaEhSZYPFkA=
+ t=1795876382;
+ b=IyYy2yrhbONYRDC2YIbwkj/Tys1rlRYF3dOsRZEAHt8oY5ekdDRQWNHtSTVqH+6lu+wwg
+ Ob6BdS8ivt9aRn0W4dERv5Ozjxnc4/bw5aphSoHEWbUOORMLzyfK8ACzZwk8lOTe9+IY4rY
+ /xoRaVdiezU13455Y58CkIWgAXl8XX4=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1795869657; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1795876382; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=ujv1kSfTTgCoyDmTvMc6PP6R2VbjCFSCsTF85WvCzUI=;
- b=K/Fl4XnxLwLScS9eB0tz1HoT27aiq1Y5Dbi953eqtdDm0/xdt/rG0YqmTY+cMjggTBB3Y
- xwpj56k5c76hQTlAgLqQdya2iW8h0GVtesg8JqoLHDinq5iTIt2QfD3orRuZQWRu/r1UsB0
- 0d7+V1bojMwtd/dF4zoeMn8QfxKO1Gs=
+ list-archive; bh=aSL2MapMMGEj88K7XH+KEGZCss87X+aqAIFjE8dh/7M=;
+ b=zrYZPsVlpom2xcSm1HT6sf5E79UAOotdwpg7NtD316Fgwucy6JAcOL5By2gQIlz8YUw5u
+ xQoOhUlr1+HqDvQYohoSMqizY/mt8AJGICTYyjAsTW3e5LBedXvXrlofkcWhBr/qne25gBg
+ Yx+UDLF6Y0RD/AsP4BaZng3G9K/ryy4=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=narfation.org;
  arc=pass;
@@ -34,63 +34,64 @@ Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
 Received: from dvalin.narfation.org (dvalin.narfation.org
  [IPv6:2a00:17d8:100::8b1])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id E74BD80816
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 13:40:39 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795869650;
-	b=zN/Ygg4ub7BEWqyUENeoCpKZ4NdRsmH+YberKr0+peDtD5ZqaGTzIus9D4fYwsAPECFqFK
-	T3Rb2XYdSz2CPtcGWwTLjohbccuAPAAgxvuSDvuGzU1UWu7WjrAga63u8jaEAFjixjVNsg
-	bv35lMUmOmZ4eFBOni+EwOgJYtj/104=
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 47353810A5
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 15:32:45 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795876375;
+	b=vnUZ/Hrovbo5Lh9EzPGiV4mLVG7T3OYNp6A+C0mODWpPBOrWIGfpo9sw6KtSerdTvJdjtX
+	P6W14aJBebNYJGpoJtvRoSpxpSBHZdOlOECmrPJ5iF9uWzxDz/GrAzhIfDZg69jdSD62+x
+	ss39/Zwf2TccieBniqK7iv9BY/m/WCs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1795869650;
+	s=20121; t=1795876375;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
-	bh=ujv1kSfTTgCoyDmTvMc6PP6R2VbjCFSCsTF85WvCzUI=;
-	b=MloRwRM4XJS49pNZL+YIEidNfU/ER2sSPO2hV85wCsg55IxsZ6ya0Ho1jeCg0sCc4mf5hT
-	2+zFgA5kJGKb/DV2QrRd0eQivWo2Dx8DK6wsvm3VviA2tPLFO2o1JUl7u8NnIzIqCyvLB+
-	cGMfrEC1sAG9DtD1xrcFZOo5aQMPyqg=
+	bh=aSL2MapMMGEj88K7XH+KEGZCss87X+aqAIFjE8dh/7M=;
+	b=v1QB6jFPpe0OqoPYx/tpEhWdxJNkwYkXo1/e4YHKZm8L9ipDfqdGPVjkOCeKF3i4Iah5X7
+	UrDtQ4XsdQhBARFaaqyrpdzDe10+kRCXk0NEdKfdyhVQJN2tu2Z/HECWXRelWgQbkee9MN
+	FO2Os8vGdUSLl7LURGbck6ImLdw/bPw=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=narfation.org header.s=20121 header.b=mjCl4xiS;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=dIBdMd9b;
 	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
  2a00:17d8:100::8b1 as permitted sender) smtp.mailfrom=sven@narfation.org;
 	dmarc=pass (policy=none) header.from=narfation.org
-Received: by dvalin.narfation.org (Postfix) id 19B551FEC4;
-	Sat, 28 Nov 2026 12:40:38 +0000 (UTC)
+Received: by dvalin.narfation.org (Postfix) id 39DF91FEB6;
+	Sat, 28 Nov 2026 14:32:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1795869638;
+	s=20121; t=1795876364;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=ujv1kSfTTgCoyDmTvMc6PP6R2VbjCFSCsTF85WvCzUI=;
-	b=mjCl4xiS29UJryXGCoXSu/Pa35tZ4MYNgs7319/drXou6FsXu6KpyVhbaBfztGK0DohgKW
-	4nme6AFwMK3FOVn/v+vqCWS1MCDZVXbuv4USwFA3bfEucvqyW2WvICEqKiD4yVqylYXpvc
-	y/7ln2O2Tm4hu9IQ03kEfQdkMZY6h0c=
+	bh=aSL2MapMMGEj88K7XH+KEGZCss87X+aqAIFjE8dh/7M=;
+	b=dIBdMd9bcluJoeEcu0NoRucOHf0zE/fkMHV1kn9Rq8GlZYqwIJ04RUgwj1C0zfScTkBzEW
+	SuImIy9WJfg5MExL2EfN9Rjvi+lvlOnpe+Fl1XZ6BHFfbTvFAsiaofBItR2VniYUwTPNIL
+	0iosI7dXYzLMjRGgU1UHfyWq9IM7Xag=
 From: Sven Eckelmann <sven@narfation.org>
-Date: Sat, 28 Nov 2026 13:40:31 +0100
-Subject: [PATCH batadv] batadv: tt: fix return value of batadv_tt_init
+Subject: [PATCH batadv 0/9] batman-adv: random kernel-doc cleanups
+ 2026-11-28
+Date: Sat, 28 Nov 2026 15:32:35 +0100
+Message-Id: <20261128-kdoc-further-cleanups-v1-0-625367a19853@narfation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-tt_init_return_value-v1-1-9272a496a8be@narfation.org>
-X-B4-Tracking: v=1; b=H4sIAL7LCmsC/yWMQQrDIBAAvxL2XCFKsZKvlCJqtsmGYsu6SiHk7
- 7XtcQZmdijIhAWmYQfGRoWeuYM+DZDWkBdUNHcGMxqrtXFKxFMm8YxSOfsWHhXVZbTozja56Cz
- 09MV4p/dve4UYJMwNbn9fatwwyfcJx/EBjqUJV4AAAAA=
-X-Change-ID: 20261128-tt_init_return_value-706e846c8b86
+X-B4-Tracking: v=1; b=H4sIAATmCmsC/yWMQQqDMBBFryKz7kCTRdBepXSRTEZNW6LMJCKId
+ 2/abj68D+8doCyJFW7dAcJb0rTkBubSAc0+T4wpNgZ7tc4Y2+MrLoRjlTKzIL3Z57oqkhuiDb1
+ xbaC5q/CY9l/3DsEXHzd4/H+t4clUvlE4zw+xOnoHgQAAAA==
+X-Change-ID: 20261128-kdoc-further-cleanups-c69d2b8162b8
 To: b.a.t.m.a.n@lists.open-mesh.org
 Cc: Sven Eckelmann <sven@narfation.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1012; i=sven@narfation.org;
- h=from:subject:message-id; bh=FTOqub/FdcvFzVM3OpKurr5v+0tNCGLWSt+ziZAcg+I=;
- b=owGbwMvMwCXmy1+ufVnk62nG02pJDNlcpw8pGdx3uPfQ5NiS+ONpT3M/7E01y+P+LHY7+BDTl
- qlOSTN1O0pZGMS4GGTFFFn2XMk/v5n9rfznaR+PwsxhZQIZwsDFKQATmWrNyLDOd13dnISau41Z
- ESwmU5s7L71QSPxfI/7u39duKe7J37wYGbYfnWt6NsWK++wUPiGhLNO63Z8lN1xWtKi2fX8lYeq
- yEmYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2514; i=sven@narfation.org;
+ h=from:subject:message-id; bh=c0MWrNM3fNp2ZH2DyrSlRPBhG71BDL7tF4k5qiUDJTI=;
+ b=owGbwMvMwCXmy1+ufVnk62nG02pJDNlcz1iNGy/1BrmmCQgJWX4J2xqxUG8Tj5uCwpJQowMCF
+ 2TfZ+3qKGVhEONikBVTZNlzJf/8Zva38p+nfTwKM4eVCWQIAxenAEzkkBvDf/8//4323T+UffQA
+ Q5XSvibNd0snZ14Mct8jNzet6Faq8AtGhh/WRde4HxlPXM28+ljfnf8HGD4X8UibStbpTZyay3N
+ hHQ8A
 X-Developer-Key: i=sven@narfation.org; a=openpgp;
  fpr=522D7163831C73A635D12FE5EC371482956781AF
-Message-ID-Hash: MYH73GD7VMDTZ2RRE52DKAVZYFNSDJYB
-X-Message-ID-Hash: MYH73GD7VMDTZ2RRE52DKAVZYFNSDJYB
+Message-ID-Hash: PDK4CJBYAQA4UMXGNDGFOD5Q4EM75QEL
+X-Message-ID-Hash: PDK4CJBYAQA4UMXGNDGFOD5Q4EM75QEL
 X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -104,7 +105,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/MYH73GD7VMDTZ2RRE52DKAVZYFNSDJYB/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/PDK4CJBYAQA4UMXGNDGFOD5Q4EM75QEL/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -118,33 +119,52 @@ X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel-doc document a return value of 0 on success - which the code
-contradicts because it returns a 1 on success. This doesn't change the
-overall behavior because batadv_mesh_init() only checks for negative error
-values to detect problems.
+While going through the Sashiko kernel-doc reports [1], a couple of other
+problems were noticed. Unfortunately, this escalated quickly again...
+
+[1] https://lore.kernel.org/r/20261125-sashiko-kdoc-2026-11-24-v2-0-d26231bfcbd3@narfation.org
 
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 ---
- net/batman-adv/translation-table.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Sven Eckelmann (9):
+      batman-adv: fix typos in kernel-doc
+      batman-adv: correct kernel-doc of return values
+      batman-adv: correct kernel-doc of function parameters
+      batman-adv: correct function descriptions in kernel-doc
+      batman-adv: correct kernel-doc of structs and netlink attributes
+      batman-adv: tp_meter: correct initial RTO in comment
+      batman-adv: don't mention lists in kernel-doc of release functions
+      batman-adv: document skb ownership in kernel-doc
+      batman-adv: document locking requirements in kernel-doc
 
-diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index e08bf88b..eb9bdffe 100644
---- a/net/batman-adv/translation-table.c
-+++ b/net/batman-adv/translation-table.c
-@@ -5461,7 +5461,7 @@ int batadv_tt_init(struct batadv_priv *bat_priv)
- 	queue_delayed_work(batadv_event_workqueue, &bat_priv->tt.work,
- 			   msecs_to_jiffies(BATADV_TT_WORK_PERIOD));
- 
--	return 1;
-+	return 0;
- }
- 
- /**
-
+ include/uapi/linux/batman_adv.h        | 13 ++++-----
+ net/batman-adv/bat_iv_ogm.c            | 31 ++++++++++++---------
+ net/batman-adv/bat_v.c                 |  5 ++--
+ net/batman-adv/bat_v_elp.c             |  8 +++---
+ net/batman-adv/bat_v_ogm.c             |  4 ++-
+ net/batman-adv/bridge_loop_avoidance.c | 32 ++++++++++-----------
+ net/batman-adv/distributed-arp-table.c | 30 ++++++++++----------
+ net/batman-adv/fragmentation.c         |  6 ++--
+ net/batman-adv/fragmentation.h         |  2 ++
+ net/batman-adv/gateway_client.c        |  4 +--
+ net/batman-adv/hard-interface.c        | 22 +++++++++------
+ net/batman-adv/hash.h                  |  2 +-
+ net/batman-adv/main.c                  |  2 +-
+ net/batman-adv/mesh-interface.c        |  6 ++--
+ net/batman-adv/multicast.c             | 34 +++++++++++++++--------
+ net/batman-adv/multicast_forw.c        | 15 ++++------
+ net/batman-adv/originator.c            | 27 +++++++++---------
+ net/batman-adv/routing.c               |  2 +-
+ net/batman-adv/send.c                  | 32 ++++++++-------------
+ net/batman-adv/send.h                  |  4 +++
+ net/batman-adv/tp_meter.c              | 33 ++++++++++++----------
+ net/batman-adv/translation-table.c     | 51 +++++++++++++++++++---------------
+ net/batman-adv/tvlv.c                  | 10 +++----
+ net/batman-adv/types.h                 | 38 ++++++++++++++-----------
+ 24 files changed, 225 insertions(+), 188 deletions(-)
 ---
 base-commit: 11431b38d0cd787a2e988416e7086dc1cf225055
-change-id: 20261128-tt_init_return_value-706e846c8b86
+change-id: 20261128-kdoc-further-cleanups-c69d2b8162b8
 
 Best regards,
 --  
