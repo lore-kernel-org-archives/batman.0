@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 532DD606A31C
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 14:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF18606A31C
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 14:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=eoPuaF6z
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=aPy0+j21
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id D218984280
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 15:36:20 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 3379284558
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 15:36:51 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1795876580;
- b=w6wnfg1Zqilw3xrQeY8DO5+SypsXjD7c/2ALdhD60opL3fANIVAyW9l+awXD7gVma8inA
- VIyLgLthkb5Rz7XL4ZAYV8/pqqU4WlCUxUrRAmfbIuMyFFXxugEoHwll0XwjP+QumfA9vOx
- udv1c2KbcbWdJP8Wa++uDl7eoZ2MaHc=
+ t=1795876611;
+ b=U7Jy5T98AwA3d2lZN8RtKPngtXwWaePSWET9xTghfuqxNcyWnPiHZcXWfVgbLPL1ceX34
+ tAi7g4u2gG06ZQ2fxLEbd8GJcyf/A7RrUf5GRObhiSAkK++KYq6O6yMVK0FVsqLQLzw8TsS
+ XgbZc/Kf0Kjv3sTPDkOX4ZLYFs8fI6Q=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1795876580; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1795876611; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=HWHGYAryTNByLmWrXZg1m5siMnzZ3iM223KGIj0uHhs=;
- b=UaXMapBsYYcMUXuexF3IXkmOrZpOV6+xcs5i+OGX046huQd5paVyNM11iyLFlMIl8SPVS
- xqj8DGhkG4kN88KaV9RMIaPHiOpTm0di1esvaUeWm+C4XS1pCnkcICr3I516OyiDydVhICo
- GPEcTyMSq0XfupDpeIGt0cM1BUOQwAE=
+ list-archive; bh=LmnpQwy1DrV4COkbpsS6OSUZnXxzzQB++2iywny3+Bc=;
+ b=0JFs0Iw5OpcWsJoOHHxlHFdEpn4OJ65D4bNNMKnE6ivXzyw6Ktyoo5TTymlAzccYjWTgl
+ zR0uFt3jmx6WKhm5NQhhY3pM0HF/k24yTIHWTIrPJyndFUU3R0n6RWTcFvXZZqlcQIQ+TSH
+ Ilziv24pf6DHTTgzlEbIkDjLhCf00k0=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=narfation.org;
  arc=pass;
@@ -32,66 +32,65 @@ ARC-Authentication-Results: i=2; open-mesh.org;
 Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
-Received: from dvalin.narfation.org (dvalin.narfation.org
- [IPv6:2a00:17d8:100::8b1])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id AB1B184498
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 15:33:07 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795876397;
-	b=vq9eR/GyzABtHrmcRmZiAbnTRVJ/XMbQm+Sxa7gZt6qdFQttwExDJ+7JpoDJYPnAsxflQd
-	9GeZWdKRmPbH3OBIbO6U5vPtB+EO7oNgOfiPSQwX9WAFLmmp9BVA4XxBHpnipzzqrHIqA1
-	j1aAaeXnc3Wn8DtMh5dmhI8+dZX0c/c=
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 3E31184326
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 15:33:10 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795876400;
+	b=Lh0JGAwykm466Lt6GHL98ujTbf++jfLIzvhDewv8VgnULxX4bL6GALeNjFvYja6mf+69P4
+	APEY5dKZV4IbSacUzMi0Ky89xH8av8ANYtxiAGl9t410+9LR7Oh9XnhO7urG2gGrkEZSKo
+	yHZfH5HMwrIizLyKKbbVEmaT4o6if7o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1795876397;
+	s=20121; t=1795876400;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HWHGYAryTNByLmWrXZg1m5siMnzZ3iM223KGIj0uHhs=;
-	b=fSxnaw22XVqB5E12jb28gDVuxmS61nO3vG2Dgj/RF6blwteWMJYbFPmvb6eSbngGmHNdLY
-	QltSKDVoOBdzEo9MNyO6ctVaf5dJjy11fz5hVmupASHFxCjANz7RLzkID00tOu8/Ae9FJc
-	Su849STBToxKXtiBUB5VHzCYoiv0IL8=
+	bh=LmnpQwy1DrV4COkbpsS6OSUZnXxzzQB++2iywny3+Bc=;
+	b=coRCbmz5klVwXGCwkceHc9s/g3GqpJf0wzpATU3YvkSjtRa2U37i2SpxyxB37NJ2SLq7K9
+	d7LhM63Rhl2FlB4mUWOKDmEy6tSWoKGBXT4FKcKTmjOALC1P436NUCs94WVKCFvDGZcU2w
+	ZbB7FEjk6v8F0JnljX8BmGyOxQlfS58=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=narfation.org header.s=20121 header.b=eoPuaF6z;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=aPy0+j21;
 	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
- 2a00:17d8:100::8b1 as permitted sender) smtp.mailfrom=sven@narfation.org;
+ 213.160.73.56 as permitted sender) smtp.mailfrom=sven@narfation.org;
 	dmarc=pass (policy=none) header.from=narfation.org
-Received: by dvalin.narfation.org (Postfix) id 676812046C;
-	Sat, 28 Nov 2026 14:33:07 +0000 (UTC)
+Received: by dvalin.narfation.org (Postfix) id CBFA42049B;
+	Sat, 28 Nov 2026 14:33:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1795876387;
+	s=20121; t=1795876389;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HWHGYAryTNByLmWrXZg1m5siMnzZ3iM223KGIj0uHhs=;
-	b=eoPuaF6zaFtC1L1M3g5eGkBQg0AdT5WiKX48+jC23Ycn7KCQivU9dwtw1WubXi+X7Y3BGy
-	HsCT9yuZQOnATYnW851V5cm1X+nx78tAY7Bsb92rhUkv1+SmvvT6Nx/0k/wKzJuB6Q2l9P
-	BBMEBYwvClXw4UupRx9niYp++X9Op3A=
+	bh=LmnpQwy1DrV4COkbpsS6OSUZnXxzzQB++2iywny3+Bc=;
+	b=aPy0+j21NVR5ODcBPShcEmQuSSNsBJoKsK3K2e+wgaDFDy2mK+jAWXIB+6jj2y3B8h2zwu
+	WVZ9Y+9QZ+TOhNKkG6vDYFmcv+7ihdBjb9AGfuS+VGbO8vGpbh8i7xQKdeCJeb16o9AgRt
+	jh/HOiBWNVvI+g81CGWq5advS1Bdkok=
 From: Sven Eckelmann <sven@narfation.org>
-Date: Sat, 28 Nov 2026 15:32:40 +0100
-Subject: [PATCH batadv 5/9] batman-adv: correct kernel-doc of structs and
- netlink attributes
+Date: Sat, 28 Nov 2026 15:32:41 +0100
+Subject: [PATCH batadv 6/9] batman-adv: tp_meter: correct initial RTO in
+ comment
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-kdoc-further-cleanups-v1-5-625367a19853@narfation.org>
+Message-Id: <20261128-kdoc-further-cleanups-v1-6-625367a19853@narfation.org>
 References: <20261128-kdoc-further-cleanups-v1-0-625367a19853@narfation.org>
 In-Reply-To: <20261128-kdoc-further-cleanups-v1-0-625367a19853@narfation.org>
 To: b.a.t.m.a.n@lists.open-mesh.org
 Cc: Sven Eckelmann <sven@narfation.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6924; i=sven@narfation.org;
- h=from:subject:message-id; bh=hbBV5QliXjOQk1NUy9HpgoWCAe5ew1p5dI4Fl/UFFWs=;
- b=owGbwMvMwCXmy1+ufVnk62nG02pJDNlcz9hEZ7Bqvpxr+LIzt8FvTVjIg0jHsnVdX4z38U7eW
- zdBbH1RRykLgxgXg6yYIsueK/nnN7O/lf887eNRmDmsTCBDGLg4BWAiuzwZGSZu/Cb51MW3V/Ik
- e8acV0y/ln07xBKYerEg8PXcjb0G/McZGb5PlL7rPsnzhCR7z9W0e5ffVl09In+Y7cBiu2tXDPX
- XfeAFAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=772; i=sven@narfation.org;
+ h=from:subject:message-id; bh=vtP79Rn2GnkOFYSssltcjC0S1Jyg5Vp/hjlZS3YMaLA=;
+ b=owGbwMvMwCXmy1+ufVnk62nG02pJDNlcz9geSixTOlnpv/tA62/3xx/vbmyf5bL9xbekjj2ds
+ wudfTeHd5SyMIhxMciKKbLsuZJ/fjP7W/nP0z4ehZnDygQyhIGLUwAmYniakeFuX0gwz4SizesF
+ fvXcfel02MHJ5GCxAGPv/237ntcfyD3CyNDwcPJRqRz952+M2DlnKwoee7Py69GNAk+lDj58Y7k
+ hUpoTAA==
 X-Developer-Key: i=sven@narfation.org; a=openpgp;
  fpr=522D7163831C73A635D12FE5EC371482956781AF
-Message-ID-Hash: KZCRVY6LMHPA44I5OV7ZS4DTSEO5FOO3
-X-Message-ID-Hash: KZCRVY6LMHPA44I5OV7ZS4DTSEO5FOO3
+Message-ID-Hash: NIIAQYMR3AHHKGOIH3RTQAA4URSMLK4O
+X-Message-ID-Hash: NIIAQYMR3AHHKGOIH3RTQAA4URSMLK4O
 X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -105,7 +104,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/KZCRVY6LMHPA44I5OV7ZS4DTSEO5FOO3/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/NIIAQYMR3AHHKGOIH3RTQAA4URSMLK4O/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -119,198 +118,27 @@ X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some descriptions in types.h and in the netlink uAPI header don't match
-the code. Correct them:
-
-* Stale names of struct members, enums and netlink attributes.
-* References to struct members which don't use the kernel-doc syntax.
-* Lists and packets which are also used for other purposes than
-  documented, e.g. struct batadv_forw_packet for OGMs.
-* Multicast flags which are announced via the multicast TVLV and not via
-  TT.
-* BATADV_ATTR_MULTICAST_FORCEFLOOD_ENABLED, which only affects this node.
+The comment says that the initial RTO is 3 seconds. But the code sets it
+to 1 second. This is also the value from Section 2.1 of RFC 6298.
 
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 ---
- include/uapi/linux/batman_adv.h | 13 ++++++-------
- net/batman-adv/types.h          | 36 +++++++++++++++++++++---------------
- 2 files changed, 27 insertions(+), 22 deletions(-)
+ net/batman-adv/tp_meter.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/uapi/linux/batman_adv.h b/include/uapi/linux/batman_adv.h
-index 936bcac2..dc9d33c4 100644
---- a/include/uapi/linux/batman_adv.h
-+++ b/include/uapi/linux/batman_adv.h
-@@ -82,7 +82,7 @@ enum batadv_tt_client_flags {
-  * mesh.
-  *
-  * Those attributes are used to determine the public multicast flags this
-- * originator is going to announce via TT.
-+ * originator is going to announce via the multicast TVLV.
-  *
-  * For netlink, if BATADV_MCAST_FLAGS_BRIDGED is unset then all querier
-  * related flags are undefined.
-@@ -192,7 +192,7 @@ enum batadv_nl_attrs {
- 
- 	/**
- 	 * @BATADV_ATTR_TPMETER_RESULT: result of run (see
--	 * batadv_tp_meter_status)
-+	 * batadv_tp_meter_reason)
+diff --git a/net/batman-adv/tp_meter.c b/net/batman-adv/tp_meter.c
+index 714f7af4..a18d1173 100644
+--- a/net/batman-adv/tp_meter.c
++++ b/net/batman-adv/tp_meter.c
+@@ -1115,7 +1115,7 @@ void batadv_tp_start(struct batadv_priv *bat_priv, const u8 *dst,
  	 */
- 	BATADV_ATTR_TPMETER_RESULT,
+ 	tp_vars->cc.ss_threshold = BATADV_TP_AWND;
  
-@@ -401,14 +401,14 @@ enum batadv_nl_attrs {
- 
- 	/**
- 	 * @BATADV_ATTR_GW_BANDWIDTH_DOWN: defines the download bandwidth which
--	 *  is propagated by this node if %BATADV_ATTR_GW_BANDWIDTH_MODE was set
-+	 *  is propagated by this node if %BATADV_ATTR_GW_MODE was set
- 	 *  to 'server'.
+-	/* RTO initial value is 3 seconds.
++	/* RTO initial value is 1 second.
+ 	 * Details in Section 2.1 of RFC6298
  	 */
- 	BATADV_ATTR_GW_BANDWIDTH_DOWN,
- 
- 	/**
- 	 * @BATADV_ATTR_GW_BANDWIDTH_UP: defines the upload bandwidth which
--	 *  is propagated by this node if %BATADV_ATTR_GW_BANDWIDTH_MODE was set
-+	 *  is propagated by this node if %BATADV_ATTR_GW_MODE was set
- 	 *  to 'server'.
- 	 */
- 	BATADV_ATTR_GW_BANDWIDTH_UP,
-@@ -441,9 +441,8 @@ enum batadv_nl_attrs {
- 	/**
- 	 * @BATADV_ATTR_MULTICAST_FORCEFLOOD_ENABLED: whether multicast
- 	 *  optimizations should be replaced by simple broadcast-like flooding
--	 *  of multicast packets. If set to non-zero then all nodes in the mesh
--	 *  are going to use classic flooding for any multicast packet with no
--	 *  optimizations.
-+	 *  of multicast packets. If set to non-zero then this node is going to
-+	 *  use classic flooding for any multicast packet with no optimizations.
- 	 */
- 	BATADV_ATTR_MULTICAST_FORCEFLOOD_ENABLED,
- 
-diff --git a/net/batman-adv/types.h b/net/batman-adv/types.h
-index 0a2db658..a5cf4faf 100644
---- a/net/batman-adv/types.h
-+++ b/net/batman-adv/types.h
-@@ -280,7 +280,8 @@ struct batadv_hard_iface {
- struct batadv_orig_ifinfo_bat_iv {
- 	/**
- 	 * @bcast_own: bitfield which counts the number of our OGMs this
--	 * orig_node rebroadcasted "back" to us  (relative to last_real_seqno)
-+	 * orig_node rebroadcasted "back" to us  (relative to
-+	 * &batadv_hard_iface_bat_iv.ogm_seqno)
- 	 */
- 	DECLARE_BITMAP(bcast_own, BATADV_TQ_LOCAL_WINDOW_SIZE);
- 
-@@ -400,7 +401,7 @@ struct batadv_orig_bat_iv {
- 	/**
- 	 * @ogm_cnt_lock: lock protecting &batadv_orig_ifinfo_bat_iv.bcast_own,
- 	 * &batadv_orig_ifinfo_bat_iv.bcast_own_sum,
--	 * &batadv_neigh_ifinfo_bat_iv.bat_iv.real_bits and
-+	 * &batadv_neigh_ifinfo_bat_iv.real_bits and
- 	 * &batadv_neigh_ifinfo_bat_iv.real_packet_count
- 	 */
- 	spinlock_t ogm_cnt_lock;
-@@ -720,7 +721,7 @@ struct batadv_neigh_ifinfo_bat_iv {
- 
- 	/**
- 	 * @real_bits: bitfield containing the number of OGMs received from this
--	 *  neigh node (relative to orig_node->last_real_seqno)
-+	 *  neigh node (relative to &batadv_orig_ifinfo.last_real_seqno)
- 	 */
- 	DECLARE_BITMAP(real_bits, BATADV_TQ_LOCAL_WINDOW_SIZE);
- 
-@@ -1103,12 +1104,13 @@ struct batadv_priv_bla {
- 
- 	/**
- 	 * @num_requests_lock: locks update num_requests +
--	 * batadv_backbone_gw::state + batadv_backbone_gw::wait_periods update
-+	 * &batadv_bla_backbone_gw.state + &batadv_bla_backbone_gw.wait_periods
-+	 * update
- 	 */
- 	spinlock_t num_requests_lock;
- 
- 	/**
--	 * @claim_hash: hash table containing mesh nodes this host has claimed
-+	 * @claim_hash: hash table containing the claims of all backbone gws
- 	 */
- 	struct batadv_hashtable *claim_hash;
- 
-@@ -1375,7 +1377,10 @@ struct batadv_tp_unacked {
-  * struct batadv_tp_vars_common - common tp meter private variables per session
-  */
- struct batadv_tp_vars_common {
--	/** @list: list node for &bat_priv.tp_sender_list/&bat_priv.tp_receiver_list */
-+	/**
-+	 * @list: list node for &batadv_priv.tp_sender_list or
-+	 *  &batadv_priv.tp_receiver_list
-+	 */
- 	struct hlist_node list;
- 
- 	/** @timer: timer for ack (receiver) and retry (sender) */
-@@ -1530,7 +1535,7 @@ struct batadv_meshif_vlan {
- 	/** @tt: TT private attributes (VLAN specific) */
- 	struct batadv_vlan_tt tt;
- 
--	/** @list: list node for &bat_priv.meshif_vlan_list */
-+	/** @list: list node for &batadv_priv.meshif_vlan_list */
- 	struct hlist_node list;
- 
- 	/**
-@@ -1918,7 +1923,7 @@ struct batadv_tt_common_entry {
- 
- 	/**
- 	 * @flags_lock: protect modifications of @flags and
--	 *  @batadv_tt_global_entry.roam_at
-+	 *  &batadv_tt_global_entry.roam_at
- 	 */
- 	spinlock_t flags_lock;
- 
-@@ -2044,8 +2049,8 @@ struct batadv_tt_roam_node {
- 	u16 vid;
- 
- 	/**
--	 * @counter: number of allowed roaming events per client within a single
--	 * OGM interval (changes are committed with each OGM)
-+	 * @counter: number of allowed roaming events per client within
-+	 * BATADV_ROAMING_MAX_TIME after @first_time
- 	 */
- 	atomic_t counter;
- 
-@@ -2068,12 +2073,13 @@ struct batadv_skb_cb {
- };
- 
- /**
-- * struct batadv_forw_packet - structure for bcast packets to be sent/forwarded
-+ * struct batadv_forw_packet - structure for bcast and OGM packets to be
-+ *  sent/forwarded
-  */
- struct batadv_forw_packet {
- 	/**
--	 * @list: list node for &batadv_priv.forw.bcast_list and
--	 *  &batadv_priv.forw.bat_list
-+	 * @list: list node for &batadv_priv.forw_bcast_list and
-+	 *  &batadv_priv.forw_bat_list
- 	 */
- 	struct hlist_node list;
- 
-@@ -2089,7 +2095,7 @@ struct batadv_forw_packet {
- 	 */
- 	bool own:1;
- 
--	/** @skb: bcast packet's skb buffer */
-+	/** @skb: packet's skb buffer */
- 	struct sk_buff *skb;
- 
- 	/** @packet_len: size of aggregated OGM packet inside the skb buffer */
-@@ -2117,7 +2123,7 @@ struct batadv_forw_packet {
- 	struct batadv_hard_iface *if_incoming;
- 
- 	/**
--	 * @if_outgoing: packet where the packet should be sent to, or NULL if
-+	 * @if_outgoing: interface where the packet should be sent to, or NULL if
- 	 *  unspecified
- 	 */
- 	struct batadv_hard_iface *if_outgoing;
+ 	WRITE_ONCE(tp_vars->cc.rto, 1000);
 
 -- 
 2.47.3
