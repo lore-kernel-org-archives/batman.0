@@ -1,30 +1,30 @@
 Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CED606A31C
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 20:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB45606A321
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 21:43:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=BeJ7EahP
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=drVM7l2A
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id BED9480CDA
-	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 21:50:04 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 7A779843A0
+	for <batman@archiver.kernel.org>; Sat, 28 Nov 2026 22:43:28 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1795899004;
- b=eXJ9toSFiWVFWwiEgczIg7AEcAXyuV0Q4jU7iv0IrQ7Y+DtqWKrU1i6G4SzQ8mYzPI9Sk
- TDgcFg68GVqV6X4zELx9rnGJf329UVhniDBNINj1woRp7Hp+/lWCpbvKSpkWHE9NQvhyey3
- /nzCBGMUTwCWP0kLvqODPNFiTgzzV/U=
+ t=1795902208;
+ b=DoDMEjih3LDLECkRs0CTJ32lRegMGbuH/h3OSk+lv9o7wDr8eQSEdSYkkAJIoeovl1u8E
+ xmS+PKPwrtYwMPU8/Zwmf6ghscGZ1Rm9WdlktLHMD8rEvtaHTW8W5NfI9L3EB8N9ptIulJ5
+ 4CkIsabWEAyVAFNjy973S8Adi0/cd/I=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1795899004; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1795902208; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=Pn1TBRApPD/d+pQQLd/AOWMmBKdQDcM7AW9sJCxc1PU=;
- b=Os3C9FEK1ThP1ZoTXsSCPHJiHzNNBmPbRfL2wvWiFr8/n/BZzJ4kv21wbbnhFwyTr4IA+
- oOB/EkQMjvpixdJSDNgWCiN+YhwttaKtzRUTKpc5Nb+flY7rRpReeKfKmOufdKwvnfHOGxt
- pfWXWC2bETP+1rSlKQN9ckrgQLt9VS8=
+ list-archive; bh=YsILIr76ewKTPgUnM0noUBBOZ57UynlUOqppn4rdCG0=;
+ b=idHpCLM6Ob/aYIoeyDBe4mqnNUuF5W0TocphX5LQEZpIHFJtuMJEq/flW/PC0AGPkndlU
+ 12ZxUb3xZ/6n4cfkO/SUqzKSsrCCXeRXvGq6XTnOZTbCvEJEJusUzIcllOVikVcLNi6YxHz
+ CFJxatKWRwmcHF9rHM1TMvGbcf0UNMU=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=narfation.org;
  arc=pass;
@@ -33,64 +33,64 @@ Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
 Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id C042980CDA
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 21:49:56 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795898996;
-	b=IDvq6M503OF6xTsSiI/7oZpt3dprs0RGriPh6TCcofUKr/noHUGwF9dRw8/R/Ti9r6jWUk
-	6nQb3J33A3kSqYUAKvyYpU2FGeeOXjCL3/mQ7c34qlXu3tngr3nIrW5/OTiRfFMFoKhMId
-	ALhJlwiO2d02hLRgZfAenNS5a0xBbXA=
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 847E6815EC
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 28 Nov 2026 22:43:11 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1795902201;
+	b=SzYAUAz3W9Efmxexhtggp7b7Y+H3zBk865antg3HATME7vddhYtFBCygiMX7+JjU8fuQqt
+	bwp81uhKiho7bdTKeZS6IPldn68KBDZTuyAajs+eP0hObfGqBLrKPZZhXJaePIVWu3h1D7
+	Y8C8z6L6hrEmn0yaXPcu59PJXULHSnI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1795898996;
+	s=20121; t=1795902201;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
-	bh=Pn1TBRApPD/d+pQQLd/AOWMmBKdQDcM7AW9sJCxc1PU=;
-	b=hfp94ahJR6qOt9EtdnvBqm0FAQWcuNlz9us6iIx26TIIRmQp/55so1+IZAENdjliq9ZNX5
-	H+P+DWbqOo980y5DAvg0RiPcH39QfueTA7SeqH/Li5TpYkwLCb7kRrMCiQTG+fA5QMpbg5
-	DMmqw24mKO8scbAeA8PhME7vN6NsgoI=
+	bh=YsILIr76ewKTPgUnM0noUBBOZ57UynlUOqppn4rdCG0=;
+	b=CFozsa5HGrtDNCF5VK8vu7jT30z7YCZ9w6e06hdGjf87UFEMKK7+k/qYQfLsNBly11HpRB
+	4CCr2ca5tzifBeu5iM88ydLEnsqkz5lN2R7g27K+DY3nyaoxNu/IZODcJ7ZKFRSzQOVADO
+	oL4D+WTOQci5uxPnl+gu++TaauFdudI=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=narfation.org header.s=20121 header.b=BeJ7EahP;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=drVM7l2A;
 	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
  213.160.73.56 as permitted sender) smtp.mailfrom=sven@narfation.org;
 	dmarc=pass (policy=none) header.from=narfation.org
-Received: by dvalin.narfation.org (Postfix) id E651720277;
-	Sat, 28 Nov 2026 20:49:55 +0000 (UTC)
+Received: by dvalin.narfation.org (Postfix) id B9EFA1FD43;
+	Sat, 28 Nov 2026 21:43:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1795898996;
+	s=20121; t=1795902190;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=Pn1TBRApPD/d+pQQLd/AOWMmBKdQDcM7AW9sJCxc1PU=;
-	b=BeJ7EahPu5Wao77sJRZIubau/tmV6yEljv6m+q8YDPtKeTUk3EeeOrDzM+qX65qTLltLVF
-	A5DywC+9kUNCuCNORzRfIpizqt8TYWgbeBlUCGMbGce7Y0gtwuM5EkSaQerH65hNyHa16h
-	HBsD4ook30dGL/YRMQ7fGNy6VqnCD0o=
+	bh=YsILIr76ewKTPgUnM0noUBBOZ57UynlUOqppn4rdCG0=;
+	b=drVM7l2AgdQKuwVoAQIVUSI2BwvrwaLE2cIW8XSMZEGfVNKQjN5KqFmojPaafTn9k86bfH
+	f9udDZWymsw1o7/jh8FFW+jKJ9mL2wr2tw9YKT/l6DWz2tQ+4L+Q4bvpnqeOmh/yR24mq6
+	jcQx4BUtpFlM7RpSQ1FnElgcXxYrsCw=
 From: Sven Eckelmann <sven@narfation.org>
-Date: Sat, 28 Nov 2026 21:49:53 +0100
-Subject: [PATCH batadv] batman-adv: tvlv: don't send unicast TVLV with
- truncated length
+Date: Sat, 28 Nov 2026 22:43:06 +0100
+Subject: [PATCH batadv] batman-adv: bla: delete only the claim which was
+ looked up
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-limit-tvlv_unicast_send-v1-1-4e6f4c8e923e@narfation.org>
-X-B4-Tracking: v=1; b=H4sIAHA+C2sC/yWM0QrCMAwAf2Xk2cJaxqb+ishI20wjs0qTFWHs3
- 63z8Q7uVhDKTALnZoVMhYVfqYI9NBDumG5kOFYG17reWnc0Mz9ZjZa5jEvigKKjUIrm5PsuDBg
- mahFq/c408Wc/X8CjYixw/XtZ/IOC/rawbV9DY++ygwAAAA==
-X-Change-ID: 20261128-limit-tvlv_unicast_send-9b64c7acfe0a
+Message-Id: <20261128-bla-del-claim-exact-v1-1-4cf30f14b716@narfation.org>
+X-B4-Tracking: v=1; b=H4sIAOlKC2sC/yWMQQ6CMBAAv0L27CZsUUC/Yjxs2wXXFDRtJSSEv
+ 1v1OJPMbJAkqiS4VBtEWTTpcy5AhwrcnedRUH1hMLVpiUyPNjB6CegC64Sysstou+PQnKmmU9d
+ AKV9RBl1/1ytYzuwXuP19etuHuPxdwr5/ADuO32V/AAAA
+X-Change-ID: 20261128-bla-del-claim-exact-b74f39101573
 To: b.a.t.m.a.n@lists.open-mesh.org
 Cc: Sashiko <sashiko-bot@kernel.org>, Sven Eckelmann <sven@narfation.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2063; i=sven@narfation.org;
- h=from:subject:message-id; bh=x6n6sb4tdnarntZUicJLvsm2yjUx1kqkbnie0Gvek+A=;
- b=owGbwMvMwCXmy1+ufVnk62nG02pJDNncdkWnt/BNNbsmz39kTm5Y5laT5zdXtL25rlGwTOJMU
- WhpZGxERykLgxgXg6yYIsueK/nnN7O/lf887eNRmDmsTCBDGLg4BWAiz+cy/HfYwZPjK7SR513U
- lMwHW2RfeW+XO74q+kzJr5/2IRf0cjMY/nDq6v08dNGLp/r22ewXbrmrJt91Vd3QxPLdNMTNbBV
- 7LjcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9128; i=sven@narfation.org;
+ h=from:subject:message-id; bh=tIRSHmC/6maFxiDimDzyqop1tjCL/bEgEzWIsZu1FWw=;
+ b=owGbwMvMwCXmy1+ufVnk62nG02pJDNncXq/O6Uc/Zah/FLvUOTd3w6Pn29ceTDPaqsQ486OHM
+ SNjkplyRykLgxgXg6yYIsueK/nnN7O/lf887eNRmDmsTCBDGLg4BWAiLpkM/wxq83wq7uo/eDPl
+ aqTtuZ2//pjsSDp3QeLAgXM3Z945F6nByPDY3iZlrcZZ+95N/yrrynpE3s1cG8MiOnXBpZRzPKw
+ 1D5kB
 X-Developer-Key: i=sven@narfation.org; a=openpgp;
  fpr=522D7163831C73A635D12FE5EC371482956781AF
-Message-ID-Hash: UKFGQWNC53NSG5IROMZOTK6VFFNIWFJT
-X-Message-ID-Hash: UKFGQWNC53NSG5IROMZOTK6VFFNIWFJT
+Message-ID-Hash: NGP4JTOBSRXSJC5VWWTWTZPQBWZ236AH
+X-Message-ID-Hash: NGP4JTOBSRXSJC5VWWTWTZPQBWZ236AH
 X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -104,7 +104,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/UKFGQWNC53NSG5IROMZOTK6VFFNIWFJT/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/NGP4JTOBSRXSJC5VWWTWTZPQBWZ236AH/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -118,57 +118,236 @@ X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The tvlv_len of a unicast TVLV packet covers the TVLV header and the TVLV
-content. It is only 16 bit wide. batadv_tvlv_unicast_send() stores the sum
-of both in it without a check. A content of more than 65531 bytes results
-in a packet with a truncated tvlv_len.
+batadv_bla_del_claim() searches the claim by its key and then removes
+the first entry with this key from the hash. batadv_bla_purge_claims()
+and batadv_bla_tx() decide on a claim which they already hold, but they
+also remove it by its key. Another claim with the same key can be removed
+when the original one was replaced in the meantime:
 
-The callers are expected to limit the content to a valid size. But a packet
-which can't be parsed by the receiver must never be sent. Drop it in
-batadv_tvlv_unicast_send() when a caller missed this limit.
+ CPU0 (bla work)              CPU1               CPU2
+ batadv_bla_purge_claims()
+ |-claim X timed out
+ |                            removes claim X
+ |                                               batadv_bla_add_claim()
+ |                                               adds new claim Y
+ |                                               with the same key
+ \-batadv_handle_unclaim()
+   \-batadv_bla_del_claim()
+     Searches by key.
+     Removes the new claim Y.
+
+The new claim was neither timed out nor checked by the caller. It is
+missing in the claim table until it is added again.
+
+Let batadv_bla_del_claim() remove exactly the claim object of the caller,
+like it is done for the TT entries. batadv_bla_purge_claims() and
+batadv_bla_tx() hand over the claim they checked via the new
+batadv_bla_unclaim(). Only batadv_handle_unclaim() still has to search
+the claim because a received UNCLAIM frame only contains the key.
+
+batadv_handle_unclaim() is now only used for received UNCLAIM frames. It
+no longer sends an UNCLAIM frame for an own claim. This never happened
+for a received frame because batadv_check_claim_group() already rejects
+claim frames from ourselves. The UNCLAIM frame for a timed out or roamed
+own claim is sent by batadv_bla_unclaim() instead.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261030135105.2555887-1-sw%40simonwunderlich.de?part=14
+Closes: https://sashiko.dev/#/patchset/20260831135117.574836-1-sw%40simonwunderlich.de?part=8
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 ---
- net/batman-adv/tvlv.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/batman-adv/bridge_loop_avoidance.c | 108 ++++++++++++++++++++++-----------
+ 1 file changed, 71 insertions(+), 37 deletions(-)
 
-diff --git a/net/batman-adv/tvlv.c b/net/batman-adv/tvlv.c
-index aa8dbaa5..f6cb4c88 100644
---- a/net/batman-adv/tvlv.c
-+++ b/net/batman-adv/tvlv.c
-@@ -729,6 +729,9 @@ void batadv_tvlv_handler_unregister(struct batadv_priv *bat_priv,
-  * @version: tvlv version
-  * @tvlv_value: tvlv content
-  * @tvlv_value_len: tvlv content length
+diff --git a/net/batman-adv/bridge_loop_avoidance.c b/net/batman-adv/bridge_loop_avoidance.c
+index 3da070a0..7e3624ca 100644
+--- a/net/batman-adv/bridge_loop_avoidance.c
++++ b/net/batman-adv/bridge_loop_avoidance.c
+@@ -141,6 +141,28 @@ static bool batadv_compare_claim(const struct hlist_node *node,
+ 	return true;
+ }
+ 
++/**
++ * batadv_compare_claim_entry() - check if a hash node is a specific claim
++ * @node: list node of the claim stored in the bucket
++ * @data2: &batadv_bla_claim.key of the claim which is looked for
 + *
-+ * The packet is not sent when the tvlv header and the tvlv content don't fit
-+ * in the 16 bit tvlv_len of the unicast tvlv packet.
-  */
- void batadv_tvlv_unicast_send(struct batadv_priv *bat_priv, const u8 *src,
- 			      const u8 *dst, u8 type, u8 version,
-@@ -742,12 +745,14 @@ void batadv_tvlv_unicast_send(struct batadv_priv *bat_priv, const u8 *src,
- 	unsigned int tvlv_len;
- 	struct sk_buff *skb;
- 
-+	tvlv_len = sizeof(*tvlv_hdr) + tvlv_value_len;
-+	if (tvlv_len > U16_MAX)
-+		return;
++ * Unlike batadv_compare_claim(), this only matches the very object which
++ * embeds the key passed as @data2 and not just any claim with the same key. It
++ * is meant for batadv_hash_remove() callers which must not unlink a claim they
++ * did not look up themselves.
++ *
++ * Return: true if @node belongs to the claim of @data2, false otherwise
++ */
++static bool batadv_compare_claim_entry(const struct hlist_node *node,
++				       const void *data2)
++{
++	const struct batadv_bla_claim *claim;
 +
- 	orig_node = batadv_orig_hash_find(bat_priv, dst);
- 	if (!orig_node)
- 		return;
- 
--	tvlv_len = sizeof(*tvlv_hdr) + tvlv_value_len;
++	claim = container_of(data2, struct batadv_bla_claim, key);
++
++	return node == &claim->hash_entry;
++}
++
+ /**
+  * batadv_backbone_gw_release() - release backbone gw from lists and queue for
+  *  free after rcu grace period
+@@ -808,40 +830,27 @@ batadv_bla_claim_get_backbone_gw(struct batadv_bla_claim *claim)
+ /**
+  * batadv_bla_del_claim() - delete a claim from the claim hash
+  * @bat_priv: the bat priv with all the mesh interface information
+- * @mac: mac address of the claim to be removed
+- * @vid: VLAN id for the claim to be removed
++ * @claim: the claim to be removed
++ *
++ * Only this claim object is removed. A claim which was added with the same
++ * key after @claim was removed by another context stays in the hash.
+  */
+ static void batadv_bla_del_claim(struct batadv_priv *bat_priv,
+-				 const u8 *mac, const unsigned short vid)
++				 struct batadv_bla_claim *claim)
+ {
+-	struct batadv_bla_claim *claim_removed_entry;
+ 	struct hlist_node *claim_removed_node;
+-	struct batadv_bla_claim_key claim_key;
+-	struct batadv_bla_claim *claim;
 -
- 	skb = netdev_alloc_skb_ip_align(NULL, ETH_HLEN + hdr_len + tvlv_len);
- 	if (!skb)
- 		goto out;
+-	ether_addr_copy(claim_key.addr, mac);
+-	claim_key.vid = vid;
+-	claim = batadv_claim_hash_find(bat_priv, &claim_key);
+-	if (!claim)
+-		return;
+ 
+ 	batadv_dbg(BATADV_DBG_BLA, bat_priv, "%s(): %pM, vid %d\n", __func__,
+-		   mac, batadv_print_vid(vid));
++		   claim->key.addr, batadv_print_vid(claim->key.vid));
+ 
+ 	claim_removed_node = batadv_hash_remove(bat_priv->bla.claim_hash,
+-						batadv_compare_claim,
++						batadv_compare_claim_entry,
+ 						batadv_choose_claim,
+ 						&claim->key);
+ 	if (!claim_removed_node)
+-		goto free_claim;
++		return;
+ 
+ 	/* reference from the hash is gone */
+-	claim_removed_entry = hlist_entry(claim_removed_node,
+-					  struct batadv_bla_claim, hash_entry);
+-	batadv_claim_put(claim_removed_entry);
+-
+-free_claim:
+-	/* don't need the reference from hash_find() anymore */
+ 	batadv_claim_put(claim);
+ }
+ 
+@@ -940,10 +949,32 @@ static bool batadv_handle_request(struct batadv_priv *bat_priv,
+ 	return true;
+ }
+ 
++/**
++ * batadv_bla_unclaim() - delete a claim and announce it when it is our own
++ * @bat_priv: the bat priv with all the mesh interface information
++ * @primary_if: the primary hard interface of this batman mesh interface, may
++ *  be NULL to suppress the UNCLAIM frame
++ * @backbone_addr: originator address of the backbone of the claim
++ * @claim: the claim to be removed
++ */
++static void batadv_bla_unclaim(struct batadv_priv *bat_priv,
++			       struct batadv_hard_iface *primary_if,
++			       const u8 *backbone_addr,
++			       struct batadv_bla_claim *claim)
++{
++	/* unclaim in any case if it is our own */
++	if (primary_if && batadv_compare_eth(backbone_addr,
++					     primary_if->net_dev->dev_addr))
++		batadv_bla_send_claim(bat_priv, claim->key.addr,
++				      claim->key.vid,
++				      BATADV_CLAIM_TYPE_UNCLAIM);
++
++	batadv_bla_del_claim(bat_priv, claim);
++}
++
+ /**
+  * batadv_handle_unclaim() - check for UNCLAIM frame
+  * @bat_priv: the bat priv with all the mesh interface information
+- * @primary_if: the primary hard interface of this batman mesh interface
+  * @backbone_addr: originator address of the backbone (Ethernet source)
+  * @claim_addr: Client to be unclaimed (ARP sender HW MAC)
+  * @vid: the VLAN ID of the frame
+@@ -951,22 +982,26 @@ static bool batadv_handle_request(struct batadv_priv *bat_priv,
+  * Return: true if handled
+  */
+ static bool batadv_handle_unclaim(struct batadv_priv *bat_priv,
+-				  struct batadv_hard_iface *primary_if,
+ 				  const u8 *backbone_addr, const u8 *claim_addr,
+ 				  unsigned short vid)
+ {
+-	/* unclaim in any case if it is our own */
+-	if (primary_if && batadv_compare_eth(backbone_addr,
+-					     primary_if->net_dev->dev_addr))
+-		batadv_bla_send_claim(bat_priv, claim_addr, vid,
+-				      BATADV_CLAIM_TYPE_UNCLAIM);
++	struct batadv_bla_claim_key claim_key;
++	struct batadv_bla_claim *claim;
+ 
+ 	/* this must be an UNCLAIM frame */
+ 	batadv_dbg(BATADV_DBG_BLA, bat_priv,
+ 		   "%s(): UNCLAIM %pM on vid %d (sent by %pM)...\n", __func__,
+ 		   claim_addr, batadv_print_vid(vid), backbone_addr);
+ 
+-	batadv_bla_del_claim(bat_priv, claim_addr, vid);
++	ether_addr_copy(claim_key.addr, claim_addr);
++	claim_key.vid = vid;
++	claim = batadv_claim_hash_find(bat_priv, &claim_key);
++	if (!claim)
++		return true;
++
++	batadv_bla_del_claim(bat_priv, claim);
++	batadv_claim_put(claim);
++
+ 	return true;
+ }
+ 
+@@ -1213,8 +1248,8 @@ static bool batadv_bla_process_claim(struct batadv_priv *bat_priv,
+ 			return true;
+ 		break;
+ 	case BATADV_CLAIM_TYPE_UNCLAIM:
+-		if (batadv_handle_unclaim(bat_priv, primary_if,
+-					  ethhdr->h_source, hw_src, vid))
++		if (batadv_handle_unclaim(bat_priv, ethhdr->h_source, hw_src,
++					  vid))
+ 			return true;
+ 		break;
+ 
+@@ -1366,9 +1401,8 @@ static void batadv_bla_purge_claims(struct batadv_priv *bat_priv,
+ 				   "%s(): %pM, vid %d\n", __func__,
+ 				   claim->key.addr, claim->key.vid);
+ 
+-			batadv_handle_unclaim(bat_priv, primary_if,
+-					      backbone_gw->key.orig,
+-					      claim->key.addr, claim->key.vid);
++			batadv_bla_unclaim(bat_priv, primary_if,
++					   backbone_gw->key.orig, claim);
+ skip:
+ 			batadv_backbone_gw_put(backbone_gw);
+ 			batadv_claim_put(claim);
+@@ -2157,9 +2191,9 @@ bool batadv_bla_tx(struct batadv_priv *bat_priv, struct sk_buff *skb,
+ 			 */
+ 			batadv_dbg(BATADV_DBG_BLA, bat_priv, "%s(): Roaming client %pM detected. Unclaim it.\n",
+ 				   __func__, ethhdr->h_source);
+-			batadv_handle_unclaim(bat_priv, primary_if,
+-					      primary_if->net_dev->dev_addr,
+-					      ethhdr->h_source, vid);
++			batadv_bla_unclaim(bat_priv, primary_if,
++					   primary_if->net_dev->dev_addr,
++					   claim);
+ 			goto allow;
+ 		} else {
+ 			batadv_dbg(BATADV_DBG_BLA, bat_priv, "%s(): Race for claim %pM detected. Drop packet.\n",
 
 ---
 base-commit: 11431b38d0cd787a2e988416e7086dc1cf225055
-change-id: 20261128-limit-tvlv_unicast_send-9b64c7acfe0a
+change-id: 20261128-bla-del-claim-exact-b74f39101573
 
 Best regards,
 --  
