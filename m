@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8C4606A6A2
-	for <batman@archiver.kernel.org>; Sun,  6 Dec 2026 16:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C509F606A321
+	for <batman@archiver.kernel.org>; Sun,  6 Dec 2026 16:48:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=ApFlihVA
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=NmAW498+
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 4F884806E9
-	for <batman@archiver.kernel.org>; Sun, 06 Dec 2026 17:47:37 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 48AFA85CFF
+	for <batman@archiver.kernel.org>; Sun, 06 Dec 2026 17:48:07 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1796575657;
- b=Gh5CVKi4MeOVyG5voCgj0U/tOQ0AMg19ykK0sb965sdgVRytyGSqz3MrHMSwVklphZt8z
- w13Dzt5arrOA/iopqXcpW4bodvwnV3x2tJve9XoyAugqgBImW2FzGfLAwuKtLAdTmQHO0Eo
- 7UcYU7onhzxJK60DTcvp498iN5na+gI=
+ t=1796575687;
+ b=08dnqjBMG9Hz0xxL0QJoBxJvYcxp6lpVyUdHDMypxcISoDaw2GHwbsOS6boW0eNqpUG3P
+ a0ezIDPibTDkcoidSKJzbeamRQ2Q9y1Zy4nkK6ZiiqB3rHCY8iedcCk92Y1kiRCY9j+Rrw7
+ JkIXFK+loTM1M/TrG+VcuNM5G43iY0M=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1796575657; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1796575687; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=66wEOCG50WWBsn0r82RWSbXbZoZcx1E82UJuiPyT2Rc=;
- b=L5dGFoVeTkuAoCHQhWKBnTmfUY+64fYUuMwRodAxT0XA/gnxL30UhrJUAnEzz94pf8oem
- 5dF9GtLGevVCNuyDIq8FHU/gBB7jgA72eYy7lZSPQ+pXureuIOmTOJvlEgFkfsk6k/v0F6J
- MTL+6r2OOfqDuk7ha93wulNECvXfd1A=
+ list-archive; bh=DsBId3V/+Pj2kfGv/BchrIl3Qhet3AYcIW9FQQfjXVI=;
+ b=LtJDcpM1a70F28ep5b5UvO9i3da00Dpq/0XkVl2TJeFafGll4vrpQvtCeHqUBo1q/S5C6
+ CthEKNNeuqtP4qvguRtzdlc/AbNv//3zCq8T/eHwdsventPtOV4chypAGShmgPK8rlHg/Od
+ rRiVnSsHIUVBrlIpkkjfOJ8UUuRulhY=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=simonwunderlich.de;
  arc=pass;
@@ -33,49 +33,49 @@ Authentication-Results: open-mesh.org; dkim=pass header.d=simonwunderlich.de;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=simonwunderlich.de policy.dmarc=none
 Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 0D45A844F0
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sun, 06 Dec 2026 17:40:05 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796575215;
-	b=NJ+3jhMPM9/ar4CaFF++hAXPSBQCoA860bfPdkv7GFa6/I9meWbSWqNjw5jKGo7Er5Eje+
-	rQKSiiNqiPwf2fbTPmNysFo1t7Kq0h5BPGLrd9HPPJOjBA5CMV0xzljaxgCCfVpid8ZvkQ
-	1XCqfcQ3+Sd7exYEn4HPLaWYHTuIG1s=
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 3B2C48090B
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sun, 06 Dec 2026 17:40:06 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796575216;
+	b=L3MepdcKeS5o+1W2AqCeQYRslOQd2X/LpooMSMFZsSpOv3RfGtfp52TdjRe4Jd+AwvO1Xv
+	uFJbIR0vIsN87317yFCLMS1CKykn86DPWlRG2FpoJU0OMSHaNQu52CoEcxTLnu4RZ2fJWe
+	MS2FKiXG5HpZ+qrT5UVy4CawHBOGUUI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1796575215;
+	s=20121; t=1796575216;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=66wEOCG50WWBsn0r82RWSbXbZoZcx1E82UJuiPyT2Rc=;
-	b=YOaH5CrzQgoEqXKdSfnQd/kVbbFwEiasdSj6puWIBHMeSDqqwEh0XQDSv0kTEy+QGeaB0Q
-	5xgdkrQL17f6vDqqrMf/K5BC3zSZ8me+vIqtckGVSD6WxOjw80rEPewMke/z/op21ExiWk
-	fGiqRtU24ngv0pNt5Ih+u5Gu9Gxa/W0=
+	bh=DsBId3V/+Pj2kfGv/BchrIl3Qhet3AYcIW9FQQfjXVI=;
+	b=sdUPsYqAiKx8ikzW9Ng/OV/mkPAUO/AkoFA4iIQWiQnHIeT/9sa7aVmPWEcSNfOCyzximi
+	PiNWQFgG5xadbHnkWoOGEDH1nFvPyBY9dWoHHjvw1BDtiwYHiPPNqlCPGGufpcADgRZcEC
+	Km3Z3jmzCs/slVrnYE1PSOHp4ZX2KT8=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=simonwunderlich.de header.s=09092022 header.b=ApFlihVA;
+	dkim=pass header.d=simonwunderlich.de header.s=09092022 header.b=NmAW498+;
 	dmarc=pass (policy=none) header.from=simonwunderlich.de;
 	spf=pass (diktynna.open-mesh.org: domain of sw@simonwunderlich.de designates
  23.88.38.48 as permitted sender) smtp.mailfrom=sw@simonwunderlich.de
 Received: from kero.packetmixer.de
- (p200300fA272FFf8092F7dFC00a5Aa0Eb.dip0.t-ipconnect.de
+ (p200300fA272FFF8092F7DFc00a5AA0EB.dip0.t-ipconnect.de
  [IPv6:2003:fa:272f:ff80:92f7:dfc0:a5a:a0eb])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 92539FA2EF;
-	Sun, 06 Dec 2026 17:40:04 +0100 (CET)
+	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id E6B06FA2F0;
+	Sun, 06 Dec 2026 17:40:05 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796575204;
+	s=09092022; t=1796575206;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=66wEOCG50WWBsn0r82RWSbXbZoZcx1E82UJuiPyT2Rc=;
-	b=ApFlihVAz0BlDHB3Tu8dR0aJFlGTu+u8SFLi/t/U+s0QnSE3Kydjd4++QdUttIC6JVYS0P
-	E+RH64gshJhqyFRnZhVhkERMktnxxuX8edvmVorNLqQoGUL9xXW8zqg/0xaIzUKkw6lktb
-	Be+oZ67yEoNcz+2P4afNfuOZYnNGu4P1jxcSTyB16RRHLCs06b1iUXJCpk9UhA0uASCD+T
-	a+JVNKyWenqBXb6y1NZIc9eIThx0smDVbefBFzkU/gR3k4UXdf45IRCaMOVaObcaT0VDoy
-	Pj/UQgqu0gvZmG624mtmVKMMDzp57aA6uJQOQLQczsRUQGR1Sq0qlYOezYq+Bg==
+	bh=DsBId3V/+Pj2kfGv/BchrIl3Qhet3AYcIW9FQQfjXVI=;
+	b=NmAW498+j7g+GOL95o9o+NPLfUmeo9zLOq/5ID1LMjrR+sQFIOHE5on9MhPhL6tAT4V8z1
+	/nmU1FrnBGlPO58RDPk98c2WhHi1dHhRwDOvOGY4HttJROGoY3TYetK3GsGVJTEMdKlO5a
+	2InE8/af+Lv+NJgZn5hWztd6P42wDPV4S04DmSpiMHtCJfnzME55ue7XsVEelUDhC0fSSX
+	SXGik/8onStHIBaLaNkjV6soSqBSDzkpSU4xOYMgpoWvLIBeLMqTTkAXaWPj5tn23Ccv4+
+	G4+zuaoCUonGTTPdQT7zcnvd3uEDa0VRsSE+6URsvxfLMtvqzXNKG3wGvOJ1jg==
 From: Simon Wunderlich <sw@simonwunderlich.de>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -87,18 +87,18 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Sven Eckelmann <sven@narfation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Simon Wunderlich <sw@simonwunderlich.de>
-Subject: [PATCH net-next 11/15] batman-adv: tt: clarify uncounted state of new
- local entries
-Date: Sun,  6 Dec 2026 17:39:50 +0100
-Message-ID: <20261206163954.1957972-12-sw@simonwunderlich.de>
+Subject: [PATCH net-next 12/15] batman-adv: tt: mention purge of pending
+ clients as concurrent removal
+Date: Sun,  6 Dec 2026 17:39:51 +0100
+Message-ID: <20261206163954.1957972-13-sw@simonwunderlich.de>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206163954.1957972-1-sw@simonwunderlich.de>
 References: <20261206163954.1957972-1-sw@simonwunderlich.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: KVEE6DXQQP5SMDNDVH6R4AOQE5LAB7VX
-X-Message-ID-Hash: KVEE6DXQQP5SMDNDVH6R4AOQE5LAB7VX
+Message-ID-Hash: SIUDHL56X76URODQCCVS4IPLL2VEQBKY
+X-Message-ID-Hash: SIUDHL56X76URODQCCVS4IPLL2VEQBKY
 X-MailFrom: sw@simonwunderlich.de
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -112,7 +112,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/KVEE6DXQQP5SMDNDVH6R4AOQE5LAB7VX/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/SIUDHL56X76URODQCCVS4IPLL2VEQBKY/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -129,35 +129,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Sven Eckelmann <sven@narfation.org>
 
-The comment in batadv_tt_local_unhash() states that an entry with
-BATADV_TT_CLIENT_NEW was never counted. But batadv_tt_local_commit_change()
-can bring an already counted entry back into the BATADV_TT_CLIENT_NEW state
-and uncounts it. The flag only means that the entry is currently not
-counted.
+The kernel-doc of batadv_tt_local_remove_entry() only names
+batadv_tt_local_commit_change() as concurrent context which can remove
+the entry. But batadv_tt_local_purge_pending_clients() removes
+BATADV_TT_CLIENT_PENDING entries too. It is called by
+batadv_tt_local_resize_to_mtu() under the commit_lock. This lock is not
+taken by batadv_tt_local_remove_entry().
+
+Both removals are only kept away by the hash bucket list_lock and the
+flags_lock of the entry. Mention batadv_tt_local_purge_pending_clients()
+in the kernel-doc as well.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261123171827.3294525-2-sw%40simonwunderlich.de?part=13
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
 ---
- net/batman-adv/translation-table.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/batman-adv/translation-table.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index 8f39d21c351b..252ca1306873 100644
+index 252ca1306873..e2275edaa40a 100644
 --- a/net/batman-adv/translation-table.c
 +++ b/net/batman-adv/translation-table.c
-@@ -1861,8 +1861,8 @@ static void batadv_tt_local_unhash(struct batadv_priv *bat_priv,
- 	hlist_del_init_rcu(&tt_common->hash_entry);
- 	atomic_inc(&hash->generation);
- 
--	/* An entry which still carries BATADV_TT_CLIENT_NEW was never counted
--	 * and must not be uncounted here.
-+	/* An entry which carries BATADV_TT_CLIENT_NEW is currently not counted
-+	 * because its ADD was not committed yet. It must not be uncounted here.
- 	 */
- 	if (!(tt_common->flags & BATADV_TT_CLIENT_NEW))
- 		batadv_tt_local_size_dec(bat_priv, tt_common->key.vid);
+@@ -1946,8 +1946,9 @@ batadv_tt_local_set_pending(struct batadv_priv *bat_priv,
+  *
+  * All checks and modifications happen under the hash bucket list_lock and the
+  * flags_lock of the entry. This prevents a concurrent
+- * batadv_tt_local_commit_change() from removing the entry and
+- * batadv_tt_local_refresh() from modifying it after it was checked.
++ * batadv_tt_local_commit_change() or batadv_tt_local_purge_pending_clients()
++ * from removing the entry and batadv_tt_local_refresh() from modifying it after
++ * it was checked.
+  */
+ static void
+ batadv_tt_local_remove_entry(struct batadv_priv *bat_priv,
 -- 
 2.47.3
 
