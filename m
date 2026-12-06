@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB23606A31F
-	for <batman@archiver.kernel.org>; Sun,  6 Dec 2026 16:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A1B606A31F
+	for <batman@archiver.kernel.org>; Sun,  6 Dec 2026 16:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=xzogoruY
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=rL4BSFFS
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 0A42B85393
-	for <batman@archiver.kernel.org>; Sun, 06 Dec 2026 17:42:09 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 3673D85470
+	for <batman@archiver.kernel.org>; Sun, 06 Dec 2026 17:42:45 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1796575329;
- b=dpeNRwyN1iLmCWJymJJZ9krIkSXFw3AhOb0MVSm8N/7dfYe2igXEoK24iidBCBR4FX0OZ
- 9++Xc5STbWOTE9cMGXrCh254CJFUs8sDtPAm5blqAdrgt8ZEpOA19v5z/btmxuVOBycry8z
- 12/5DwT4LZGy4nTo2SO9rhhI0HpyZ1U=
+ t=1796575365;
+ b=OgRl01Ea0T2ysriBdc5NIlp4KxlCt3kpCFZEZvroE18c7f4VPNp8ZQtwrCwRzaVpOE8e1
+ BH2t/61lcRs2rByt9rMXNRFXKncEeRW6zivzA0fIEYvoKvk7lF7gy5DZQLFOLn+a7sjOxpj
+ sE8oFjtvW2IHinwxogjPHkFpbZPEo2Q=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1796575329; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1796575365; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=hbm16xhVcVAXE60CSXEll8BQ7AIhIi6wT5AalXJdmec=;
- b=AM8aKiVemynvFAho8agApmj5J5QVgbf4anwYMlh4JYzQ008bJHXWm+aKHbl5rzGdok8Ma
- GLxioBOevTESxXXgtAiAUP/g7+u/WVcgF5P4EP6zn/pRDD5casEwJvg6FZ7EWyUiE6QdJ8x
- x3+cDrM+xHXJYTOjyvFxt95sBSbsgE4=
+ list-archive; bh=O6Jomsg/c7m65EVQoiKftMat4t/KV0MwM4/HeV63Tp0=;
+ b=sCWzCN9njURkWQF0Gpb+aQGoC1KdFQmuZ/gcePo+wTh3QkzYXcR84rCit3uMSo0N9CL8t
+ SV5SqqnDIek/0CDEMJ+SO+gm/dKjHuKKrkNr36NOxZXTZxSVS4P2iKwMRh+z0cYftNcTuk4
+ iaNsF0mc/QU0YlX3IditgUZcivfAaZ8=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=simonwunderlich.de;
  arc=pass;
@@ -32,51 +32,48 @@ ARC-Authentication-Results: i=2; open-mesh.org;
 Authentication-Results: open-mesh.org; dkim=pass header.d=simonwunderlich.de;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=simonwunderlich.de policy.dmarc=none
-Received: from mail.simonwunderlich.de (mail.simonwunderlich.de
- [IPv6:2a01:4f8:c17:e8c0::1])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 588A884173
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sun, 06 Dec 2026 17:40:04 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796575204;
-	b=OcY2Fg82jN5jCCWKqI9wQXjkhcV37isTd9L1nnx20Kz1eSZGqszVtmr0CbHO8AR+9/SAUx
-	WXwYkXvR1uAEgBPKSN2Jp+C47h6g2R1GAC4SV1/iBHvV/AsDPxgSPli0OluNONoxhxENP4
-	nDuJQRzNy0ppOZ2uEWXUtnqtQ1IIUpY=
+Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 805BA8430A
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sun, 06 Dec 2026 17:39:56 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796575206;
+	b=SmbYMGcHKsIakAIhi/bfnOlBi61xQl47H3k//wqx1toTkLR+eBVbI6mbRK3zFO1x0RRSCF
+	J/Hg0s52AB8x9UqXOaCTwcAsbBTNr4AvrpJt2arcv6XOkkNKfCEcd5dOKSZvcoCpO91DXL
+	1cN5IqsBHK4hltj45jbM67sivGs2Fj4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1796575204;
+	s=20121; t=1796575206;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hbm16xhVcVAXE60CSXEll8BQ7AIhIi6wT5AalXJdmec=;
-	b=UnWsYUpVa3c/c0QfcDCc2RGlFtbolylTD4Nss56b7yS9n3Phfyf9YlshsgXpJvKjquGlKG
-	ADmN8wWd9LLpMwoPkEUZmQ0W2blreTfuP7F+YTSo5SZERm60qQC0MzJusuS71G8VWQlTtS
-	MHsgY9KAN6ks68xQVcoEvhOp0hBK05s=
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=O6Jomsg/c7m65EVQoiKftMat4t/KV0MwM4/HeV63Tp0=;
+	b=Un4AmKHMRAeEYLcbhMDL2TKMR8aDvNEiF6Cqxoc/L3QqoHQHwZClLxj/4aj0409ibNTRBT
+	T0y5tX6DOo0XARbR9T3hx9kVURxcB9sLsfcPPFhcAPqFB59S2GAuSiK3ObjBCakiWuEH75
+	/TkUFuWGxnGlQUkA3og5Q0iejisKTlI=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=simonwunderlich.de header.s=09092022 header.b=xzogoruY;
+	dkim=pass header.d=simonwunderlich.de header.s=09092022 header.b=rL4BSFFS;
 	dmarc=pass (policy=none) header.from=simonwunderlich.de;
 	spf=pass (diktynna.open-mesh.org: domain of sw@simonwunderlich.de designates
- 2a01:4f8:c17:e8c0::1 as permitted sender) smtp.mailfrom=sw@simonwunderlich.de
+ 23.88.38.48 as permitted sender) smtp.mailfrom=sw@simonwunderlich.de
 Received: from kero.packetmixer.de
- (p200300fa272FFf8092f7dfc00a5AA0Eb.dip0.t-ipconnect.de
+ (p200300FA272Fff8092f7DFC00A5aA0eB.dip0.t-ipconnect.de
  [IPv6:2003:fa:272f:ff80:92f7:dfc0:a5a:a0eb])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 121FAFA2EE;
-	Sun, 06 Dec 2026 17:40:04 +0100 (CET)
+	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 660F2FA004;
+	Sun, 06 Dec 2026 17:39:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796575204;
+	s=09092022; t=1796575195;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hbm16xhVcVAXE60CSXEll8BQ7AIhIi6wT5AalXJdmec=;
-	b=xzogoruY8vX/jeqXk+9I0LPN6e5bg6Z5m7XbYOFOnSavrf9dkCb3e/ALNd4CwCFrKvQ33+
-	Xa45vtuhwaXJz8xD6D3z2VR+fFC6tvU1neXJjD6pZTfRRH92z+4ZXazrQvs7UjHRGIAS4n
-	31MFkEmvEOzS+Yz9V/q8HVZDywGI284HFLX7LxvIslYeYTYlUQMjlCQAAJg6e3UHDkQcnS
-	rzYf2oUFiPDXxUgGHR1RJWAccGT+KYP8F6MAGko8Yate5b99ZeG6woLnaxjih04gLR5y4+
-	OpLSqtcgATIWZiUCyGM8YP9962AUQtynpUenCOwXZKNnhwdQJoU1Fm0sRVZ0uA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=O6Jomsg/c7m65EVQoiKftMat4t/KV0MwM4/HeV63Tp0=;
+	b=rL4BSFFSIq34K9UC+ho8zVhB+l58jtuIl+Xycm0+tzrH93M2ZRCr8T3yDaTZg7IpHEMeSt
+	R03RrL72myOVtUBV2UZSk9SADb2C6McYhIh7tgxsTgTHtXizADvdYRdy1sTTZ8PsUBDsY2
+	B75/++IpzaQ8EavBLF3xhwNsrGesdlF6a5f79TG7BJjD0Bs5W/yAi2M2shlxDAEUP4nLZ3
+	QZFT1V0iuwC8137ABNWVaazc2ME32K5StZIkhR7mKfBUo8edIxSvmcYNIekkSA62FYLBVQ
+	TUg+FO7xLvqxgip7Y/VOozTrvasrFf8co8cpbPq41uG+3BskkeZOk11Ugiggfw==
 From: Simon Wunderlich <sw@simonwunderlich.de>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -85,21 +82,17 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
 	b.a.t.m.a.n@lists.open-mesh.org,
-	Sven Eckelmann <sven@narfation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
 	Simon Wunderlich <sw@simonwunderlich.de>
-Subject: [PATCH net-next 10/15] batman-adv: tt: sync requirements of unhash
- helpers for local entries
-Date: Sun,  6 Dec 2026 17:39:49 +0100
-Message-ID: <20261206163954.1957972-11-sw@simonwunderlich.de>
+Subject: [PATCH net-next 00/15] pull request for net-next: batman-adv
+ 2026-12-06
+Date: Sun,  6 Dec 2026 17:39:39 +0100
+Message-ID: <20261206163954.1957972-1-sw@simonwunderlich.de>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206163954.1957972-1-sw@simonwunderlich.de>
-References: <20261206163954.1957972-1-sw@simonwunderlich.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: PZZAG7NSMOXGVFMDEILTCEFAJSISOBHH
-X-Message-ID-Hash: PZZAG7NSMOXGVFMDEILTCEFAJSISOBHH
+Message-ID-Hash: YOZAO34LEUPI7E46PRTDMTF5U4X7HZRO
+X-Message-ID-Hash: YOZAO34LEUPI7E46PRTDMTF5U4X7HZRO
 X-MailFrom: sw@simonwunderlich.de
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -113,56 +106,100 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/PZZAG7NSMOXGVFMDEILTCEFAJSISOBHH/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/YOZAO34LEUPI7E46PRTDMTF5U4X7HZRO/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
 List-Owner: <mailto:b.a.t.m.a.n-owner@lists.open-mesh.org>
 List-Post: <mailto:b.a.t.m.a.n@lists.open-mesh.org>
 List-Subscribe: <mailto:b.a.t.m.a.n-join@lists.open-mesh.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_NONE,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sven Eckelmann <sven@narfation.org>
+Dear net maintainers,
 
-batadv_tt_local_unhash_pending() removes the entry via
-batadv_tt_local_unhash() and therefore inherits its requirements. But its
-kernel-doc only asks for the hash bucket list_lock and the flags_lock.
+here is another cleanup pull request of batman-adv to go into net-next.
 
-Sync it with the kernel-doc of batadv_tt_local_unhash(): the caller must
-have checked that the entry is still part of the local table and has to
-drop the reference of the hash after it released the flags_lock.
+Please pull or let me know of any problem!
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261123171827.3294525-2-sw%40simonwunderlich.de?part=12
-Signed-off-by: Sven Eckelmann <sven@narfation.org>
-Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
----
- net/batman-adv/translation-table.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you,
+      Simon
 
-diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index b6749fed3a16..8f39d21c351b 100644
---- a/net/batman-adv/translation-table.c
-+++ b/net/batman-adv/translation-table.c
-@@ -4644,10 +4644,10 @@ void batadv_tt_free(struct batadv_priv *bat_priv)
-  * it.
-  *
-  * The caller must hold the hash bucket list_lock and the flags_lock of the
-- * entry.
-+ * entry. It must have checked that the entry is still part of the local table.
-  *
-  * Return: true if the entry was unhashed and the caller has to drop the
-- * reference of the hash, false otherwise.
-+ * reference of the hash after it released the flags_lock, false otherwise.
-  */
- static bool
- batadv_tt_local_unhash_pending(struct batadv_priv *bat_priv,
--- 
-2.47.3
+The following changes since commit a859ae9d28de739ad791a5f83482808665d706f9:
 
+  batman-adv: tt: drop ADD+DEL events of never announced clients (2026-11-20 08:33:06 +0100)
+
+are available in the Git repository at:
+
+  https://git.open-mesh.org/batadv.git tags/batadv-next-pullrequest-20261206
+
+for you to fetch changes up to a450dfb628572d6f87ad95220943b2fe7af950ca:
+
+  batman-adv: correct kernel-doc of return values (2026-12-06 17:02:23 +0100)
+
+----------------------------------------------------------------
+This cleanup patchset includes the following patches, all by
+Sven Eckelmann:
+
+- "batman-adv: tt: drop ADD+DEL events of never announced clients"
+  reverted (from last pull request, issues with roaming clients)
+
+- remove unused debug log setup declarations
+
+- tt: don't allocate for updates of queued local changes
+
+- tt: fix return value of batadv_tt_init
+
+- tt: commit sync flags of local entries with their ADD
+
+- tt: limit response for other node to single TVLV size
+
+- tvlv: don't send unicast TVLV with truncated length
+
+- bat_v: don't compare throughput of neighbors by subtraction
+
+- kernel doc fixes and clarifications (7 patches)
+
+----------------------------------------------------------------
+Sven Eckelmann (15):
+      Revert "batman-adv: tt: drop ADD+DEL events of never announced clients"
+      batman-adv: remove unused debug log setup declarations
+      batman-adv: tt: don't allocate for updates of queued local changes
+      batman-adv: tt: fix return value of batadv_tt_init
+      batman-adv: tt: commit sync flags of local entries with their ADD
+      batman-adv: tt: limit response for other node to single TVLV size
+      batman-adv: tvlv: don't send unicast TVLV with truncated length
+      batman-adv: bat_v: don't compare throughput of neighbors by subtraction
+      batman-adv: mcast: document rtr want lists in want_lists_lock
+      batman-adv: tt: sync requirements of unhash helpers for local entries
+      batman-adv: tt: clarify uncounted state of new local entries
+      batman-adv: tt: mention purge of pending clients as concurrent removal
+      batman-adv: unify kernel-doc about refcount of returned objects
+      batman-adv: fix typos in kernel-doc
+      batman-adv: correct kernel-doc of return values
+
+ net/batman-adv/bat_iv_ogm.c            |  15 +-
+ net/batman-adv/bat_v.c                 |  10 +-
+ net/batman-adv/bat_v_elp.c             |   4 +-
+ net/batman-adv/bridge_loop_avoidance.c |  14 +-
+ net/batman-adv/distributed-arp-table.c |  13 +-
+ net/batman-adv/hard-interface.c        |   2 +-
+ net/batman-adv/hash.h                  |   2 +-
+ net/batman-adv/log.h                   |  18 --
+ net/batman-adv/main.c                  |   2 +-
+ net/batman-adv/mesh-interface.c        |   4 +-
+ net/batman-adv/multicast.c             |   6 +-
+ net/batman-adv/multicast_forw.c        |   9 +-
+ net/batman-adv/originator.c            |  29 ++--
+ net/batman-adv/routing.c               |   5 +-
+ net/batman-adv/send.c                  |  12 +-
+ net/batman-adv/tp_meter.c              |   4 +-
+ net/batman-adv/translation-table.c     | 301 +++++++++++++++------------------
+ net/batman-adv/tvlv.c                  |  11 +-
+ net/batman-adv/types.h                 |  17 +-
+ 19 files changed, 217 insertions(+), 261 deletions(-)
