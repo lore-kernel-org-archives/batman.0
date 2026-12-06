@@ -2,215 +2,238 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387CC606A322
-	for <batman@archiver.kernel.org>; Wed,  2 Dec 2026 19:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA98B606A33F
+	for <batman@archiver.kernel.org>; Sun,  6 Dec 2026 16:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JF+0vM9/
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=MKUqjr9D
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id BA64F8430A
-	for <batman@archiver.kernel.org>; Wed, 02 Dec 2026 20:41:26 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 2D4B4844EB
+	for <batman@archiver.kernel.org>; Sun, 06 Dec 2026 17:40:07 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1796240486;
- b=C85f2nsUe+RNI312ovKNtBvRC+0qnNaYOLSU0/HNJjSLJYYeR6JlOWQ937rwiBf1QtJKB
- XeBjchxvBXb0JOIXXDR6l1JA1m9kmjj6T8SOL0eBjZpT0CbGNrTugEkz+yhS2tewWoz6eEi
- 5syXXbk/x7NVyKx8uAuRdXq0iNMfTGU=
+ t=1796575207;
+ b=vd7gxLihUu+jm6zkzPO/vaU7eiyaRGRvlmzZ6Aj7ACqRuoUBd1gwROIX8FDIC7xMRzGnZ
+ 8nDmH8eFq0T0dRKY1HyypFV9exJpezsLPwDhrtG0sBTeGHoB9OrCPFWKtUdiq/HBCbrFefJ
+ ued52icTNUAhyaU0H7liRaq2Ebm4/go=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1796240486; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1796575207; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
- b=cDx9kwqBskfTPnFPWrBG/ArUszNC8R70k5P21dixQ3T2NEbhf/o2HczU4AqAFvAY5RkRP
- zRjTacAC/Oo9fy99juUQ5LwONgTsXEwAMufC7NXZb5BIxwViPXpriKmDCbqYEPC9dl3HA6B
- QJZcJD8on5EF0DWnoyRZ97V6I+RXF1U=
+ list-archive; bh=3xlQt3T9TwImqixliofmJPWzpXXUsRc/nodOtyuTllg=;
+ b=UhGqIAb6/7Z68oElGlG4h9yvNq1lq2J/EZzPNCGAOdHQr0Pp34Ds5UGbxq3ZU7/3xZ+T+
+ YykeIRwKV3fPgZpqdW6NBMpO2QftB1XlrsQnZkY71hyAl+oBHrLcYRk69KKtQ8/DiI91y1V
+ zW9RtpEJB7A3LmwPUT6knNik78apYeY=
 ARC-Authentication-Results: i=2; open-mesh.org;
- dkim=pass header.d=redhat.com;
+ dkim=pass header.d=simonwunderlich.de;
  arc=pass;
- dmarc=pass header.from=redhat.com policy.dmarc=quarantine
-Authentication-Results: open-mesh.org; dkim=pass header.d=redhat.com;
+ dmarc=pass header.from=simonwunderlich.de policy.dmarc=none
+Authentication-Results: open-mesh.org; dkim=pass header.d=simonwunderlich.de;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=redhat.com policy.dmarc=quarantine
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id 4C27D82213
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Wed, 02 Dec 2026 17:24:05 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796228645;
-	b=mUuRTz4vPkXmE1/3ifL9b4M3I1GAwti8Ep+c+uop0FaiUjKXMSM7G0sdtI/R7afslIWFgz
-	TqetBgpxYsKaoTslJL10G2LN3X2Q14xipfb5qFnG5/3CrModJoIaXNGfvU1I4xdwjxbY3s
-	c7UMFpO/NgFAuJ9S/Cge3tg8XMtR/tE=
+ dmarc=pass (Used From Domain Record) header.from=simonwunderlich.de policy.dmarc=none
+Received: from mail.simonwunderlich.de (mail.simonwunderlich.de
+ [IPv6:2a01:4f8:c17:e8c0::1])
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id C875F83AB1
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sun, 06 Dec 2026 17:39:59 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796575199;
+	b=JpQZXGf2SSuXn0blNjunjayfzeTNzxhCpDg+7c9WmQKZhB4Dj2FCCEfUErto2AebET67ie
+	9J7RlCINjd7sDTj5XRRCeTTjIb0GWbH5n0j58Xb/u+RsnAqALEk5AEwlvwxaA2r9po2oOh
+	7X66X7RcbG5tk4agLFKoB/NcaQrM3/c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1796228645;
+	s=20121; t=1796575199;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
-	b=MegmOQz67BgMi1LiZZfQAK+47SRvN3spVqD2bNr8dDGBFG7/e54faD++iitnf+6B0S0apl
-	TQKvimVLgvVNplhIUzVu9lW2omyviIE0kHXBBS2TyUGQIvBFnXa9XaG0TfyU5tAcN9KHq+
-	jDU2O912K0Wn5w836WE7Fa252RBs6eo=
+	bh=3xlQt3T9TwImqixliofmJPWzpXXUsRc/nodOtyuTllg=;
+	b=WpFYuBW7c+HjeWnIjzQXyi8K8mGGNc+voZBNiakS6KtAv01l5TEMEHe1WLZIjPzpKeJzgs
+	JetmC27semLA4FFe6LluP+QvYV2oik06xujFvvFmzif/erpiwRNMfwkLdJP95arbHLo8NV
+	HIULkdOQx9l9ELapckP39Qh5t2g149U=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b="JF+0vM9/";
-	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (diktynna.open-mesh.org: domain of pabeni@redhat.com designates
- 170.10.129.124 as permitted sender) smtp.mailfrom=pabeni@redhat.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796228643;
+	dkim=pass header.d=simonwunderlich.de header.s=09092022 header.b=MKUqjr9D;
+	dmarc=pass (policy=none) header.from=simonwunderlich.de;
+	spf=pass (diktynna.open-mesh.org: domain of sw@simonwunderlich.de designates
+ 2a01:4f8:c17:e8c0::1 as permitted sender) smtp.mailfrom=sw@simonwunderlich.de
+Received: from kero.packetmixer.de
+ (p200300fA272fff8092F7DFC00A5aa0eb.dip0.t-ipconnect.de
+ [IPv6:2003:fa:272f:ff80:92f7:dfc0:a5a:a0eb])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256)
+	(No client certificate requested)
+	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 01FB8FA115;
+	Sun, 06 Dec 2026 17:39:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
+	s=09092022; t=1796575198;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
-	b=JF+0vM9/gZ/k+3CeK6xldZJYxb9+XNCISdcVkIJzAv8lnKRVEN90RzDiHbrLE5ZxqsgAfB
-	6xTkG3090nkaXf6eD2ZWgk0823SHYpha8R2ZYyw8GJLluGlJyv0kLKy7b2FA0uuWdgZIF7
-	18rkjsQVGqCqxG/A8+3x3WTSl2VtARY=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-683-EKB3kIb_NpSYDwUsEPefvQ-1; Wed, 2 Dec 2026 16:24:02 +0000
-X-MC-Unique: EKB3kIb_NpSYDwUsEPefvQ-1
-X-Mimecast-MFC-AGG-ID: EKB3kIb_NpSYDwUsEPefvQ_1796228641
-Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4bb68d624baso97325275e9.2
-        for <b.a.t.m.a.n@lists.open-mesh.org>;
- Wed, 02 Dec 2026 08:24:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228641; x=1796833441;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
-        b=A50tfi2ELGahd2aWulMDexnpLW9PDXbAjT8Y8R5M2l+LEDhjKdEgtl/vH7JD+hkWgN
-         yPnmHIVso0fVgqoX6dD00ElKsk1IK/KQfSz4ILYo3c5GORVsmD4ZLceUVqsZqRyPPZLJ
-         rqQ6eaUFHiyEW+NKMPA20OenU1Ei92RGcV+oR0mautOkGeaPKwJGapSYt8BtmPEre7l9
-         Say5Kr7FRZ1mYMM6gMlkn0v1TiDpQgK2Zlsk3/SwFHv0QTxCFQa2ukyjGD+YNp4ZLR9X
-         p9s2HhbuiTgpnI8l6pK28hxve5XKuxBt+k7VftlHVorpVcCbXeCZ12EnPvcNrJilmNKS
-         i13Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErFOfW/Hz6NmTiolojSko9qa4F5bGhDmUoOCaeLJ8DsngzZl5Z4dpx/Cty4dVnjPZrQLFLBo5dQOSu69mA==@lists.open-mesh.org
-X-Gm-Message-State: APuU4Z/eLnQRgkvSAP4w9X2MEP9sFsT9LvZ4NZhZdINCW5DA8zo+bBUF
-	plHQfam95clKHsDM0XNgRGA7dPI+sTWIVB2byqCVaTRu1esz0uxC9ikiwf+bX6op50Q8Hvi6/on
-	mUAkrQY230tS0TmyZabrt3hNV2poPZYPBhTeAN7Vb6gCB4kMa2mgCWquW+FoQ5rTX7yDD4Q==
-X-Gm-Gg: AZFdTZf8T+Swha8hIAgzi5cNENkS+s/AR+Hg4ywfhQPizuXLoUz1rmZHe+U7H1wUqPa
-	U33G3oSjLrkO0hj62zyBCv6WCIZClm5hHQW+T9UqVLcpswaBvooDcykmMl+vEtP9kXKv5iO7FB7
-	w0oHt/bqLj9bT6u5bGtIEubuAb2qKdDrumOBzjskJCkUeTtpgz+9pbTUW05H8iKbNxwc8JB87Hx
-	fi9cKaPUdTJmNAhMs6iqrFOP3FuQW1d411UQweij5rQlHmnDbPc8Oow5/85fvdR8NCSRP4Ab+Ut
-	aRCdgAbkSy4pok6t6+fbb1cbeMc5D2yAxxavI2TBSncjpVlKBBnX3ELefP/ngv+ZHqy3iDPcBfm
-	le/4HglmZBaD1ar4c+83QQ0Bh5SgKovFGiGarDEYfipFr4wyjxL1QFTNZgRjKOaU/fRhYyqjPX7
-	PMqdko+WHAkhhN0UvJump4vUkgjEo6Yn2slnhaL2CMqZM=
-X-Received: by 2002:a05:600c:c173:b0:4a1:813f:2a60 with SMTP id
- 5b1f17b1804b1-4bb88800134mr795379215e9.11.1796228640876;
-        Wed, 02 Dec 2026 08:24:00 -0800 (PST)
-X-Received: by 2002:a05:600c:c173:b0:4a1:813f:2a60 with SMTP id
- 5b1f17b1804b1-4bb88800134mr795378495e9.11.1796228640400;
-        Wed, 02 Dec 2026 08:24:00 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it.
- [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61f558sm80304328f8f.58.2026.12.02.08.23.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 08:23:59 -0800 (PST)
-Message-ID: <32654b3f-76ba-4830-b351-1bfcf93cf740@redhat.com>
-Date: Wed, 2 Dec 2026 17:23:58 +0100
+	bh=3xlQt3T9TwImqixliofmJPWzpXXUsRc/nodOtyuTllg=;
+	b=MKUqjr9DVh1i7MH9Q7mJCsiISvAYTp+LD/2Be//oadmIXeAIIlCDwd+Qh69k+cVp+EE/61
+	EVa8ub6dRnnfMAqtvEbj5wzNYjDeZP0G0/1Cwf0Q++zUgMVVAR63YKTaTdi9uttNsHp4Eq
+	Asqd99PoV67xxcwKMQFFK+rO4kWTuwWiFsM53CArPCDlQHDP8slsl50SdyxwaBpe71No7c
+	S3qWijKluAxsB/yxyz+eWRDzpIkQ+aCKvkuEAaF4+YwQvSBelyEAr3ra61FgkHuetxW1cm
+	qqq45Fuj0KOF+iTflveegMBfup3+OmLjgDB+W5uP44BfE65tDrRfE9yDuEABwQ==
+From: Simon Wunderlich <sw@simonwunderlich.de>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	b.a.t.m.a.n@lists.open-mesh.org,
+	Sven Eckelmann <sven@narfation.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Simon Wunderlich <sw@simonwunderlich.de>
+Subject: [PATCH net-next 03/15] batman-adv: tt: don't allocate for updates of
+ queued local changes
+Date: Sun,  6 Dec 2026 17:39:42 +0100
+Message-ID: <20261206163954.1957972-4-sw@simonwunderlich.de>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206163954.1957972-1-sw@simonwunderlich.de>
+References: <20261206163954.1957972-1-sw@simonwunderlich.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 01/15] batman-adv: document refcount of returned
- objects
-To: Sven Eckelmann <sven@narfation.org>, sw@simonwunderlich.de,
- netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, horms@kernel.org, b.a.t.m.a.n@lists.open-mesh.org
-References: <20261123171827.3294525-2-sw@simonwunderlich.de>
- <179554083742.3135.4885971613759489815@kernel.org>
- <2939196.BEx9A2HvPv@sven-desktop>
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <2939196.BEx9A2HvPv@sven-desktop>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: D_g1mj5JeUlQZ9v0arfbs4MXafCb_Q0aP-5ZLmFQa-E_1796228641
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MailFrom: pabeni@redhat.com
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: C2RQ5ONR2IE4BGRX53ISSREKZW4LCZDT
+X-Message-ID-Hash: C2RQ5ONR2IE4BGRX53ISSREKZW4LCZDT
+X-MailFrom: sw@simonwunderlich.de
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-1;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-2;
- header-match-b.a.t.m.a.n.lists.open-mesh.org-3; emergency; member-moderation
-Message-ID-Hash: 6YMVVREDNZLFUN4OMQG6FK4X2LZQRZRV
-X-Message-ID-Hash: 6YMVVREDNZLFUN4OMQG6FK4X2LZQRZRV
-X-Mailman-Approved-At: Wed, 02 Dec 2026 20:41:18 +0100
+ header-match-b.a.t.m.a.n.lists.open-mesh.org-3; emergency; member-moderation;
+ nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size;
+ news-moderation; no-subject; digests; suspicious-header
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/6YMVVREDNZLFUN4OMQG6FK4X2LZQRZRV/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/C2RQ5ONR2IE4BGRX53ISSREKZW4LCZDT/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
 List-Owner: <mailto:b.a.t.m.a.n-owner@lists.open-mesh.org>
 List-Post: <mailto:b.a.t.m.a.n@lists.open-mesh.org>
 List-Subscribe: <mailto:b.a.t.m.a.n-join@lists.open-mesh.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_NONE,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Sven Eckelmann <sven@narfation.org>
 
-On 11/24/26 22:11, Sven Eckelmann wrote:
-> On Tuesday, 24 November 2026 18:20:37 CET netdev-bot+sashiko@kernel.org wrote:
->> Earlier, the message gives "(with increased refcnt)" as an example of
->> wording that already documents this. The diff then removes that wording
->> and rewrites it in batadv_gw_get_selected_gw_node(),
->> batadv_gw_get_selected_orig(), batadv_hardif_get_by_netdev(),
->> batadv_primary_if_get_selected(), batadv_orig_hash_find() and all of the
->> netlink.c getters.
->>
->> The same happens to "with an initialized reference counter" in
->> batadv_tt_local_create() and batadv_tt_global_create(). It also happens to
->> "it with an increased refcounter" in batadv_tt_global_orig_entry_find().
->>
->> On the other hand, the other existing phrasing is left alone:
->>
->>      * The object is returned with refcounter increased by 1.
->>
->> It is still in batadv_orig_node_vlan_new(), batadv_orig_router_get(),
->> batadv_orig_ifinfo_get(), batadv_orig_ifinfo_new(),
->> batadv_neigh_ifinfo_get(), batadv_neigh_ifinfo_new() and
->> batadv_last_bonding_get().
-> 
-> 
-> Will sync the remaining kernel-doc in a follow up patch:
-Picking this reply randomly to share a few tips that will possible
-make future PRs easier.
+__batadv_tt_local_event() allocates the new change before it searches
+changes_list for an already queued change of the same client. But the
+new change is only needed when no such change was found. For ADD+ADD,
+DEL+DEL, DEL+ADD and ADD+DEL, only the flags of the queued change are
+replaced and the just allocated change is freed again.
 
-Note that this PR is fine. I'll merge it soon.
+A failed allocation therefore also drops events which don't need any
+memory. The queued change then keeps its outdated flags.
 
-Sashiko comments with 'Low' prio could be safely ignored.
-Ask for fixes tag and cc: stable for net-next should be ignored
-(as you already inferred).
-Sashiko has problems with patch dependencies, should be ignored
-(as you already inferred).
+Search for the queued change first and only allocate a new one when the
+client has no queued change. The update of a queued change can then no
+longer fail.
 
-Note that ATM we are not opposing to fixes tag in net-next patches,
-where/when it make sense, because Linus explicitly asked to redirect
-low impact non regression fixes to net-next, even if they are actually
-fixes. Such patches could carry a fixes tag.
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261123171827.3294525-2-sw%40simonwunderlich.de?part=11
+Signed-off-by: Sven Eckelmann <sven@narfation.org>
+Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+---
+ net/batman-adv/translation-table.c | 35 +++++++++++++++---------------
+ 1 file changed, 18 insertions(+), 17 deletions(-)
 
-This is different from what used to be little time ago, because the
-context is changing rapidly. For the same reason is not explicitly
-stated in the documentation.
+diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
+index 998c7f285e1d..37ccd5464dda 100644
+--- a/net/batman-adv/translation-table.c
++++ b/net/batman-adv/translation-table.c
+@@ -678,22 +678,14 @@ static bool __batadv_tt_local_event(struct batadv_priv *bat_priv,
+ 	__must_hold(&common->flags_lock)
+ {
+ 	struct batadv_tt_change_node *tt_change_node;
++	__be16 vid = htons(common->key.vid);
+ 	struct batadv_tt_change_node *entry;
+-	struct batadv_tt_change_node *safe;
+ 	bool del_op_requested;
++	bool queued = true;
+ 	size_t changes;
+ 
+ 	lockdep_assert_held(&common->flags_lock);
+ 
+-	tt_change_node = kmem_cache_alloc(batadv_tt_change_cache, GFP_ATOMIC);
+-	if (!tt_change_node)
+-		return false;
+-
+-	memset(tt_change_node->change.reserved, 0,
+-	       sizeof(tt_change_node->change.reserved));
+-	ether_addr_copy(tt_change_node->change.addr, common->key.addr);
+-	tt_change_node->change.vid = htons(common->key.vid);
+-
+ 	del_op_requested = flags & BATADV_TT_CLIENT_DEL;
+ 
+ 	/* the ROAM flag is only meaningful for the receiver in combination
+@@ -703,17 +695,14 @@ static bool __batadv_tt_local_event(struct batadv_priv *bat_priv,
+ 	if (!del_op_requested)
+ 		flags &= ~BATADV_TT_CLIENT_ROAM;
+ 
+-	tt_change_node->change.flags = flags;
+-
+ 	/* check for ADD+DEL, DEL+ADD, ADD+ADD or DEL+DEL events */
+ 	spin_lock_bh(&bat_priv->tt.changes_list_lock);
+ 	changes = READ_ONCE(bat_priv->tt.local_changes);
+-	list_for_each_entry_safe(entry, safe, &bat_priv->tt.changes_list,
+-				 list) {
++	list_for_each_entry(entry, &bat_priv->tt.changes_list, list) {
+ 		if (!batadv_compare_eth(entry->change.addr, common->key.addr))
+ 			continue;
+ 
+-		if (entry->change.vid != tt_change_node->change.vid)
++		if (entry->change.vid != vid)
+ 			continue;
+ 
+ 		/* the other nodes may know the client with different
+@@ -723,19 +712,31 @@ static bool __batadv_tt_local_event(struct batadv_priv *bat_priv,
+ 		 */
+ 		entry->change.flags = flags;
+ 
+-		kmem_cache_free(batadv_tt_change_cache, tt_change_node);
+ 		goto update_changes;
+ 	}
+ 
++	tt_change_node = kmem_cache_alloc(batadv_tt_change_cache, GFP_ATOMIC);
++	if (!tt_change_node) {
++		queued = false;
++		goto unlock;
++	}
++
++	memset(tt_change_node->change.reserved, 0,
++	       sizeof(tt_change_node->change.reserved));
++	ether_addr_copy(tt_change_node->change.addr, common->key.addr);
++	tt_change_node->change.vid = vid;
++	tt_change_node->change.flags = flags;
++
+ 	/* track the change in the OGMinterval list */
+ 	list_add_tail(&tt_change_node->list, &bat_priv->tt.changes_list);
+ 	changes++;
+ 
+ update_changes:
+ 	WRITE_ONCE(bat_priv->tt.local_changes, changes);
++unlock:
+ 	spin_unlock_bh(&bat_priv->tt.changes_list_lock);
+ 
+-	return true;
++	return queued;
+ }
+ 
+ /**
+-- 
+2.47.3
 
-Thanks,
-
-Paolo
