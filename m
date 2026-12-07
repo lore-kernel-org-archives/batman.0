@@ -1,30 +1,30 @@
 Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610D1606A32F
-	for <batman@archiver.kernel.org>; Mon,  7 Dec 2026 19:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F011B606A31C
+	for <batman@archiver.kernel.org>; Mon,  7 Dec 2026 20:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=XUqa4fmP
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=VvPSXgWz
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 09D6281900
-	for <batman@archiver.kernel.org>; Mon, 07 Dec 2026 20:07:14 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 73ABC80458
+	for <batman@archiver.kernel.org>; Mon, 07 Dec 2026 21:08:40 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1796670434;
- b=DxZzfMDN343G1wgB+k63yYmYapDvqPnKa4ZlW34cy+5LQ/90tAe7o8wmXTyRYQXDJgO6b
- +dotoM8WomAd4VTlHUqsxJXRHvzne8ld9F+TG8mpTncoLiImr7hcdwXp7ZyrmcWGPh293m/
- HdHwLy4PMsBj3ZQ/+F/rIKMYcQGlqf4=
+ t=1796674120;
+ b=GVmJyMDu1v+dHLWffqd2yjAOqSamHKTpx1ZIz9y/Dsnf6jRH8vsWzXu8YxFzB7qJ2QlKm
+ J8zFx8JUr3pJDBHRlM3YhkOwaCFj7HKY2ddGnX6RsRpAJLLnDSH1lNca8L9BOcwAxPkGcNO
+ D/8Q2X1Gfj7lcyPKJiu7OKfEna93kiU=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1796670434; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1796674120; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=vBTlDQnP/To7CjvGYN45+Fa4KFHVJm2xjDYaPB5lEIE=;
- b=01cLZUuA0+rtHqhRNpS2T6/Gdy+y0cIMBJBxIex+2Z9NJWC+Jwvup44U7PztXJ5kweAhq
- Ljl+RTahK/huuWdEzMsk9SfRJQqYpH6T7kj/u4Wo80KWGfdM4ErDeQPLdmoHw94Vv+8vU5o
- F9YJQ4MIkK409SiOZ3wdIYjPT2ZRC3c=
+ list-archive; bh=FiwZhVeKA/ApzMn1TPj40k65aaxukvkFyOybtH0+82k=;
+ b=FuSAEmcHcluLuWyYVzPgYp5DyHjldReEtRzyYXluza2vjwPQ+uSnUtZvimC7t14hBpUFy
+ aXXPt1T7VQ1VdJXilCQQ6j9i6khFjR0tPHene2ctfbeOeFVu7nnRlnjk60SRn/zCeC1A6xM
+ 298NscW5NIblz2sJD01vbBo4D6MOecE=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=narfation.org;
  arc=pass;
@@ -32,68 +32,65 @@ ARC-Authentication-Results: i=2; open-mesh.org;
 Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
-Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 7E8F3841FA
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 07 Dec 2026 20:05:30 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796670340;
-	b=iA5vmUiw7G6gmXTRAopDKeOyDy33Ne8/Vi5kNU57VGZb3+hKhE8m7RmgnMeedCtWDDkzjF
-	dM/p44p9zgA+Q+So73yWBSc57C7J4aI7VNtsq8IFP2eWWSI+2RixuMeYh9u9NKQ/vyLA3J
-	XLiWl3YcL8UPFqlRk6VCwNqgxHBd+54=
+Received: from dvalin.narfation.org (dvalin.narfation.org
+ [IPv6:2a00:17d8:100::8b1])
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 0D8908074B
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 07 Dec 2026 21:08:31 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796674112;
+	b=Sq/JBpvpNxL6L75rFOj4drwLwFVm28ipvyJf3Y+54enXl1eb8Trx61LukLDtrbFiv0QrdH
+	Ag+bZCo0D97182B23QM0n7aHhfHwVYgCgBZ35YxgQPD/JUJVlRXYRspeDAlRDu3Azk471r
+	ssIwAPQCOA+7Q7ZVaEjd4KMlkA5d1yk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1796670340;
+	s=20121; t=1796674112;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vBTlDQnP/To7CjvGYN45+Fa4KFHVJm2xjDYaPB5lEIE=;
-	b=xPWE5BFZt0MgDzwdb9ull/sQXhBhumQfQ08QIDKRO/x9kjS2eV09lCF9DAkLxtQQNmtH4G
-	Ak28jQTseQmasxRob8U5Ze2cwCk+nB3w3YAdNGSL79NXnTAsN3H8v5Ew0pItKCbqTPzJZB
-	Z6EjpxxJ7GvvPuRVk/ZkyuVZAa1Xoo4=
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=FiwZhVeKA/ApzMn1TPj40k65aaxukvkFyOybtH0+82k=;
+	b=LQbABcKg+31EvA8x0qpL+B4QE7s9zAE/OQgeIjFz7ds2m/ZPFf0gZeogpVOLrBoveOfvSt
+	qeeEdC2sreW90DxtdGYjboE1rw89ahSA3yqmxVBS0RFfxrb0/KfzCVGVUsNmfx5+P1NRkA
+	/+GGHoabpIWla8ltLFNXimFLoxrb1YQ=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=narfation.org header.s=20121 header.b=XUqa4fmP;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=VvPSXgWz;
 	dmarc=pass (policy=none) header.from=narfation.org;
 	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
- 213.160.73.56 as permitted sender) smtp.mailfrom=sven@narfation.org
-Received: by dvalin.narfation.org (Postfix) id 0527D21EA8;
-	Mon, 07 Dec 2026 19:05:30 +0000 (UTC)
+ 2a00:17d8:100::8b1 as permitted sender) smtp.mailfrom=sven@narfation.org
+Received: by dvalin.narfation.org (Postfix) id B7B881FD15;
+	Mon, 07 Dec 2026 20:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1796670330;
+	s=20121; t=1796674110;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vBTlDQnP/To7CjvGYN45+Fa4KFHVJm2xjDYaPB5lEIE=;
-	b=XUqa4fmP03kq21+sWRAYXr+s4qkEikBGnHr1K3gMFav6dqkRr0XnN+CZaYe/RjsX8M1PFl
-	9gjoPYrvR7zwcgPwNa9L80ZdgU/s1fflCgqMDzMJC0mYeaYJczubC3swkyw0Uoh4aF7OH6
-	nZFdzebkOhFdNMw+MFBu4aKIBqLYfeQ=
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=FiwZhVeKA/ApzMn1TPj40k65aaxukvkFyOybtH0+82k=;
+	b=VvPSXgWzC9NLB9sbpEqT3YW9MCXUVxAcM8y1KLL5JTTMdu2DHt06MG+/xzN/D9/nJz2xUc
+	irXvS2TxZXRFiF3jvBtUqYSmo7PcDWmr3o42gkD0/GOTxd35Bv8RbX8QccldbbaAPoImqW
+	y3t5rQ6zhln3MeoSwzSTDNO55DVZf/I=
 From: Sven Eckelmann <sven@narfation.org>
-Date: Mon, 07 Dec 2026 20:05:15 +0100
-Subject: [PATCH batadv 3/3] batman-adv: dat: limit fallback requirement to
- broadcast ARP requests
+Subject: [PATCH batadv 00/10] batman-adv: fix kernel-doc highlight
+Date: Mon, 07 Dec 2026 21:08:05 +0100
+Message-Id: <20261207-kdoc-highlights-v1-0-e585bfd4d99e@narfation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: 
- <20261207-shashiko-follow-up-2026-12-06-v1-3-b70552d81128@narfation.org>
-References: 
- <20261207-shashiko-follow-up-2026-12-06-v1-0-b70552d81128@narfation.org>
-In-Reply-To: 
- <20261207-shashiko-follow-up-2026-12-06-v1-0-b70552d81128@narfation.org>
+X-B4-Tracking: v=1; b=H4sIACUSF2sC/y2NSw6CQBBEr0J67SROm+DnKobFfBqm1YBOD8SEc
+ HdacFGLqryqmkEoMwncqhkyTSw89GrsoYKQXN+R4age8Ii1tXg1zzgEk7hLL1URE+tzaD06vPg
+ TaOudqeXvtngH74qLEzR7LqN/UCi/uT+Z6TPqZdnxZllW239hg5AAAAA=
+X-Change-ID: 20261129-kdoc-highlights-d67cfb2a28b3
 To: b.a.t.m.a.n@lists.open-mesh.org
-Cc: Sven Eckelmann <sven@narfation.org>, Sashiko <sashiko-bot@kernel.org>
+Cc: Sven Eckelmann <sven@narfation.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1584; i=sven@narfation.org;
- h=from:subject:message-id; bh=zboafl4lDaewr8xu91ojaXED0/gjQT/X/6uF115ko0I=;
- b=owGbwMvMwCXmy1+ufVnk62nG02pJDNnizAVyE0+05PRl3T863fxl5RQVgzvhM0PbDfjXphnz2
- +R0JL7qKGVhEONikBVTZNlzJf/8Zva38p+nfTwKM4eVCWQIAxenAExk5lSG/yHzpTZHuT7nbXW8
- zJxWWvVZxfuzolTo7ucGnh+9ZVwNLjMyvHlR1KI1Z2KKg/P+VYXxayKPPfz00GzO1J1cEqczZaz
- qGAE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3293; i=sven@narfation.org;
+ h=from:subject:message-id; bh=p3ATqTIfJnPbmTYnwLCM9IY+lv0/hdiGauscDqG+jdY=;
+ b=owGbwMvMwCXmy1+ufVnk62nG02pJDNniQhbRcvtjW9oYt19h/5m6hY+DaRGftOqfC54+5qIZ0
+ g5f+lZ1lLIwiHExyIopsuy5kn9+M/tb+c/TPh6FmcPKBDKEgYtTACZS8J7hn5Hz9nPb0uWW3qj/
+ 9mpF4DcnfVaB3nus7qd7Dtyb3NheeYbhr8DzzPS6Pg+JvnNXLi7as6q+k8koatqF3t9551Svn/T
+ VZQUA
 X-Developer-Key: i=sven@narfation.org; a=openpgp;
  fpr=522D7163831C73A635D12FE5EC371482956781AF
-Message-ID-Hash: BVYJC4B6HYOYBQ4EK53O2M5XFDAKBRC6
-X-Message-ID-Hash: BVYJC4B6HYOYBQ4EK53O2M5XFDAKBRC6
+Message-ID-Hash: J55QG7QWKHF47547PJ5F7ZWFPCVPDD5P
+X-Message-ID-Hash: J55QG7QWKHF47547PJ5F7ZWFPCVPDD5P
 X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -107,7 +104,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/BVYJC4B6HYOYBQ4EK53O2M5XFDAKBRC6/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/J55QG7QWKHF47547PJ5F7ZWFPCVPDD5P/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -121,38 +118,70 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel-doc of batadv_dat_snoop_outgoing_arp_request() requires that
-the message is enqueued as fallback when true is returned. Only one of the
-two callers in batadv_interface_tx() does this:
+The linux kernel-doc format actually provides highlighting for various
+things like constants, structs, enums, members, ...
+batman-adv mostly didn't use this feature but I've tried in the recent
+patches to add them when changing existing kernel-doc.
 
-* The broadcast path delays the ARP request and still sends it.
-* The unicast path drops the ARP request.
+Let us just change everything to keep everything in sync.
 
-Limit the requirement in the kernel-doc to broadcast requests.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206163954.1957972-1-sw%40simonwunderlich.de?part=15
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 ---
- net/batman-adv/distributed-arp-table.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sven Eckelmann (10):
+      batman-adv: use ReST lists for lists in kernel-doc
+      batman-adv: mark type and function references in kernel-doc
+      batman-adv: mark constants in kernel-doc
+      batman-adv: mark true and false in kernel-doc
+      batman-adv: mark parameter references in kernel-doc
+      batman-adv: tt: fix misplaced colon in kernel-doc of dump helper
+      batman-adv: move locking requirements to Context section of kernel-doc
+      batman-adv: mcast: don't use kernel-doc marker for normal comments
+      batman-adv: follow kernel-doc format for functions and macros
+      batman-adv: align continuation lines of kernel-doc descriptions
 
-diff --git a/net/batman-adv/distributed-arp-table.c b/net/batman-adv/distributed-arp-table.c
-index d7cb921a..5c713fcd 100644
---- a/net/batman-adv/distributed-arp-table.c
-+++ b/net/batman-adv/distributed-arp-table.c
-@@ -1235,8 +1235,8 @@ batadv_dat_arp_create_reply(struct batadv_priv *bat_priv, __be32 ip_src,
-  * invalid afterwards and has to be reacquired.
-  *
-  * Return: %true if the request was answered locally, needs no DAT answer or
-- * has been sent to the dht candidates, %false otherwise. In case of a positive
-- * return value the message has to be enqueued to permit the fallback.
-+ * has been sent to the dht candidates, %false otherwise. A broadcast request
-+ * must still be sent with a delay as fallback when %true is returned.
-  */
- bool batadv_dat_snoop_outgoing_arp_request(struct batadv_priv *bat_priv,
- 					   struct sk_buff *skb)
+ include/uapi/linux/batadv_packet.h     |  70 +++---
+ include/uapi/linux/batman_adv.h        | 194 +++++++++--------
+ net/batman-adv/bat_algo.c              |  12 +-
+ net/batman-adv/bat_iv_ogm.c            |  86 ++++----
+ net/batman-adv/bat_v.c                 |  36 +--
+ net/batman-adv/bat_v_elp.c             |  11 +-
+ net/batman-adv/bat_v_ogm.c             |  43 ++--
+ net/batman-adv/bitarray.c              |   8 +-
+ net/batman-adv/bitarray.h              |   7 +-
+ net/batman-adv/bridge_loop_avoidance.c | 109 +++++-----
+ net/batman-adv/bridge_loop_avoidance.h |   4 +-
+ net/batman-adv/distributed-arp-table.c |  72 +++---
+ net/batman-adv/distributed-arp-table.h |   2 +-
+ net/batman-adv/fragmentation.c         |  31 +--
+ net/batman-adv/fragmentation.h         |   4 +-
+ net/batman-adv/gateway_client.c        |  29 ++-
+ net/batman-adv/gateway_common.c        |   2 +-
+ net/batman-adv/hard-interface.c        |  88 ++++----
+ net/batman-adv/hard-interface.h        |  19 +-
+ net/batman-adv/hash.c                  |   2 +-
+ net/batman-adv/hash.h                  |  24 +-
+ net/batman-adv/log.c                   |   3 +-
+ net/batman-adv/main.c                  |  32 +--
+ net/batman-adv/main.h                  |  37 ++--
+ net/batman-adv/mesh-interface.c        |  46 ++--
+ net/batman-adv/multicast.c             | 240 ++++++++++----------
+ net/batman-adv/multicast.h             |  10 +-
+ net/batman-adv/multicast_forw.c        | 129 ++++++-----
+ net/batman-adv/netlink.c               |  60 ++---
+ net/batman-adv/originator.c            |  70 +++---
+ net/batman-adv/routing.c               |  90 ++++----
+ net/batman-adv/send.c                  |  84 +++----
+ net/batman-adv/send.h                  |   4 +-
+ net/batman-adv/tp_meter.c              |  90 ++++----
+ net/batman-adv/translation-table.c     | 381 ++++++++++++++++----------------
+ net/batman-adv/tvlv.c                  |  61 +++---
+ net/batman-adv/types.h                 | 386 +++++++++++++++++----------------
+ 37 files changed, 1324 insertions(+), 1252 deletions(-)
+---
+base-commit: f5bf4b5cfd327d3eaed40292b3c5a8f21c3dce56
+change-id: 20261129-kdoc-highlights-d67cfb2a28b3
 
--- 
-2.47.3
+Best regards,
+--  
+Sven Eckelmann <sven@narfation.org>
 
