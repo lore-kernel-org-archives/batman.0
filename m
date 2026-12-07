@@ -1,30 +1,30 @@
 Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F011B606A31C
-	for <batman@archiver.kernel.org>; Mon,  7 Dec 2026 20:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13370606A6A8
+	for <batman@archiver.kernel.org>; Mon,  7 Dec 2026 20:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=VvPSXgWz
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=zlTKKDhy
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 73ABC80458
-	for <batman@archiver.kernel.org>; Mon, 07 Dec 2026 21:08:40 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id AD7DF80458
+	for <batman@archiver.kernel.org>; Mon, 07 Dec 2026 21:09:10 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1796674120;
- b=GVmJyMDu1v+dHLWffqd2yjAOqSamHKTpx1ZIz9y/Dsnf6jRH8vsWzXu8YxFzB7qJ2QlKm
- J8zFx8JUr3pJDBHRlM3YhkOwaCFj7HKY2ddGnX6RsRpAJLLnDSH1lNca8L9BOcwAxPkGcNO
- D/8Q2X1Gfj7lcyPKJiu7OKfEna93kiU=
+ t=1796674150;
+ b=zOzugMxTLXAq1rVVtoIlh88wyiUef/lH8Vli9S+77IJlixkfQy9P9xAYRpqPARlI228QV
+ SlJrb79y1fDEA/cYlU22+TT3KGhTqjO79b1jKKcutwBsrIbarq7ZCljHNrr0m7KMfEk/T9P
+ YIee4z57vAz7XqqatsERHcce+BxA0No=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1796674120; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1796674150; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=FiwZhVeKA/ApzMn1TPj40k65aaxukvkFyOybtH0+82k=;
- b=FuSAEmcHcluLuWyYVzPgYp5DyHjldReEtRzyYXluza2vjwPQ+uSnUtZvimC7t14hBpUFy
- aXXPt1T7VQ1VdJXilCQQ6j9i6khFjR0tPHene2ctfbeOeFVu7nnRlnjk60SRn/zCeC1A6xM
- 298NscW5NIblz2sJD01vbBo4D6MOecE=
+ list-archive; bh=CBbe9YNKEaDcyzarfv/mZe2clNiUY4hIABltkMrf0tg=;
+ b=TovN7Ljkyr/PeXWLvOE2pu5HlJQ6F0dZ3AWfm6KGrWj4mJpBpkAfWA0mWyuA39dRLSIMD
+ G19GQhoZftOCyLxY8df27zesXbyDqjLn3vTjdExLs3opTyyb22NiJr55qsBC9qHQ0gHCkiU
+ 3LZI7P3kvQ3h76Pnmi0AT+xFaCnrjGg=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=narfation.org;
  arc=pass;
@@ -32,65 +32,65 @@ ARC-Authentication-Results: i=2; open-mesh.org;
 Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
-Received: from dvalin.narfation.org (dvalin.narfation.org
- [IPv6:2a00:17d8:100::8b1])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 0D8908074B
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 07 Dec 2026 21:08:31 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796674112;
-	b=Sq/JBpvpNxL6L75rFOj4drwLwFVm28ipvyJf3Y+54enXl1eb8Trx61LukLDtrbFiv0QrdH
-	Ag+bZCo0D97182B23QM0n7aHhfHwVYgCgBZ35YxgQPD/JUJVlRXYRspeDAlRDu3Azk471r
-	ssIwAPQCOA+7Q7ZVaEjd4KMlkA5d1yk=
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 154578074B
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 07 Dec 2026 21:08:32 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796674113;
+	b=Nz2wJlbIoxTp+7Egp5SvTxsHzrLaZmBDmrx0skMeYmJe/trkJ+pRwHHsh7oOl7eGe0AB37
+	o15deG/8Qk6XHOkxrTYRfal/I5PJfgPWt0t/kX2RC8J7pdaJkhjp0gJ1yWs15/3MNIfIvL
+	EC0vd33j32BQJTyV7SnI2jtUgbqhsQg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
+	s=20121; t=1796674113;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=CBbe9YNKEaDcyzarfv/mZe2clNiUY4hIABltkMrf0tg=;
+	b=xAA4GMzBiFj0AEnm4v4a7cTv8dxJX0kQotusEbUPOJtYvgpAaPyUnxs9KIC0lj+/0XuN+U
+	jc904EWq8FOLenOnYqVcF65HDwFNeXkq7XflzvHXqp/2cRGT9ukBdH72gwf9ZrGuUTIZ7g
+	cpPx8ahYD7RsjKiDfqzpdaOTazcYaio=
+ARC-Authentication-Results: i=1;
+	diktynna.open-mesh.org;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=zlTKKDhy;
+	dmarc=pass (policy=none) header.from=narfation.org;
+	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
+ 213.160.73.56 as permitted sender) smtp.mailfrom=sven@narfation.org
+Received: by dvalin.narfation.org (Postfix) id 2D80521496;
+	Mon, 07 Dec 2026 20:08:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
 	s=20121; t=1796674112;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
-	bh=FiwZhVeKA/ApzMn1TPj40k65aaxukvkFyOybtH0+82k=;
-	b=LQbABcKg+31EvA8x0qpL+B4QE7s9zAE/OQgeIjFz7ds2m/ZPFf0gZeogpVOLrBoveOfvSt
-	qeeEdC2sreW90DxtdGYjboE1rw89ahSA3yqmxVBS0RFfxrb0/KfzCVGVUsNmfx5+P1NRkA
-	/+GGHoabpIWla8ltLFNXimFLoxrb1YQ=
-ARC-Authentication-Results: i=1;
-	diktynna.open-mesh.org;
-	dkim=pass header.d=narfation.org header.s=20121 header.b=VvPSXgWz;
-	dmarc=pass (policy=none) header.from=narfation.org;
-	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
- 2a00:17d8:100::8b1 as permitted sender) smtp.mailfrom=sven@narfation.org
-Received: by dvalin.narfation.org (Postfix) id B7B881FD15;
-	Mon, 07 Dec 2026 20:08:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1796674110;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=FiwZhVeKA/ApzMn1TPj40k65aaxukvkFyOybtH0+82k=;
-	b=VvPSXgWzC9NLB9sbpEqT3YW9MCXUVxAcM8y1KLL5JTTMdu2DHt06MG+/xzN/D9/nJz2xUc
-	irXvS2TxZXRFiF3jvBtUqYSmo7PcDWmr3o42gkD0/GOTxd35Bv8RbX8QccldbbaAPoImqW
-	y3t5rQ6zhln3MeoSwzSTDNO55DVZf/I=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CBbe9YNKEaDcyzarfv/mZe2clNiUY4hIABltkMrf0tg=;
+	b=zlTKKDhydfHu0yi2QzURwZufjFQbapLk1PuHIieUOglPwFwNgT94a9fkxKhkqkql5ld7yO
+	U17WH3i+ruXMmaB6PL673TsIp+Ildlz48GySS+QxEv4QajMZ86+xjJg8QldkevT0+XSI8J
+	A7XsPawm6dlEzAgDr8qshps6WM83Eis=
 From: Sven Eckelmann <sven@narfation.org>
-Subject: [PATCH batadv 00/10] batman-adv: fix kernel-doc highlight
-Date: Mon, 07 Dec 2026 21:08:05 +0100
-Message-Id: <20261207-kdoc-highlights-v1-0-e585bfd4d99e@narfation.org>
+Date: Mon, 07 Dec 2026 21:08:06 +0100
+Subject: [PATCH batadv 01/10] batman-adv: use ReST lists for lists in
+ kernel-doc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACUSF2sC/y2NSw6CQBBEr0J67SROm+DnKobFfBqm1YBOD8SEc
- HdacFGLqryqmkEoMwncqhkyTSw89GrsoYKQXN+R4age8Ii1tXg1zzgEk7hLL1URE+tzaD06vPg
- TaOudqeXvtngH74qLEzR7LqN/UCi/uT+Z6TPqZdnxZllW239hg5AAAAA=
-X-Change-ID: 20261129-kdoc-highlights-d67cfb2a28b3
+Message-Id: <20261207-kdoc-highlights-v1-1-e585bfd4d99e@narfation.org>
+References: <20261207-kdoc-highlights-v1-0-e585bfd4d99e@narfation.org>
+In-Reply-To: <20261207-kdoc-highlights-v1-0-e585bfd4d99e@narfation.org>
 To: b.a.t.m.a.n@lists.open-mesh.org
 Cc: Sven Eckelmann <sven@narfation.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3293; i=sven@narfation.org;
- h=from:subject:message-id; bh=p3ATqTIfJnPbmTYnwLCM9IY+lv0/hdiGauscDqG+jdY=;
- b=owGbwMvMwCXmy1+ufVnk62nG02pJDNniQhbRcvtjW9oYt19h/5m6hY+DaRGftOqfC54+5qIZ0
- g5f+lZ1lLIwiHExyIopsuy5kn9+M/tb+c/TPh6FmcPKBDKEgYtTACZS8J7hn5Hz9nPb0uWW3qj/
- 9mpF4DcnfVaB3nus7qd7Dtyb3NheeYbhr8DzzPS6Pg+JvnNXLi7as6q+k8koatqF3t9551Svn/T
- VZQUA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13648; i=sven@narfation.org;
+ h=from:subject:message-id; bh=8dtHZFEBrvL4d1yMMIYkOpgy5dcUSeoef68krd6BuCM=;
+ b=owGbwMvMwCXmy1+ufVnk62nG02pJDNniQpZ+ZgEycdetgllMctacnnmU//3nRUbCvt4WK/WaB
+ Np2n+PoKGVhEONikBVTZNlzJf/8Zva38p+nfTwKM4eVCWQIAxenAEzE7x/D/6hX79emKHjvnzBL
+ 8lPGkskfWYz37Mh5sUN3ZuGFv2fD7Y4w/A9zfbPnrkzRUp3/joKhDv9Ff/cXLfyrl+y0btNGznN
+ 7l7ADAA==
 X-Developer-Key: i=sven@narfation.org; a=openpgp;
  fpr=522D7163831C73A635D12FE5EC371482956781AF
-Message-ID-Hash: J55QG7QWKHF47547PJ5F7ZWFPCVPDD5P
-X-Message-ID-Hash: J55QG7QWKHF47547PJ5F7ZWFPCVPDD5P
+Message-ID-Hash: WDL6FKNNYMIJT3EJWU55MGTVKWV2WEXO
+X-Message-ID-Hash: WDL6FKNNYMIJT3EJWU55MGTVKWV2WEXO
 X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -104,7 +104,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/J55QG7QWKHF47547PJ5F7ZWFPCVPDD5P/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/WDL6FKNNYMIJT3EJWU55MGTVKWV2WEXO/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -118,70 +118,296 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The linux kernel-doc format actually provides highlighting for various
-things like constants, structs, enums, members, ...
-batman-adv mostly didn't use this feature but I've tried in the recent
-patches to add them when changing existing kernel-doc.
-
-Let us just change everything to keep everything in sync.
+kernel-doc doesn't keep the line breaks of a description. A list which is
+only formatted with tabs, extra spaces or "name: text" lines is merged to a
+single paragraph in the generated documentation. The same happens for a
+bullet list which directly follows a paragraph without an empty line and
+for an enumerated list with unindented continuation lines.
 
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 ---
-Sven Eckelmann (10):
-      batman-adv: use ReST lists for lists in kernel-doc
-      batman-adv: mark type and function references in kernel-doc
-      batman-adv: mark constants in kernel-doc
-      batman-adv: mark true and false in kernel-doc
-      batman-adv: mark parameter references in kernel-doc
-      batman-adv: tt: fix misplaced colon in kernel-doc of dump helper
-      batman-adv: move locking requirements to Context section of kernel-doc
-      batman-adv: mcast: don't use kernel-doc marker for normal comments
-      batman-adv: follow kernel-doc format for functions and macros
-      batman-adv: align continuation lines of kernel-doc descriptions
+ net/batman-adv/bat_v_ogm.c             | 19 +++++++--------
+ net/batman-adv/bridge_loop_avoidance.c | 21 +++++++++-------
+ net/batman-adv/gateway_client.c        |  8 +++----
+ net/batman-adv/hard-interface.c        |  8 +++----
+ net/batman-adv/multicast.c             | 44 +++++++++++++++++-----------------
+ net/batman-adv/multicast_forw.c        |  6 ++---
+ net/batman-adv/routing.c               |  4 ++--
+ net/batman-adv/tp_meter.c              |  4 ++--
+ net/batman-adv/types.h                 |  7 +++---
+ 9 files changed, 62 insertions(+), 59 deletions(-)
 
- include/uapi/linux/batadv_packet.h     |  70 +++---
- include/uapi/linux/batman_adv.h        | 194 +++++++++--------
- net/batman-adv/bat_algo.c              |  12 +-
- net/batman-adv/bat_iv_ogm.c            |  86 ++++----
- net/batman-adv/bat_v.c                 |  36 +--
- net/batman-adv/bat_v_elp.c             |  11 +-
- net/batman-adv/bat_v_ogm.c             |  43 ++--
- net/batman-adv/bitarray.c              |   8 +-
- net/batman-adv/bitarray.h              |   7 +-
- net/batman-adv/bridge_loop_avoidance.c | 109 +++++-----
- net/batman-adv/bridge_loop_avoidance.h |   4 +-
- net/batman-adv/distributed-arp-table.c |  72 +++---
- net/batman-adv/distributed-arp-table.h |   2 +-
- net/batman-adv/fragmentation.c         |  31 +--
- net/batman-adv/fragmentation.h         |   4 +-
- net/batman-adv/gateway_client.c        |  29 ++-
- net/batman-adv/gateway_common.c        |   2 +-
- net/batman-adv/hard-interface.c        |  88 ++++----
- net/batman-adv/hard-interface.h        |  19 +-
- net/batman-adv/hash.c                  |   2 +-
- net/batman-adv/hash.h                  |  24 +-
- net/batman-adv/log.c                   |   3 +-
- net/batman-adv/main.c                  |  32 +--
- net/batman-adv/main.h                  |  37 ++--
- net/batman-adv/mesh-interface.c        |  46 ++--
- net/batman-adv/multicast.c             | 240 ++++++++++----------
- net/batman-adv/multicast.h             |  10 +-
- net/batman-adv/multicast_forw.c        | 129 ++++++-----
- net/batman-adv/netlink.c               |  60 ++---
- net/batman-adv/originator.c            |  70 +++---
- net/batman-adv/routing.c               |  90 ++++----
- net/batman-adv/send.c                  |  84 +++----
- net/batman-adv/send.h                  |   4 +-
- net/batman-adv/tp_meter.c              |  90 ++++----
- net/batman-adv/translation-table.c     | 381 ++++++++++++++++----------------
- net/batman-adv/tvlv.c                  |  61 +++---
- net/batman-adv/types.h                 | 386 +++++++++++++++++----------------
- 37 files changed, 1324 insertions(+), 1252 deletions(-)
----
-base-commit: f5bf4b5cfd327d3eaed40292b3c5a8f21c3dce56
-change-id: 20261129-kdoc-highlights-d67cfb2a28b3
+diff --git a/net/batman-adv/bat_v_ogm.c b/net/batman-adv/bat_v_ogm.c
+index bc63b91bb77a..1f349d055cb6 100644
+--- a/net/batman-adv/bat_v_ogm.c
++++ b/net/batman-adv/bat_v_ogm.c
+@@ -481,13 +481,12 @@ void batadv_v_ogm_primary_iface_set(struct batadv_hard_iface *primary_iface)
+  *
+  * Initially the per hardif hop penalty is applied to the throughput. After
+  * that the return value is then computed as follows:
+- * - throughput * 50%          if the incoming and outgoing interface are the
+- *                             same WiFi interface and the throughput is above
+- *                             1MBit/s
+- * - throughput                if the outgoing interface is the default
+- *                             interface (i.e. this OGM is processed for the
+- *                             internal table and not forwarded)
+- * - throughput * node hop penalty  otherwise
++ *
++ * * throughput * 50% - if the incoming and outgoing interface are the same
++ *   WiFi interface and the throughput is above 1MBit/s
++ * * throughput - if the outgoing interface is the default interface (i.e. this
++ *   OGM is processed for the internal table and not forwarded)
++ * * throughput * node hop penalty - otherwise
+  *
+  * Return: the penalised throughput metric.
+  */
+@@ -619,9 +618,9 @@ static void batadv_v_ogm_forward(struct batadv_priv *bat_priv,
+  * @if_outgoing: the interface for which the packet should be considered
+  *
+  * Return:
+- *  1  if the OGM is new,
+- *  0  if it is not new but valid,
+- *  <0 on error (e.g. old OGM)
++ * * 1 - if the OGM is new
++ * * 0 - if it is not new but valid
++ * * <0 - on error (e.g. old OGM)
+  */
+ static int batadv_v_ogm_metric_update(struct batadv_priv *bat_priv,
+ 				      const struct batadv_ogm2_packet *ogm2,
+diff --git a/net/batman-adv/bridge_loop_avoidance.c b/net/batman-adv/bridge_loop_avoidance.c
+index 51d0acbca981..36265a4415b3 100644
+--- a/net/batman-adv/bridge_loop_avoidance.c
++++ b/net/batman-adv/bridge_loop_avoidance.c
+@@ -1095,9 +1095,9 @@ static bool batadv_handle_claim(struct batadv_priv *bat_priv,
+  * if it is in the same mesh.
+  *
+  * Return:
+- *	2  - if it is a claim packet and on the same group
+- *	1  - if is a claim packet from another group
+- *	0  - if it is not a claim packet
++ * * 2 - if it is a claim packet and on the same group
++ * * 1 - if is a claim packet from another group
++ * * 0 - if it is not a claim packet
+  */
+ static int batadv_check_claim_group(struct batadv_priv *bat_priv,
+ 				    struct batadv_hard_iface *primary_if,
+@@ -1528,8 +1528,9 @@ void batadv_bla_status_update(struct net_device *net_dev)
+  * @work: kernel work struct
+  *
+  * periodic work to do:
+- *  * purge structures when they are too old
+- *  * send announcements
++ *
++ * * purge structures when they are too old
++ * * send announcements
+  */
+ static void batadv_bla_periodic_work(struct work_struct *work)
+ {
+@@ -2007,8 +2008,9 @@ batadv_bla_loopdetect_check(struct batadv_priv *bat_priv, struct sk_buff *skb,
+  * @packet_type: the batman packet type this frame came in
+  *
+  * batadv_bla_rx avoidance checks if:
+- *  * we have to race for a claim
+- *  * if the frame is allowed on the LAN
++ *
++ * * we have to race for a claim
++ * * if the frame is allowed on the LAN
+  *
+  * The skb is never consumed by this function.
+  *
+@@ -2139,8 +2141,9 @@ bool batadv_bla_rx(struct batadv_priv *bat_priv, struct sk_buff *skb,
+  * @vid: the VLAN ID of the frame
+  *
+  * batadv_bla_tx checks if:
+- *  * a claim was received which has to be processed
+- *  * the frame is allowed on the mesh
++ *
++ * * a claim was received which has to be processed
++ * * the frame is allowed on the mesh
+  *
+  * The skb is never consumed by this function.
+  *
+diff --git a/net/batman-adv/gateway_client.c b/net/batman-adv/gateway_client.c
+index bc95c3b775f7..edfd2f84f0eb 100644
+--- a/net/batman-adv/gateway_client.c
++++ b/net/batman-adv/gateway_client.c
+@@ -565,10 +565,10 @@ int batadv_gw_dump(struct sk_buff *msg, struct netlink_callback *cb)
+  * invalid afterwards and has to be reacquired.
+  *
+  * Return:
+- * - BATADV_DHCP_NO if the packet is not a dhcp message or if there was an error
+- *   while parsing it
+- * - BATADV_DHCP_TO_SERVER if this is a message going to the DHCP server
+- * - BATADV_DHCP_TO_CLIENT if this is a message going to a DHCP client
++ * * BATADV_DHCP_NO - if the packet is not a dhcp message or if there was an
++ *   error while parsing it
++ * * BATADV_DHCP_TO_SERVER - if this is a message going to the DHCP server
++ * * BATADV_DHCP_TO_CLIENT - if this is a message going to a DHCP client
+  */
+ enum batadv_dhcp_recipient
+ batadv_gw_dhcp_recipient_get(struct sk_buff *skb, unsigned int *header_len,
+diff --git a/net/batman-adv/hard-interface.c b/net/batman-adv/hard-interface.c
+index 25172b8faa57..8bc73d50ffe3 100644
+--- a/net/batman-adv/hard-interface.c
++++ b/net/batman-adv/hard-interface.c
+@@ -441,10 +441,10 @@ bool batadv_is_wifi_hardif(struct batadv_hard_iface *hard_iface)
+  * Checks whether a packet needs to be (re)broadcasted on the given interface.
+  *
+  * Return:
+- *	BATADV_HARDIF_BCAST_NORECIPIENT: No neighbor on interface
+- *	BATADV_HARDIF_BCAST_DUPFWD: Just one neighbor, but it is the forwarder
+- *	BATADV_HARDIF_BCAST_DUPORIG: Just one neighbor, but it is the originator
+- *	BATADV_HARDIF_BCAST_OK: Several neighbors, must broadcast
++ * * BATADV_HARDIF_BCAST_NORECIPIENT - No neighbor on interface
++ * * BATADV_HARDIF_BCAST_DUPFWD - Just one neighbor, but it is the forwarder
++ * * BATADV_HARDIF_BCAST_DUPORIG - Just one neighbor, but it is the originator
++ * * BATADV_HARDIF_BCAST_OK - Several neighbors, must broadcast
+  */
+ int batadv_hardif_no_broadcast(struct batadv_hard_iface *if_outgoing,
+ 			       const u8 *orig_addr, const u8 *orig_neigh)
+diff --git a/net/batman-adv/multicast.c b/net/batman-adv/multicast.c
+index 655d2e2a8811..fa2a59250769 100644
+--- a/net/batman-adv/multicast.c
++++ b/net/batman-adv/multicast.c
+@@ -160,10 +160,10 @@ batadv_mcast_mla_rtr_flags_meshif_get_ipv6(struct net_device *dev)
+  * node.
+  *
+  * Return:
+- *	BATADV_NO_FLAGS: Both an IPv4 and IPv6 multicast router is present
+- *	BATADV_MCAST_WANT_NO_RTR4: No IPv4 multicast router is present
+- *	BATADV_MCAST_WANT_NO_RTR6: No IPv6 multicast router is present
+- *	The former two OR'd: no multicast router is present
++ * * BATADV_NO_FLAGS - Both an IPv4 and IPv6 multicast router is present
++ * * BATADV_MCAST_WANT_NO_RTR4 - No IPv4 multicast router is present
++ * * BATADV_MCAST_WANT_NO_RTR6 - No IPv6 multicast router is present
++ * * The former two OR'd - no multicast router is present
+  */
+ static u8 batadv_mcast_mla_rtr_flags_meshif_get(struct batadv_priv *bat_priv,
+ 						struct net_device *bridge)
+@@ -190,10 +190,10 @@ static u8 batadv_mcast_mla_rtr_flags_meshif_get(struct batadv_priv *bat_priv,
+  * Checks the presence of IPv4 and IPv6 multicast routers behind a bridge.
+  *
+  * Return:
+- *	BATADV_NO_FLAGS: Both an IPv4 and IPv6 multicast router is present
+- *	BATADV_MCAST_WANT_NO_RTR4: No IPv4 multicast router is present
+- *	BATADV_MCAST_WANT_NO_RTR6: No IPv6 multicast router is present
+- *	The former two OR'd: no multicast router is present
++ * * BATADV_NO_FLAGS - Both an IPv4 and IPv6 multicast router is present
++ * * BATADV_MCAST_WANT_NO_RTR4 - No IPv4 multicast router is present
++ * * BATADV_MCAST_WANT_NO_RTR6 - No IPv6 multicast router is present
++ * * The former two OR'd - no multicast router is present
+  */
+ static u8 batadv_mcast_mla_rtr_flags_bridge_get(struct batadv_priv *bat_priv,
+ 						struct net_device *bridge)
+@@ -222,10 +222,10 @@ static u8 batadv_mcast_mla_rtr_flags_bridge_get(struct batadv_priv *bat_priv,
+  * node or behind its bridge.
+  *
+  * Return:
+- *	BATADV_NO_FLAGS: Both an IPv4 and IPv6 multicast router is present
+- *	BATADV_MCAST_WANT_NO_RTR4: No IPv4 multicast router is present
+- *	BATADV_MCAST_WANT_NO_RTR6: No IPv6 multicast router is present
+- *	The former two OR'd: no multicast router is present
++ * * BATADV_NO_FLAGS - Both an IPv4 and IPv6 multicast router is present
++ * * BATADV_MCAST_WANT_NO_RTR4 - No IPv4 multicast router is present
++ * * BATADV_MCAST_WANT_NO_RTR6 - No IPv6 multicast router is present
++ * * The former two OR'd - no multicast router is present
+  */
+ static u8 batadv_mcast_mla_rtr_flags_get(struct batadv_priv *bat_priv,
+ 					 struct net_device *bridge)
+@@ -1207,16 +1207,16 @@ static int batadv_mcast_forw_rtr_count(struct batadv_priv *bat_priv,
+  * complete batman-adv multicast header.
+  *
+  * Return:
+- *	BATADV_FORW_MCAST: If all nodes have multicast packet routing
+- *	capabilities and an MTU >= 1280 on all hard interfaces (including us)
+- *	and the encapsulated multicast packet with all destination addresses
+- *	would still fit into an 1280 bytes batman-adv multicast packet
+- *	(excluding the outer ethernet frame) and we could successfully push
+- *	the full batman-adv multicast packet header.
+- *	BATADV_FORW_UCASTS: If the packet cannot be sent in a batman-adv
+- *	multicast packet and the amount of batman-adv unicast packets needed
+- *	is smaller or equal to the configured multicast fanout.
+- *	BATADV_FORW_BCAST: Otherwise.
++ * * BATADV_FORW_MCAST - If all nodes have multicast packet routing
++ *   capabilities and an MTU >= 1280 on all hard interfaces (including us)
++ *   and the encapsulated multicast packet with all destination addresses
++ *   would still fit into an 1280 bytes batman-adv multicast packet
++ *   (excluding the outer ethernet frame) and we could successfully push
++ *   the full batman-adv multicast packet header.
++ * * BATADV_FORW_UCASTS - If the packet cannot be sent in a batman-adv
++ *   multicast packet and the amount of batman-adv unicast packets needed
++ *   is smaller or equal to the configured multicast fanout.
++ * * BATADV_FORW_BCAST - Otherwise.
+  */
+ static enum batadv_forw_mode
+ batadv_mcast_forw_mode_by_count(struct batadv_priv *bat_priv,
+diff --git a/net/batman-adv/multicast_forw.c b/net/batman-adv/multicast_forw.c
+index 6c05b367de84..de481f8271cc 100644
+--- a/net/batman-adv/multicast_forw.c
++++ b/net/batman-adv/multicast_forw.c
+@@ -786,9 +786,9 @@ static int batadv_mcast_forw_shrink_pack_dests(struct sk_buff *skb)
+  * adjust the TVLV padding after the change in destination nodes.
+  *
+  * Return:
+- *	0: If no change to padding is needed.
+- *	2: If padding needs to be removed.
+- *	-2: If padding needs to be added.
++ * * 0 - If no change to padding is needed.
++ * * 2 - If padding needs to be removed.
++ * * -2 - If padding needs to be added.
+  */
+ static short
+ batadv_mcast_forw_shrink_align_offset(unsigned int num_dests_old,
+diff --git a/net/batman-adv/routing.c b/net/batman-adv/routing.c
+index 08a53e82b80a..1fffc057fbfd 100644
+--- a/net/batman-adv/routing.c
++++ b/net/batman-adv/routing.c
+@@ -143,8 +143,8 @@ void batadv_update_route(struct batadv_priv *bat_priv,
+  *   doesn't change otherwise.
+  *
+  * Return:
+- *  false if the packet is to be accepted.
+- *  true if the packet is to be ignored.
++ * * false - if the packet is to be accepted.
++ * * true - if the packet is to be ignored.
+  */
+ bool batadv_window_protected(struct batadv_priv *bat_priv, s32 seq_num_diff,
+ 			     s32 seq_old_max_diff, unsigned long *last_reset,
+diff --git a/net/batman-adv/tp_meter.c b/net/batman-adv/tp_meter.c
+index 42076a134c98..3d362a6a68dc 100644
+--- a/net/batman-adv/tp_meter.c
++++ b/net/batman-adv/tp_meter.c
+@@ -143,9 +143,9 @@ static u32 batadv_tp_cwnd(u32 base, u32 increment, u32 min)
+  * @mss: maximum segment size of transmission
+  *
+  * 1) if the session is in Slow Start, the CWND has to be increased by 1
+- * MSS every unique received ACK
++ *    MSS every unique received ACK
+  * 2) if the session is in Congestion Avoidance, the CWND has to be
+- * increased by MSS * MSS / CWND for every unique received ACK
++ *    increased by MSS * MSS / CWND for every unique received ACK
+  *
+  * Caller must hold tp_vars->cc_lock.
+  */
+diff --git a/net/batman-adv/types.h b/net/batman-adv/types.h
+index 35a696dac998..1769a0461eaa 100644
+--- a/net/batman-adv/types.h
++++ b/net/batman-adv/types.h
+@@ -2304,9 +2304,10 @@ struct batadv_hw_addr {
+ struct batadv_dat_candidate {
+ 	/**
+ 	 * @type: the type of the selected candidate. It can one of the
+-	 *  following:
+-	 *	  - BATADV_DAT_CANDIDATE_NOT_FOUND
+-	 *	  - BATADV_DAT_CANDIDATE_ORIG
++	 * following:
++	 *
++	 * * BATADV_DAT_CANDIDATE_NOT_FOUND
++	 * * BATADV_DAT_CANDIDATE_ORIG
+ 	 */
+ 	int type;
+ 
 
-Best regards,
---  
-Sven Eckelmann <sven@narfation.org>
+-- 
+2.47.3
 
