@@ -2,176 +2,165 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F045606A31D
-	for <batman@archiver.kernel.org>; Tue,  8 Dec 2026 08:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18131606A32F
+	for <batman@archiver.kernel.org>; Tue,  8 Dec 2026 10:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpWYg3QG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mpXToT06
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 1C28481569
-	for <batman@archiver.kernel.org>; Tue, 08 Dec 2026 09:50:29 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 7C8C2849BB
+	for <batman@archiver.kernel.org>; Tue, 08 Dec 2026 11:34:58 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1796719829;
- b=mBBDGSpwWScEg8rs7rxzgPnQq+C4cnxWEH4Q6Kz5e+75BGC05LOZGAk/9pHM/Lsxp1x04
- 9+OULItpmGYw4VP5HoQ1p4MM/aYXgPR7p01R5ZQKfDE7v39MEvZmZL3PouLN3FTgeQv08o5
- AO68IoJWp43jP92y02SFK96bMh10m5E=
+ t=1796726098;
+ b=QUHa+39du0809gq3LV/ufyrZjD4mU7+HzxbAKQV20fKZVTxgrF3GNwwImAm1Dv6oQHNWD
+ rykj3vvKDjvM6hON5qBRV/0okqe5ocICf5Eri58Mej0PCY+uQrArj1cHafhUH0EqUnKAu1T
+ BvAiiLdsQ2FKNcM4jy4IFZtsa164gMI=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1796719829; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1796726098; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=a+wlDTFz+Zw8LepWjXvKBBG90faQDzFuDnTdTc1NPTY=;
- b=JeHv2SGrthjXtNHb3jRfXzh2p08/AttYwcIJA3ZPJFFUF0MapeKlybmuzfArvwPL6zHx8
- O6HQNB5K3Jlc6tWYzMiPZWgcxocY1nW0a5LNrMuS50ZiTT/Cb6cTbtxi7nr3N4egxu4Ep/q
- JJhoFbY5WyzCCIcF1bvNoM2BzytW1VM=
+ list-archive; bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
+ b=XKMm4w3EX7h3F8dc6ZZU/6w3WTL4IMkbbLHkTC23oJzW7bqnFzNWZxIoZXtuP9PED1/xN
+ VwtOn3gXy+bw8aMrQtb0U15tNIslBGFvRu2DpUz8r3FqPirvUNWzKeHHxt5lnIvGom/r3yW
+ CmaF0UqS7O/xepL9WTAwoh8Te1NjJp4=
 ARC-Authentication-Results: i=2; open-mesh.org;
- dkim=pass header.d=kernel.org;
+ dkim=pass header.d=gmail.com;
  arc=pass;
- dmarc=pass header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: open-mesh.org; dkim=pass header.d=kernel.org;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id 3743781490
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Tue, 08 Dec 2026 09:50:10 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796719821;
-	b=JT/b9/Mf/uKD00MF7eitP6QZwZ/5U/+6Aq7yU6Z1Py8XLsbXjVX22JAl3UsIm13fqiYf5Q
-	IzcoB22/QeKRK3RCtTO92T9OuHtYM1KKUSieWOUhDcZBlPqij6DjnEys5p7HT9Y40Lwnky
-	HCaEnQb4Hd+MDfED7ZyZlO1vFyktz6A=
+ dmarc=pass header.from=gmail.com policy.dmarc=quarantine
+Authentication-Results: open-mesh.org; dkim=pass header.d=gmail.com; arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=gmail.com
+ policy.dmarc=quarantine
+Received: from mail-ej1-x62e.google.com (mail-ej1-x62e.google.com
+ [IPv6:2a00:1450:4864:20::62e])
+	by diktynna.open-mesh.org (Postfix) with ESMTPS id 8795C8115F
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Tue, 08 Dec 2026 11:07:57 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1796724487;
+	b=AgI6CCE9iJxJ4yRZ3/0s3uoravgOtFvzKl6y68CNdK8AmVQp1URQV9qeKhQpxINb5wO2Rt
+	RXTweLDZXz08il2GZFtvstqSX4F9z05WM1/bn34j396WW9hLTo4wa/Nxbq5ZX2WTdrflgO
+	h5xf/6t9gu6EpaXIEQARer0E6GpA9b4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1796719821;
+	s=20121; t=1796724487;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=a+wlDTFz+Zw8LepWjXvKBBG90faQDzFuDnTdTc1NPTY=;
-	b=dYvE2r+AZDFd2MUrOC0iwYqpeYey0PlW8JSz24YbU7acqh/YX9vE3J+k/RM2HEB3rChwXo
-	aym41YQr7zYItZawsUqp/R64HhAOF1m7Dvuk8d/CTjx2af8EdtSQpb+PBsaNVB57zY2HTV
-	aOKUc0+RI096QiEEW0L2LP3NjLudUzw=
+	bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
+	b=e366M2YtWwWqMZm5gCVgIBtM8c9DQoEnXzn/qMJFscm3yuzVXqcYN/onl/8Aov5bYMKxjn
+	RTNwGaLquZETXCLFiHgyZFD5T2OGQRACLthPcgndQ6HqUVPzIyWGxET2NEY7cCDd+QVdXZ
+	UkLGVj+LNEde5JrlSBPvNJ7QZYuzsQw=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hpWYg3QG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (diktynna.open-mesh.org: domain of
- patchwork-bot+netdevbpf@kernel.org designates 172.105.4.254 as permitted
- sender) smtp.mailfrom=patchwork-bot+netdevbpf@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 339A7623CA;
-	Tue,  8 Dec 2026 08:50:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCC3E1F0092B;
-	Tue,  8 Dec 2026 08:50:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796719808;
-	bh=a+wlDTFz+Zw8LepWjXvKBBG90faQDzFuDnTdTc1NPTY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hpWYg3QGeVitF/Y7pY/Dd/PVNp/3rDTMidt4QecyBB2gaLmYzzvV15N7P7F4zz2N0
-	 QjwzpqAYVjr0dHN3FdsH2Lw2/DdTxbRGq0ZO4T6ko+6yqu1M7VixzT4kWiIXL+b4/y
-	 bekjuYzBpXVctnNYy7cjtZLVLwUxdfRdj4tUcx2T71VsOut8ux+D7ojuC8aPKaxVdt
-	 qwiI63iK7DJSWCJe7cjdz34Hk9jcSvhqOHKqI73DvKJ3zgVSlgCom22+kP9cCfbLTV
-	 YlBq1RLP0zxqsuL5xcgnhW8X8J3xVBGGv43Qgnaaonxr4St8GmbtFT8Iv1RlwOYqdx
-	 qWARQfytxJm3w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
- D3DF23924A7C;
-	Tue,  8 Dec 2026 08:50:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=mpXToT06;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (diktynna.open-mesh.org: domain of krystianmkaniewski@gmail.com
+ designates 2a00:1450:4864:20::62e as permitted sender)
+ smtp.mailfrom=krystianmkaniewski@gmail.com
+Received: by mail-ej1-x62e.google.com with SMTP id
+ a640c23a62f3a-c5578d07096so102333566b.1
+        for <b.a.t.m.a.n@lists.open-mesh.org>;
+ Tue, 08 Dec 2026 02:07:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796724475; x=1797329275;
+ darn=lists.open-mesh.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
+        b=mpXToT06IHPyMr40L1ceMZ0+7IKBGiab5RnANPLEOh/fEhsTCnLqaTHuWA7rDu8+3o
+         WdkZVvVYtF6sKhY8LBc0OYMcdkigzIYWEJ4KxoqjjEcFvBexE3CT4F9/AyhmAgGEwLr6
+         t+kXPDXTMxIHRfroTZoArcp2n/+JGuDrGzXv2cZycVx7wWhjJwhDJB7sX+Y+5Azj8Wql
+         8AyDZUr6frLrL+NOBWZgOx5+Av0UtJ1e1BjVxyQJ0y9O270xyYXp47AkwH+jkBL6/sKY
+         FSB2rrr14WG6up0emup9UEA5BJzq/yy7F3dr6H9sQhensXcAmCnfj/FBpEpR/8Mm+T0R
+         hzJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724475; x=1797329275;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
+        b=YR/D3m+GJv4DF2Nfw5StKspxguGTEsSngNMgNIHH2q6P4sZ04/x36xM+FGVBlKjL8B
+         jXeouUuESnL2YPMQ+rXM7iK7CODxMGbgTrS4RqqpiV+7Z+QwlN3Oz8LCOObcqH41U6PD
+         yCLexlRFhE5kwN6Ltyhlh6173cvkyevypFXuoQM8z9OoLSVXBUBY7qvtPxpur8P9DhNz
+         gylB6yYCz6riuAvUd+s0onc2LA+kshT/ASP1h/PTqTECbxPsEfYaZZpfPdAJ68AzCWn1
+         5ttgjWcKyeux0/YshWqfz+xNi9rgqoXc42pkNFkgrtX+LCNnvrjrogGQjYQpbnXB37EK
+         kV/g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH8EsjDrq66i7TXBzU5vUz/5b6//3SnQbz5F1LqYgUaFad+OeJfAj+Ue+MGjz9pjFpmKKo2OJth2q4VkQ==@lists.open-mesh.org
+X-Gm-Message-State: APuU4Z9nyF7nwhK8oyekSDlmQ44pmCEqp4FTNiswXZW2+q9VJEx0VnsI
+	UiAjeGTUgRQndNyRtk1+c/geBrvHedJzR21yU0IRHgZ6H2u1H9qYJuwF
+X-Gm-Gg: AZFdTZeuBlggOJn97wK+Y8Qiqd81syp9LfLh+N800fwNPCSctv1hXmovy2Naqpmj1a4
+	3RaTr5DNkUhikGpekJfszFqDLZIBM8MrMA3tv1SDnsUwRUQxCsKg8wskWxkR3OlsoyTO9rqEq9G
+	xvJ6PeFWr/4FjtJQgnm2c1qOacrwZe962d3XXpVASMWGSkHruE12PziS3swrm85BbvYNWeXNPOu
+	u8GpK0qRUglfPsKNTXx13epENfKen02DTU0c0HsmNPZUKKNz7nbQhD6hvYaVoejLpFeWZsAycsS
+	oxY+mIS1R8rdkJ2oJOrFvDfT+fy/oz5F8YR6zkfo2tvwAqkQDSCOhsUCyfaKcB75oiSlwP/XgHf
+	TC2dYLPHuEkTcnzwXY/48WzYxk2iaICbua6ETm++TqQDIWu1IEBRSjaAEdIhS+pk1CDmb+PX+um
+	CQge4OhuM5aH6RcH30cGSUE+h/8fhzSMLb14bct6tUGh/hktwlG6do4V/3NWaewLsjaYnag0Z6F
+	MphmRNkXuVSKKd9Y/qCvDFAX+PV3ul0wE79jmsmpLIDzYEhuQjqcz2W3owI4ED1qRJ25ifap4FS
+	kRiMaBGgpiafQsD/V4wbu3+n6Ns27YY4cp46Rtz/3GUBSH5uzxGlS4Hu9u1zwdD3MTbDdvYJqyL
+	mZdJAtoFBEHyEe1Q2oKlmxZ0mFUE7gqLUXEKsrp3jYdzBj90Cz0fRjZ1GqCFUXdQR6WcYOthrDa
+	LRKU5MJn5+OLqTu0Ze1WN6maDRYjeI2vE5ArIAa0aHMpPJkG92G+hhyqFSpMgbAg==
+X-Received: by 2002:a17:907:96a4:b0:c2e:4397:7c82 with SMTP id
+ a640c23a62f3a-c5576788aebmr166880366b.6.1796724475101;
+        Tue, 08 Dec 2026 02:07:55 -0800 (PST)
+Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl.
+ [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c525b4013a8sm506420666b.56.2026.12.08.02.07.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 02:07:54 -0800 (PST)
+Message-ID: <e90212c3-4c52-4c78-a91f-d9c2bc4db0aa@gmail.com>
+Date: Tue, 8 Dec 2026 11:07:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 01/15] Revert "batman-adv: tt: drop ADD+DEL
- events of
- never announced clients"
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179671980765.572336.1984646538792859193.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 08:50:07 +0000
-References: <20261206163954.1957972-2-sw@simonwunderlich.de>
-In-Reply-To: <20261206163954.1957972-2-sw@simonwunderlich.de>
-To: Simon Wunderlich <sw@simonwunderlich.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- b.a.t.m.a.n@lists.open-mesh.org, sven@narfation.org, sashiko-bot@kernel.org
-Message-ID-Hash: LKRPPO3Z3CTI6JEK4ALO7UW577VMOO7Z
-X-Message-ID-Hash: LKRPPO3Z3CTI6JEK4ALO7UW577VMOO7Z
-X-MailFrom: patchwork-bot+netdevbpf@kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [syzbot] [batman?] INFO: rcu detected stall in rtnl_newlink (5)
+To: syzbot <syzbot+2e90866706ad999df132@syzkaller.appspotmail.com>,
+ a@unstable.cc, antonio@mandelbit.com, b.a.t.m.a.n@lists.open-mesh.org,
+ davem@davemloft.net, edumazet@google.com, horms@kernel.org, kuba@kernel.org,
+ linux-kernel@vger.kernel.org, marek.lindner@mailbox.org,
+ mareklindner@neomailbox.ch, netdev@vger.kernel.org, pabeni@redhat.com,
+ sven@narfation.org, sw@simonwunderlich.de, syzkaller-bugs@googlegroups.com
+References: <67fc8e73.050a0220.2970f9.03bf.GAE@google.com>
+Content-Language: en-US
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+In-Reply-To: <67fc8e73.050a0220.2970f9.03bf.GAE@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-MailFrom: krystianmkaniewski@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-1;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-2;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-3; emergency; member-moderation
+Message-ID-Hash: B63UBZTQWWKDJPZ4KBWNOC4A2UITT2PX
+X-Message-ID-Hash: B63UBZTQWWKDJPZ4KBWNOC4A2UITT2PX
+X-Mailman-Approved-At: Tue, 08 Dec 2026 11:34:53 +0100
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/LKRPPO3Z3CTI6JEK4ALO7UW577VMOO7Z/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/B63UBZTQWWKDJPZ4KBWNOC4A2UITT2PX/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
 List-Owner: <mailto:b.a.t.m.a.n-owner@lists.open-mesh.org>
 List-Post: <mailto:b.a.t.m.a.n@lists.open-mesh.org>
 List-Subscribe: <mailto:b.a.t.m.a.n-join@lists.open-mesh.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_NONE
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_NONE,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+#syz fix: net/sched: taprio: do not replay missed entries in advance_sched()
 
-This series was applied to netdev/net-next.git (main)
-by Sven Eckelmann <sven@narfation.org>:
-
-On Sun,  6 Dec 2026 17:39:40 +0100 you wrote:
-> From: Sven Eckelmann <sven@narfation.org>
-> 
-> This reverts commit a859ae9d28de739ad791a5f83482808665d706f9.
-> 
-> The reverted commit assumed that the other nodes never heard about a
-> client whose initial ADD is still queued. This is wrong for a roamed
-> client. The previous originator already got a ROAMING_ADV when the local
-> entry was inserted:
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,01/15] Revert "batman-adv: tt: drop ADD+DEL events of never announced clients"
-    https://git.kernel.org/netdev/net-next/c/13b9ce09ce6f
-  - [net-next,02/15] batman-adv: remove unused debug log setup declarations
-    https://git.kernel.org/netdev/net-next/c/f825b25e79c3
-  - [net-next,03/15] batman-adv: tt: don't allocate for updates of queued local changes
-    https://git.kernel.org/netdev/net-next/c/2625a04e8b8f
-  - [net-next,04/15] batman-adv: tt: fix return value of batadv_tt_init
-    https://git.kernel.org/netdev/net-next/c/0d5f9b5aa492
-  - [net-next,05/15] batman-adv: tt: commit sync flags of local entries with their ADD
-    https://git.kernel.org/netdev/net-next/c/6045a2214b1f
-  - [net-next,06/15] batman-adv: tt: limit response for other node to single TVLV size
-    https://git.kernel.org/netdev/net-next/c/9fcba998a587
-  - [net-next,07/15] batman-adv: tvlv: don't send unicast TVLV with truncated length
-    https://git.kernel.org/netdev/net-next/c/85076dd71aeb
-  - [net-next,08/15] batman-adv: bat_v: don't compare throughput of neighbors by subtraction
-    https://git.kernel.org/netdev/net-next/c/67e12091cf8d
-  - [net-next,09/15] batman-adv: mcast: document rtr want lists in want_lists_lock
-    https://git.kernel.org/netdev/net-next/c/8aa43c24f21a
-  - [net-next,10/15] batman-adv: tt: sync requirements of unhash helpers for local entries
-    https://git.kernel.org/netdev/net-next/c/94fe57c741e4
-  - [net-next,11/15] batman-adv: tt: clarify uncounted state of new local entries
-    https://git.kernel.org/netdev/net-next/c/e242408d6cf5
-  - [net-next,12/15] batman-adv: tt: mention purge of pending clients as concurrent removal
-    https://git.kernel.org/netdev/net-next/c/ffde92c2e049
-  - [net-next,13/15] batman-adv: unify kernel-doc about refcount of returned objects
-    https://git.kernel.org/netdev/net-next/c/b75e67c0272e
-  - [net-next,14/15] batman-adv: fix typos in kernel-doc
-    https://git.kernel.org/netdev/net-next/c/6be09aeedc43
-  - [net-next,15/15] batman-adv: correct kernel-doc of return values
-    https://git.kernel.org/netdev/net-next/c/a450dfb62857
-
-You are awesome, thank you!
+It is a duplicate of already fixed issue.
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Krystian Kaniewski
