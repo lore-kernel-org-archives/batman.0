@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DE5606A31D
-	for <batman@archiver.kernel.org>; Thu, 17 Dec 2026 12:22:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95DB606A323
+	for <batman@archiver.kernel.org>; Thu, 17 Dec 2026 12:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=floNCEzZ
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=j4un9Uwu
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 2DE0F8495A
-	for <batman@archiver.kernel.org>; Thu, 17 Dec 2026 13:22:41 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 820BB817A0
+	for <batman@archiver.kernel.org>; Thu, 17 Dec 2026 13:23:10 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1797510161;
- b=PBm2zT1SVb6W/r+M6cyD9uM9u9ZtUWcrjwO5oV/4DqlIOYGSR/EMcaKCtlCtYcNse+Nu4
- +RzycNQnS5MsPCq289ldzu63n2fM2woiTk/4iUN/eXP8sPtwSFUmFwCc6qOunM50MjLcB9X
- raAKywoH45jNWwpDE5T2GnsdBnL6RdM=
+ t=1797510190;
+ b=xO88rLowH5YysmyLbL63saWCBTWiXNOuMCnTqVcmgwwOI3BbZCgIwSPxhdK5v9RZEm+Dq
+ ++q0TcpdH+cFXKAeERJJUA3n8NbZA//DLzf9YM2Bb4ljpFWSReo/HDNj9JIuxa48SU26cKi
+ WVCziPy6B4Ki4V2HKeIM+OqY9bHRhhE=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1797510161; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1797510190; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=wjub1YMhzqmydW9XhtCwnr+xRPrs0Tba5IGHyFZHAzE=;
- b=hSNbvJcF14KFj/Eud5dyz0UYUFdqRyZIjZXRLtstdYoM0ftgECTEUK66Cs8Qo8b5pBKYW
- 8KGXeMmrNDqTPhD7I/kreibuYxM9K+WBUPUNK3ms1wXsPgb+O2kLj8wVUVVJ6MU7oqgjeP/
- bfxVZTR5Dif1QR5gnSr4yX1HqqjlEGY=
+ list-archive; bh=4Ev6j5Ci2CfDKtOKXJm8om9+4UiI00ovd76ehTw9H+8=;
+ b=HvysN1ytdFclaMJ21TcyEHD1q/sVOZ2WTCt7abWh4Fh7ra5UALqpO+OqXL8stO62rASYx
+ fAyq9p8wGna6bcQoRThg4BhLjjR4JkXFQU2YPY0QMg26dDcoUu5/NjDWBk9ZTvN1SAOrax5
+ L5XOpqB5SSoBum30/LlwDcSMhm5euy0=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=narfation.org;
  arc=pass;
@@ -33,67 +33,67 @@ Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
 Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
-	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 35B158495C
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Thu, 17 Dec 2026 13:20:13 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797510023;
-	b=bNjAnCXvM8J7njx97piVTfhCDgNmO95BciM/ovWc/0zDjXsGeaGS7aZmSSrMlxo8Dk1oI9
-	AsDcNP8weNc7rA1Gv5IsIDeU4BzweiZmGCHxZ2WgknDEiA+6i2D0Z0OYJisyRMTUnyT8Fo
-	RPAnmUdPaAHKijOuGUhAWDXGTAOz6u4=
+	by diktynna.open-mesh.org (Postfix) with UTF8SMTPS id 17D5284938
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Thu, 17 Dec 2026 13:20:24 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797510034;
+	b=FH6ORHjlSJr7p76c/32aYMNZz5kJScYIlL0stGBCXwwXnop9DgyU4DKxPZjw/C9PsXplqI
+	g4QTW4a9DEOrlorMgifiUSHuOSVznVc4Ne+MAbnjtyCl8gx8B2B4/BM5pAYaBmHMasQ5HK
+	pEFvu2Dy67GW1e2k5Yj1iA0UxHBbzvM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1797510023;
+	s=20121; t=1797510034;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wjub1YMhzqmydW9XhtCwnr+xRPrs0Tba5IGHyFZHAzE=;
-	b=y6+WR+8hYvotNug7Gt9MxaDD5UZjylJ/XbL7RurasgzraiY4hv94b2p7C9hZBwLrtbWsA2
-	x4ByqwXthgMqLde0FO65dX3B3R4ZNnxfXqT4p2an0aDpmrEopfTZSnFX1VuT40TB7DEbD6
-	OxKXV/kg2dDRhDJM/Bcp3nMWWCTVAGI=
+	bh=4Ev6j5Ci2CfDKtOKXJm8om9+4UiI00ovd76ehTw9H+8=;
+	b=aXo52HhxbCMKwmf49o1Yju0x3+Na/qtc6qfA+rFjyaOMyxwIA9mlzdHedJjOkpW+7otcov
+	eauwe40fpmt2WXrWt+ibOGvZKZ1GarAeFjublu2ucc8pzLtnTrGftsdeNjvy88bSj+5I1Q
+	Tuhap82HCB6nyXDKSCw55KdzddwS/F4=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=narfation.org header.s=20121 header.b=floNCEzZ;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=j4un9Uwu;
 	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
  213.160.73.56 as permitted sender) smtp.mailfrom=sven@narfation.org;
 	dmarc=pass (policy=none) header.from=narfation.org
-Received: by dvalin.narfation.org (Postfix) id A6DEF21DB2;
-	Thu, 17 Dec 2026 12:20:12 +0000 (UTC)
+Received: by dvalin.narfation.org (Postfix) id 97444200C5;
+	Thu, 17 Dec 2026 12:20:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1797510012;
+	s=20121; t=1797510023;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=wjub1YMhzqmydW9XhtCwnr+xRPrs0Tba5IGHyFZHAzE=;
-	b=floNCEzZbdF5eeuIEm6PYMNcQkyeuFAsIzgq/yhUndSHqupjz0R666Rw1H8j8Ysldjtp+7
-	amqynS0m8jkpv6Ze445h45kEfZd4wGpS9V0NFf8OsX/cjHfGOf7laCoB8kYNaSqHV/omGa
-	JVcTKPRMCgfU4hSjj0QoKSNab2dE3Xg=
+	bh=4Ev6j5Ci2CfDKtOKXJm8om9+4UiI00ovd76ehTw9H+8=;
+	b=j4un9Uwu5SEAB7u9btkCLLDT6PN/uH9OJm8iGF+6mxni91LSvopympJuuxlDjG6eG2mVM5
+	xiKDAMqmV1efMR/nMTc9IyoZbW+DyLprycDqdiELrfNAn//o4c65P+C0T5sY1MeqjU2ZXl
+	7Rkx04wMJYbhk7dHXrUEoI0GKfpdYUg=
 From: Sven Eckelmann <sven@narfation.org>
-Date: Thu, 17 Dec 2026 13:19:35 +0100
-Subject: [PATCH batadv v2 5/6] batman-adv: tt: avoid oversized TT responses
- for local changes
+Date: Thu, 17 Dec 2026 13:19:36 +0100
+Subject: [PATCH batadv v2 6/6] batman-adv: tt: limit kept changes by the TT
+ response size
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 Message-Id: 
- <20261217-tt-fallback-overfull-tvlv-v2-5-dc0e7e9f1e51@narfation.org>
+ <20261217-tt-fallback-overfull-tvlv-v2-6-dc0e7e9f1e51@narfation.org>
 References: 
  <20261217-tt-fallback-overfull-tvlv-v2-0-dc0e7e9f1e51@narfation.org>
 In-Reply-To: 
  <20261217-tt-fallback-overfull-tvlv-v2-0-dc0e7e9f1e51@narfation.org>
 To: b.a.t.m.a.n@lists.open-mesh.org
-Cc: Sven Eckelmann <sven@narfation.org>, Sashiko <sashiko-bot@kernel.org>
+Cc: Sven Eckelmann <sven@narfation.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5156; i=sven@narfation.org;
- h=from:subject:message-id; bh=7Q7sTKtTwdexg18bXNXWLGjr5a/fbnFTD3MqWXzETkA=;
- b=owGbwMvMwCXmy1+ufVnk62nG02pJDNnKl0O+r1zGsU3knY7SM6eNFR+Vmnl7s37VSlfumsPC7
- CISZvK2o5SFQYyLQVZMkWXPlfzzm9nfyn+e9vEozBxWJpAhDFycAjCRKd8YGVo/8b00mng9onvy
- 2Z9Wm557nDrZ9b5lJ5sgp5PHAcNMiZcMv5jeXlLrTGF6fe/ExOuvBSQOuD+fFK0/pXlCzsaIHV9
- 4+ZkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4874; i=sven@narfation.org;
+ h=from:subject:message-id; bh=t7PnelFiC8us3PsrhG7CtTwM0NWBKq5R4Ys8xyC0Vfg=;
+ b=owGbwMvMwCXmy1+ufVnk62nG02pJDNnKl0NkT6T+NN/vWLa2YfaCa51fp5ZyTLtYtEfj8J9Nf
+ 1M7iuNYO0pZGMS4GGTFFFn2XMk/v5n9rfznaR+PwsxhZQIZwsDFKQATOXWG4Z/agk9rSp5sZm0V
+ qp7wK5z7YHWvbDnXjFfCq6t2ai1U4Fdn+F9xJPPIr9OWR46c07gqNvN7195Go6V/1v2+52Hh+s3
+ l7VYGAA==
 X-Developer-Key: i=sven@narfation.org; a=openpgp;
  fpr=522D7163831C73A635D12FE5EC371482956781AF
-Message-ID-Hash: 6E2D5XKRYS66IZXRJSLZEE6NCKR7GHHQ
-X-Message-ID-Hash: 6E2D5XKRYS66IZXRJSLZEE6NCKR7GHHQ
+Message-ID-Hash: OWH4UGVH4RCTVGB7QPIPTP3XQONA4DBP
+X-Message-ID-Hash: OWH4UGVH4RCTVGB7QPIPTP3XQONA4DBP
 X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -107,7 +107,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/6E2D5XKRYS66IZXRJSLZEE6NCKR7GHHQ/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/OWH4UGVH4RCTVGB7QPIPTP3XQONA4DBP/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -121,138 +121,127 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A TT response is a single unicast TVLV packet. It must fit in
-batadv_tt_transmit_size_max(). The full table is already limited to it when
-local entries are added.
+batadv_tt_tvlv_container_update() compares the changes with the MTU of the
+mesh interface. The kept changes are sent in a TT response. The mesh MTU is
+the wrong limit for them:
 
-The reservation of the local entries also limits the changes of a TT round
-to it. But the limit can shrink. batadv_tt_local_resize_to_mtu() then
-queues DELs for entries which were reserved for the old limit.
+- With fragmentation on hard interfaces with a 1500 MTU, the mesh MTU is
+  1500 by default. A TT response can carry a TT TVLV of 20136 bytes. But
+  changes above 1500 bytes are dropped, and the other nodes have to request
+  the full table.
+- The mesh MTU ignores the unicast TVLV header, the TVLV header, the TT
+  data header and the VLAN headers. Changes which pass it can still be too
+  large for a TT response. They are kept, but only the full table is sent.
 
-batadv_tt_tvlv_container_update() only compares the changes with the MTU of
-the mesh interface. It ignores the unicast TVLV header, the TVLV header,
-the TT data header and the VLAN headers. The kept changeset can therefore
-produce a TT response which doesn't fit.
+Limit the TT TVLV with the changes to what fits in a TT response instead.
+Changes which don't fit are dropped right away. A failed allocation of the
+TT TVLV with the changes is handled the same way.
 
-Example with 2 VLANs and a hard interface MTU of 1500. Fragmentation gets
-disabled, so packet_size_max drops from 20160 to 1500.
-batadv_tt_local_resize_to_mtu() purges e.g. 122 of 243 local entries:
+The TT container without changes is not limited further. The TTVN and the
+CRCs must always be announced.
 
- batadv_tt_tvlv_container_update()
- |-122 changes (1464 bytes) pass the check against the mesh MTU (1468)
- \-changes are kept for TT responses
+The mesh MTU check also limited the changes in the OGM. The other nodes
+forward the OGM on their own hard interfaces, whose MTUs are unknown.
+batadv_tt_ogm_tvlv_max() therefore now limits the OGM to the mesh MTU. The
+whole OGM has to fit in it, not only the changes.
 
- batadv_send_my_tt_response()
- |-batadv_tt_prepare_tvlv_local_data()
- | TT TVLV with 2 VLAN headers is 1484 bytes
- \-batadv_tvlv_unicast_send()
-   \-batadv_send_skb_to_orig()
-     TT response is 1508 bytes > packet_size_max (1500)
-     packet is too large for the hard interface
-
-The other nodes keep sending the same TT request. They only resync when the
-TTVN changes again.
-
-The limit can also shrink after the changes were kept, e.g. when
-fragmentation is disabled. If the local table still fits, no new TT round
-replaces the kept changes.
-
-Check the kept changes against the TT response limit before they are sent.
-Send the full table when they don't fit or when the allocation of the TT
-TVLV with the changes fails.
-
-Fixes: e1bf0c14096f ("batman-adv: tvlv - convert tt data sent within OGMs")
-Fixes: 7ea7b4a14275 ("batman-adv: make the TT CRC logic VLAN specific")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-ca3ee971-2b2a-44c6-baca-30b9d85f1424
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 ---
- net/batman-adv/translation-table.c | 45 ++++++++++++++++++++++++++++----------
- 1 file changed, 34 insertions(+), 11 deletions(-)
+ net/batman-adv/translation-table.c | 53 ++++++++++++++++++++++++++------------
+ 1 file changed, 37 insertions(+), 16 deletions(-)
 
 diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index 6b9f79b7..a5319ddd 100644
+index a5319ddd..c5389424 100644
 --- a/net/batman-adv/translation-table.c
 +++ b/net/batman-adv/translation-table.c
-@@ -331,6 +331,23 @@ static int batadv_tt_transmit_size_max(struct batadv_priv *bat_priv)
- 	return min(packet_size_max, tvlv_size_max);
- }
- 
-+/**
-+ * batadv_tt_response_tvlv_max() - get the maximum size of the TT TVLV in a TT
-+ *  response
-+ * @bat_priv: the bat priv with all the mesh interface information
+@@ -1647,12 +1647,18 @@ batadv_tt_prepare_tvlv_local_data(struct batadv_priv *bat_priv,
+  * can be registered at any time when their feature is built. Their maximum size
+  * is therefore always kept free.
+  *
++ * The other nodes forward the OGM on their own hard interfaces, whose MTUs are
++ * unknown. The OGM is therefore also limited by the mesh MTU. The mesh MTU is
++ * at most 1500 bytes unless the user raised it.
 + *
-+ * Return: maximum size of the TT TVLV in a TT response
-+ */
-+static int batadv_tt_response_tvlv_max(struct batadv_priv *bat_priv)
-+{
-+	int tvlv_max = batadv_tt_transmit_size_max(bat_priv);
-+
-+	tvlv_max -= sizeof(struct batadv_unicast_tvlv_packet);
-+	tvlv_max -= sizeof(struct batadv_tvlv_hdr);
-+
-+	return tvlv_max;
-+}
-+
- /**
-  * batadv_tt_local_reserve() - reserve room in the transmittable local table
-  * @bat_priv: the bat priv with all the mesh interface information
-@@ -4239,6 +4256,7 @@ static bool batadv_send_my_tt_response(struct batadv_priv *bat_priv,
- 				       struct batadv_tvlv_tt_data *tt_data,
- 				       const u8 *req_src)
+  * Return: maximum size of the TT TVLV in an OGM
+  */
+ static int batadv_tt_ogm_tvlv_max(struct batadv_priv *bat_priv)
  {
-+	int tvlv_max = batadv_tt_response_tvlv_max(bat_priv);
- 	struct batadv_tvlv_tt_data *tvlv_tt_data = NULL;
- 	struct batadv_hard_iface *primary_if = NULL;
- 	struct batadv_tvlv_tt_change *tt_change;
-@@ -4286,19 +4304,28 @@ static bool batadv_send_my_tt_response(struct batadv_priv *bat_priv,
- 		tvlv_len = batadv_tt_prepare_tvlv_local_data(bat_priv,
- 							     &tvlv_tt_data,
- 							     &tt_change,
--							     &tt_len, U16_MAX);
--		if (!tt_len || !tvlv_len)
--			goto unlock;
-+							     &tt_len, tvlv_max);
++	int mesh_mtu = READ_ONCE(bat_priv->mesh_iface->mtu);
+ 	int tvlv_max = READ_ONCE(bat_priv->ogm_size_max);
  
- 		/* Copy the last orig_node's OGM buffer */
--		memcpy(tt_change, bat_priv->tt.last_changeset,
--		       bat_priv->tt.last_changeset_len);
-+		if (tvlv_len)
-+			memcpy(tt_change, bat_priv->tt.last_changeset,
-+			       bat_priv->tt.last_changeset_len);
- 		spin_unlock_bh(&bat_priv->tt.last_changeset_lock);
--	} else {
-+
-+		/* the kept changes might not fit, e.g. because the limit
-+		 * shrank (or no memory for them)
-+		 */
-+		if (!tvlv_len)
-+			full_table = true;
-+	}
-+
-+	if (full_table) {
- 		req_ttvn = (u8)atomic_read(&bat_priv->tt.vn);
++	tvlv_max = min(tvlv_max, mesh_mtu);
+ 	tvlv_max -= max(sizeof(struct batadv_ogm_packet),
+ 			sizeof(struct batadv_ogm2_packet));
+ 	tvlv_max = min_t(int, tvlv_max, U16_MAX);
+@@ -1695,37 +1701,52 @@ static void batadv_tt_tvlv_container_update(struct batadv_priv *bat_priv,
+ 	bool drop_changes = false;
+ 	size_t tt_extra_len = 0;
+ 	int tt_change_len = 0;
++	u16 tvlv_len = 0;
+ 	int tt_diff_len;
+-	u16 tvlv_len;
++	int tvlv_max;
+ 	int ret;
  
- 		/* allocate the tvlv, put the tt_data and all the tt_vlan_data
--		 * in the initial part
-+		 * in the initial part. batadv_tt_local_reserve() and
-+		 * batadv_tt_local_resize_to_mtu() keep the full table within
-+		 * the limit
+ 	lockdep_assert_held(&bat_priv->tt.commit_lock);
+ 
+ 	tt_diff_len = batadv_tt_len(tt_diff_entries_num);
+ 
+-	/* if we have too many changes for one packet don't send any
+-	 * and wait for the tt table request so we can reply with the full
+-	 * (fragmented) table.
+-	 *
+-	 * The local change history should still be cleaned up so the next
+-	 * TT round can start again with a clean state.
+-	 */
+-	if (tt_diff_len > bat_priv->mesh_iface->mtu) {
+-		tt_diff_len = 0;
+-		tt_diff_entries_num = 0;
+-		drop_changes = true;
++	if (tt_diff_entries_num > 0) {
++		tvlv_max = batadv_tt_response_tvlv_max(bat_priv);
++		tvlv_len = batadv_tt_prepare_tvlv_local_data(bat_priv, &tt_data,
++							     &tt_change,
++							     &tt_diff_len,
++							     tvlv_max);
++		if (!tvlv_len) {
++			/* if we have too many changes for one TT response (or
++			 * no memory for them) don't send any and wait for the
++			 * tt table request so we can reply with the full table.
++			 *
++			 * The local change history should still be cleaned up
++			 * so the next TT round can start again with a clean
++			 * state.
++			 */
++			tt_diff_len = 0;
++			tt_diff_entries_num = 0;
++			drop_changes = true;
++		}
+ 	}
+ 
+-	tvlv_len = batadv_tt_prepare_tvlv_local_data(bat_priv, &tt_data,
+-						     &tt_change, &tt_diff_len,
+-						     U16_MAX);
++	/* only the changes have to fit in a TT response. The TTVN and the CRCs
++	 * are announced in any case
++	 */
++	if (!tvlv_len)
++		tvlv_len = batadv_tt_prepare_tvlv_local_data(bat_priv, &tt_data,
++							     &tt_change,
++							     &tt_diff_len,
++							     U16_MAX);
++
+ 	if (!tvlv_len) {
+ 		/* the changes are lost and the other nodes have to request the
+ 		 * full table. Don't answer TT requests for the new TTVN with
+ 		 * the stale changeset of the previous TTVN. Without changes, the
+ 		 * TTVN was not incremented and the last changeset is still valid
  		 */
- 		tt_len = -1;
- 		tvlv_len = batadv_tt_prepare_tvlv_local_data(bat_priv,
-@@ -4332,10 +4359,6 @@ static bool batadv_send_my_tt_response(struct batadv_priv *bat_priv,
- 				 req_src, BATADV_TVLV_TT, 1, tvlv_tt_data,
- 				 tvlv_len);
- 
--	goto out;
--
--unlock:
--	spin_unlock_bh(&bat_priv->tt.last_changeset_lock);
- out:
- 	spin_unlock_bh(&bat_priv->tt.commit_lock);
- 	batadv_orig_node_put(orig_node);
+-		if (drop_changes || tt_diff_entries_num > 0) {
++		if (drop_changes) {
+ 			list_for_each_entry_safe(entry, safe, changes_list,
+ 						 list) {
+ 				list_del(&entry->list);
 
 -- 
 2.47.3
