@@ -2,102 +2,88 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8295606A32D
-	for <batman@archiver.kernel.org>; Sat, 19 Dec 2026 04:11:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF25606A32F
+	for <batman@archiver.kernel.org>; Sat, 19 Dec 2026 10:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YWpJ4j3p
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=TfCSwxDi
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 80315817C3
-	for <batman@archiver.kernel.org>; Sat, 19 Dec 2026 05:11:29 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id DA4178084B
+	for <batman@archiver.kernel.org>; Sat, 19 Dec 2026 11:31:38 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1797653489;
- b=LbTPqW6ggQ62WHavSkN0fkeh6qmv2l2qVQUZsWcKfqk8stEfs3dKjNk2FfRF7AwVk+QQE
- o5jJNZhaPh57CV5aImgPjZ0t+wknqJqIU/RfUS+VtgCDa9Ks7VLqf99LwjkEb0HMXuyhqVV
- y5GsaXZPBNaa5g/FyxlsUK8Rz69MVbg=
+ t=1797676298;
+ b=fRMn6HzCzsELiibb2oeXvtQZJvNZqwwfUNryKp0+o7ponKqYsrMsK/gaCArCHv3ViVln1
+ QNCw6pU8On+dHEa5OZsRo3CKRrMd8iAYuF4C16h0rgDFJ//v1aabpSDx2uDHhr9Qe0KmzCB
+ b9hqBOQA1TGFjf9unCwOV3woNyhXSLQ=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1797653489; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1797676298; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=ckdagr/1QTgd7DoOcQDtSzm74Awq506kHigtse12MAc=;
- b=y0FPgXNf5B+elShFlRO7pC3k1CB59SpYW/3fdfg/OcCecXxHZQOHORFVWHth0IPh8qZEn
- FcveABTeVkF67JiiOoHklc1WOQFKE0PEIRAK9Rk0vvBx/KZ8/DFX9UepMQFYapXPrtIdXN6
- Ih49c2Pd6e2UgCR8ZA3OLAsUyvL2c8c=
+ list-archive; bh=q/150hOwUidwr1gESaz7xIXx1B82XwmmK/Zc/5qi4xo=;
+ b=WqcM5hbeW+U7wKvTlyEKUpSibtioAiOZYsv1T+dycxD82SfslKcP8oDN7v3BCvE1JUGev
+ H46Z6XC+4vC8O1COdx4FFZ0xMFSjOJNwjWOYYtobzuDNrGp0QGWSK/GBocUvo+qyep8BvZ/
+ zGFP0o81cwWmBDZg80x7UJy+DjZ9HX0=
 ARC-Authentication-Results: i=2; open-mesh.org;
- dkim=pass header.d=mailbox.org;
+ dkim=pass header.d=narfation.org;
  arc=pass;
- dmarc=pass header.from=mailbox.org policy.dmarc=reject
-Authentication-Results: open-mesh.org; dkim=pass header.d=mailbox.org;
+ dmarc=pass header.from=narfation.org policy.dmarc=none
+Authentication-Results: open-mesh.org; dkim=pass header.d=narfation.org;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=mailbox.org policy.dmarc=reject
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org
- [IPv6:2001:67c:2050:0:465::103])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id 602F180BE3
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 19 Dec 2026 05:11:04 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797653474;
-	b=fORLn9H5KWfanlIDhzIJxnJkW0bX4O/txlPR+TLtiDkLqzNRzacWi+ImjERdhmSHoqe5fN
-	42WvcOGq5vRgL29ViwlX1Q1Ey8ZDmGDuLPe+s3YUTpjq9D3QaaVdQFY9IgBnNCpLtt4r5y
-	uPkajCbWrpIhcymkUOfJT9zOPSV/8Ig=
+ dmarc=pass (Used From Domain Record) header.from=narfation.org policy.dmarc=none
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	by diktynna.open-mesh.org (Postfix) with ESMTPS id 2F93781233
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 19 Dec 2026 11:31:15 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797676285;
+	b=sj4q1zmmWCLTywsmmqYXc42an6Zs+9lAYGJSiSfF+BG8iSby/6A2l1YERLcc2+3/3fgJ0k
+	3v24dysG7V0O9cb3fZIAW0AW9Dw9SSEWQkmIUCQCJeINGAkleIG05nOnUPI7HqigPwi9vx
+	0pK6SaKkjfzq8Fj+ImjZvdqRZT3WBzg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1797653474;
+	s=20121; t=1797676285;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ckdagr/1QTgd7DoOcQDtSzm74Awq506kHigtse12MAc=;
-	b=jQMpHsD+Ogf8JjpRko6RnsFA5HzHGfYG+KwmgcZoMzTqTaWvvMsna7FxgbIiqqT4Rm5drJ
-	QxQmT9Wk5sOkzcgUDcKKgAXMap+j5ZOQx2vF+3LYe9UYNxRO66Hp7oN7OgNYI02z9Qlmf5
-	KtxxKP06P7f1N3iJnbL/PIHs0Gshqk4=
+	bh=q/150hOwUidwr1gESaz7xIXx1B82XwmmK/Zc/5qi4xo=;
+	b=IpzLGtHwp7FuiO0NDZzwL4qte32N12nEsu5NoaT3pOuN/2m8iFJyhKzgZZVmXDQCde+AoV
+	GD+cZIhMsdS9yBIHNa7CGce+UFomlGQQnECiwm3C7n2lQcH+/TOqG4mWUMXHD8hjoLPlsW
+	VPN6FFpoGcSrc42tmt2o31VKSgyau0s=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=mailbox.org header.s=mail20150812 header.b=YWpJ4j3p;
-	spf=pass (diktynna.open-mesh.org: domain of marek.lindner@mailbox.org
- designates 2001:67c:2050:0:465::103 as permitted sender)
- smtp.mailfrom=marek.lindner@mailbox.org;
-	dmarc=pass (policy=reject) header.from=mailbox.org
-Received: from smtp102.mailbox.org (smtp102.mailbox.org
- [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits)
- server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jrrfs1lVCzKm4m;
-	Sat, 19 Dec 2026 05:11:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812;
-	t=1797653461;
+	dkim=pass header.d=narfation.org header.s=20121 header.b=TfCSwxDi;
+	spf=pass (diktynna.open-mesh.org: domain of sven@narfation.org designates
+ 213.160.73.56 as permitted sender) smtp.mailfrom=sven@narfation.org;
+	dmarc=pass (policy=none) header.from=narfation.org
+Received: by dvalin.narfation.org (Postfix) id E6C8B2026D;
+	Sat, 19 Dec 2026 10:31:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797676274;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ckdagr/1QTgd7DoOcQDtSzm74Awq506kHigtse12MAc=;
-	b=YWpJ4j3pZDrGsL3Rm5hif2o/JZ8aZ/X7rRAVrUFQFRm9B6nCm9FJPJN+MSzOxsVTG9/Lja
-	rtkLpEiH7m2xjQziQ/HyIsXOio44Wa8FbO2zKvCBOwwUnrWtfgs0sf8wwEAVGRHqFSpuh5
-	roh+7g1uJmPhvkfrj+jQ8aHjhIUB+bAzMWYtkOohBDJzljZfagLu1UtWIqaXpceLMayd94
-	n8FPz7Xem5W0yZJk/779HVIIhAcZWa34iQrnVyAb9WqJW5qDA5h+aBd9frknfByYA88DOn
-	y/GvNQKTsopzARJtN41SGJuwPXXlyUUCy76Nj+HFjPwx2zsVF3+pLYm07wtENg==
-From: Marek Lindner <marek.lindner@mailbox.org>
-To: b.a.t.m.a.n@lists.open-mesh.org
-Cc: sw@simonwunderlich.de, antonio@mandelbit.com, sven@narfation.org,
- Andrey <norn@parahub.io>
+	bh=q/150hOwUidwr1gESaz7xIXx1B82XwmmK/Zc/5qi4xo=;
+	b=TfCSwxDiM8b9GzOWZrlsqkdaNW+hN5548mEyr+r+EzdcGFBeihqSdeLEFi5lm8p+uI99N+
+	8txilbK6pkaZXlBoxojgcwrXe2sWFzXXDJ5GfI82Qll3OEpaAbb/bKYTZ6MLG22QkU3267
+	8zrQuc+SZxBpgrUMlYIb+8ZPaFimqaE=
+From: Sven Eckelmann <sven@narfation.org>
+To: b.a.t.m.a.n@lists.open-mesh.org, Andrey <norn@parahub.io>
+Cc: Marek Lindner <marek.lindner@mailbox.org>, sw@simonwunderlich.de,
+ antonio@mandelbit.com
 Subject: Re: [PATCH] batman-adv: bat_v: replace a router without metric for
  the
  interface
-Date: Sat, 19 Dec 2026 05:10:52 +0100
-Message-ID: <6102397.8uLHfb51uz@voltaire>
-In-Reply-To: <26773f50-ca4e-b202-5ccf-26ddfcec187d@parahub.io>
+Date: Sat, 19 Dec 2026 11:31:10 +0100
+Message-ID: <4427937.aeNJFYEL58@sven-desktop>
+In-Reply-To: <6102397.8uLHfb51uz@voltaire>
 References: <26773f50-ca4e-b202-5ccf-26ddfcec187d@parahub.io>
+ <6102397.8uLHfb51uz@voltaire>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
-X-MBO-RS-ID: 444e0b569f4b3f41041
-X-MBO-RS-META: 8gukzgwiw9ah9awm4fdqs4cbm7ywch46
-Message-ID-Hash: HP3T2PHMB24MBTL6MGHNDY5K2T2DEKE3
-X-Message-ID-Hash: HP3T2PHMB24MBTL6MGHNDY5K2T2DEKE3
-X-MailFrom: marek.lindner@mailbox.org
+Content-Type: multipart/signed; boundary="nextPart4434547.44csPzL39Z";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
+Message-ID-Hash: SQNQRPSU7T3MMYMUPBPI5NSGZBPHWINR
+X-Message-ID-Hash: SQNQRPSU7T3MMYMUPBPI5NSGZBPHWINR
+X-MailFrom: sven@narfation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-1;
@@ -110,7 +96,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/HP3T2PHMB24MBTL6MGHNDY5K2T2DEKE3/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/SQNQRPSU7T3MMYMUPBPI5NSGZBPHWINR/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -124,41 +110,95 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, 18 December 2026 11:08:58 CET Andrey wrote:
-> OGMs received from the only neighbor on a hard interface are not processed
-> for that interface as outgoing interface: batadv_hardif_no_broadcast()
-> reports BATADV_HARDIF_BCAST_DUPFWD. This neighbor therefore never gets a
-> batadv_neigh_ifinfo for that interface.
-> [..]
-> Seen with four nodes, a - b - c - d in a line plus a faster link b - d.
-> After b's interface towards d is removed, b stops forwarding a's OGMs
-> towards c: c receives none of them for 202 seconds and cannot reach a in
-> that time.
+--nextPart4434547.44csPzL39Z
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Sven Eckelmann <sven@narfation.org>
+To: b.a.t.m.a.n@lists.open-mesh.org, Andrey <norn@parahub.io>
+Date: Sat, 19 Dec 2026 11:31:10 +0100
+Message-ID: <4427937.aeNJFYEL58@sven-desktop>
+In-Reply-To: <6102397.8uLHfb51uz@voltaire>
+MIME-Version: 1.0
 
-Your problem description is somewhat confusing. The first half of your message 
-talks about re-broadcast suppression while the proposed fix does not modify the 
-re-broadcast suppression at all.
+On Saturday, 19 December 2026 05:10:52 CET Marek Lindner wrote:
+> Your problem description is somewhat confusing. The first half of your message 
+> talks about re-broadcast suppression while the proposed fix does not modify the 
+> re-broadcast suppression at all.
 
-Let's focus on your test scenario which (if I understand correctly) looks like 
-this:
+I have to agree that the text is the usual LLM wall-of-text. I have tried to 
+simpify it (unfortunately not a lot by length - only in context you need to 
+have to track) but explicitly don't answer the questions asked by Marek. They 
+are still open. It is to be decided (by persons interested in B.A.T.M.A.N. V) 
+whether it is better to have a fix in batadv_v_ogm_route_update() or in 
+batadv_v_ogm_process()+batadv_v_ogm_process_per_outif(). From here on, the 
+rest is just the "simplified" commit message attempt:
 
-A - B - C - D
-       \ ___ /
 
-Everything is working as expected until the direct link between B & D is 
-severed. 
+An OGM is processed once per outgoing interface. This creates or updates
+the sending neighbor's metric for this interface (batadv_neigh_ifinfo). It
+also decides whether the OGM is forwarded on this interface.
 
-At this point, B stops forwarding OGMs emitted from A to C ?
+The rebroadcast avoidance skips an outgoing interface when the sending
+neighbor is the only neighbor on it. Forwarding the OGM there would only
+echo it back to the sender. batadv_hardif_no_broadcast() reports this case
+as BATADV_HARDIF_BCAST_DUPFWD, or as BATADV_HARDIF_BCAST_DUPORIG when the
+sender is also the originator.
 
-If you do have an understanding of the problem (assuming this isn't all AI 
-slop) can you describe in your own words, why the re-broadcast suppression 
-would be causing B to not forward A's OGMs to C?
+The skip also leaves out the metric. No batadv_neigh_ifinfo is created for
+this neighbor and this interface.
 
-If you still have the test setup at your fingertips, can you please share the 
-relevant debug logs?
+batadv_find_best_neighbor() can still select such a neighbor as router for
+the interface. batadv_v_neigh_cmp() returns 0 (equal throughput) when an
+ifinfo is missing. A neighbor only replaces the current best one when it is
+better. If the neighbor without ifinfo is iterated first, it stays the best
+one. This happens when batadv_purge_orig_node() recalculates the routes,
+for example after another hard interface was removed.
 
-Cheers,
-Marek
+While the router stays the only neighbor on the interface, received OGMs
+cannot replace it:
+
+ batadv_v_ogm_process()
+ OGM from the router
+ \-batadv_hardif_no_broadcast()
+   interface is skipped, no ifinfo is created
+
+ batadv_v_ogm_process()
+ OGM from another neighbor
+ \-batadv_v_ogm_process_per_outif()
+   |-batadv_v_ogm_route_update()
+   | router has no ifinfo, gives up
+   |
+   \-batadv_v_ogm_forward()
+     OGM is not from the router, not forwarded
+
+The OGMs of the originator are then not forwarded on the interface.
+
+Seen with four nodes, a - b - c - d in a line plus a faster link b - d.
+After b's interface towards d is removed, b stops forwarding a's OGMs
+towards c. c receives none of them for ~200 seconds (BATADV_PURGE_TIMEOUT)
+and cannot reach a in that time. It ends when b purges the stale neighbor
+entry.
+
+Let a neighbor with a metric replace a router without one. When the router
+has a metric, the throughput and sequence number checks stay as they are.
+
+
+Regards,
+	Sven
+--nextPart4434547.44csPzL39Z
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayZc7gAKCRBND3cr0xT1
+y3oDAPoDEtrX0igRc3bhuks1PvCQSFebDg7OtsyWZ4DNEzyGDwD+JFvmgo3g6IaK
+oF2AWyNXdjOfFQ/ca4B51p7dHT1w5wM=
+=FT3i
+-----END PGP SIGNATURE-----
+
+--nextPart4434547.44csPzL39Z--
 
 
 
