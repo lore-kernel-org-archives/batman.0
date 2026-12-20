@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997FC606A31A
-	for <batman@archiver.kernel.org>; Sun, 20 Dec 2026 04:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A385C606A31A
+	for <batman@archiver.kernel.org>; Sun, 20 Dec 2026 05:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FcH6ZRCs
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kL2/Yoob
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 2C6818132F
-	for <batman@archiver.kernel.org>; Sun, 20 Dec 2026 05:53:09 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 33E7F836EC
+	for <batman@archiver.kernel.org>; Sun, 20 Dec 2026 06:53:54 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1797742389;
- b=fQhQQA//C7z8yL4cYojujRJgFtSrHEXaJwd4jSd+4gShZ8rZNvfgPaERe8LaBwjR4kZPL
- loUlc7oGIw/ZOxqYjOCnidx4pUmBF2/iM7nWwXqK2ylgwlisoJVGm97zPVm4FEOe0NX1OCP
- iTwpNNUKRu0G+0uvVFOXMRcIU886Tx0=
+ t=1797746034;
+ b=fSSPRKFOaVcGP6Fwi+JZNgFeVgIhwJE0SQqmOalIUaaLQJJD+onJNLpXXU3WPDfPpZqLU
+ sLLvjA2Cl1kQhmjJSp4qYq5p6wOQWHfgAmdmfowRDb5RzOCwOUU/0FOuxItzxVRSnX4jotg
+ f7W3hX2Bc+G+Wdv6CBL0NeVKftLlP64=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1797742389; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1797746034; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=eLx6reWYNnA5MUwbxiw0bUzK+oc9qG9hW3nTD5t5bUQ=;
- b=hB+SgvDOLS490SBSwaAYOccpDi8TzhgM0SVV/40xx83WNAwS4drY6ScDxfeOujh0SUrVJ
- JQ1LP3KQgmTNMdXbUxE/pZnsOe7Al6uBJMvzFaxnNYhvnWWkUlXUkiTdFfCV6oNpsJ8Hs23
- inufetA3RXj8168lzcAJNVWbDrqVfyM=
+ list-archive; bh=nFE8dsNTflUpOaMF8t6jgwHDiizBYeiiM3ID23d6oxI=;
+ b=uF/yPjL7CSJnyq7TxBpjcFShRuPNjmqpHqTPG27qQcJqyzYOX3esnbpFzrhSXKXvxjw10
+ RDggV2LJ3d2Dd2Ym7Hwf60Q1a0Jvz0A/BqDd8gsYJrqrwMTb2DX4/E4jXWNFfr082Vj7zi3
+ WSHJQZASKckz5YWHHdU82Ot2g1UWtlo=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=mailbox.org;
  arc=pass;
@@ -32,73 +32,72 @@ ARC-Authentication-Results: i=2; open-mesh.org;
 Authentication-Results: open-mesh.org; dkim=pass header.d=mailbox.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=mailbox.org policy.dmarc=reject
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org
- [IPv6:2001:67c:2050:0:465::101])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id F3E0080BA1
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sun, 20 Dec 2026 05:52:44 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797742375;
-	b=EYJjslUDXFMr4anZ46zb8fi8GhZpyWr3st+VHKF57G/hpo66Ug1jcnXjZaAdBtzBdGN5km
-	uVX0xlNmLfO/LVH/Ntv5pmm6L9KO+EU65InAV/CQPpIR7JZTTGcCtwqNobQAUqz3MKM2bY
-	gPUx2VxfRzaAiAYXbaCxrfrRELJEoBU=
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	by diktynna.open-mesh.org (Postfix) with ESMTPS id 8CCC1817B1
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sun, 20 Dec 2026 06:53:28 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797746019;
+	b=ggjOYU+6cYn93TEEgHjNKZBW9+dORTcMULv/UotlWzlFFbNHHC/CHReR7x+4RNPOr9po06
+	VO8Zauce0N+NmMx26MJ3+dBCA+Qb5TpFlh0OvXcyVHWVwWGRV22RFlP8HPEsqGnLQeghyx
+	UHH0+Z20MSNJj3iRRFiCIoBYbmV3tSY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1797742375;
+	s=20121; t=1797746019;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eLx6reWYNnA5MUwbxiw0bUzK+oc9qG9hW3nTD5t5bUQ=;
-	b=TyVAC/UoejK/2bKDBIfkXFovAvcoOcqklzg9DYUOBGuYLNkT43hfYDeYynklb5lESRfoHX
-	xNfJjCEQMYnGxCg3pKdtUNjndfS3BTAQAMDPs4DkV+7MhdTa8MRVJK+gwczpfuIwCkCYuA
-	5XViqzEwbdD38ND/9Er33RbGtHyED9M=
+	bh=nFE8dsNTflUpOaMF8t6jgwHDiizBYeiiM3ID23d6oxI=;
+	b=MrL66AQYX9nwzeNlEDRglIv6NSu350PEYtKRhNvAazW+4Ei+wh7DeDgs8JnbNSE4A2fvwY
+	3HTn6PPv/iojAUuw07vSnjmx1QGXEGGwduiFi5CSNqNppJoHrgneiatyUQZF7uf7e0nWCX
+	K3w4pFJoIXWVLdMYxWcQTu0A8M358B8=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=mailbox.org header.s=mail20150812 header.b=FcH6ZRCs;
+	dkim=pass header.d=mailbox.org header.s=mail20150812 header.b="kL2/Yoob";
 	spf=pass (diktynna.open-mesh.org: domain of marek.lindner@mailbox.org
- designates 2001:67c:2050:0:465::101 as permitted sender)
+ designates 80.241.56.171 as permitted sender)
  smtp.mailfrom=marek.lindner@mailbox.org;
 	dmarc=pass (policy=reject) header.from=mailbox.org
-Received: from smtp2.mailbox.org (smtp2.mailbox.org
- [IPv6:2001:67c:2050:b231:465::2])
+Received: from smtp102.mailbox.org (smtp102.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits)
  server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jsTXP2XnWz8vXQ;
-	Sun, 20 Dec 2026 05:52:37 +0100 (CET)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jsVtT04mFzMlbn;
+	Sun, 20 Dec 2026 06:53:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
  s=mail20150812;
-	t=1797742358;
+	t=1797746001;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=eLx6reWYNnA5MUwbxiw0bUzK+oc9qG9hW3nTD5t5bUQ=;
-	b=FcH6ZRCsDxbXObOmsGW8b3pWVhYYgbTeH0cYnKSkb35tumzHFAjiJiHyu4mPF+DKeBZEZq
-	NN+qP0zRKQCguDA+cHJ7hyI+zRZ77ys7WYTs0P3AeDnDb3yZBFO+hL7haz+ym8h0Lphygi
-	gFqujsGePFQuFgqUzZCuUiTcvrsO2YlxQVA5OgYbl3hPg22CYCwjB7YGjma2Wv5WUwRI2d
-	acvd1XRnnes3worCW0IgNZ9xr7Xm/LAvc1JbIuYk6FxY9HxFmMyB2jxGVB/5IkV0mwpbna
-	RWBMNGeaPhYeKcGqVgr9tLnz3Mrspj6A/3JS3sseFGMKzdRF3Yca1NRLYqSV3A==
+	bh=nFE8dsNTflUpOaMF8t6jgwHDiizBYeiiM3ID23d6oxI=;
+	b=kL2/Yoob3K/y6jcLtnHo+FwaunZEu2g5wHRJjMxR6ovoMxy/lW20zVvbZI6OtMxY4dk7ct
+	2m0pIqV2O2WixbJ9qBUwqgrF4ElA9i1I5O27rAXrO85hDgGRqGX2Xiklc+h5yq1l0w+gH3
+	v40KoAR/2CBf4Eh/XEX0iXV+8HYC6hAPwubiBcJfuPdR/ewhRASVMbj3I9fgRZX/PA4zcP
+	jIZs6JJZ7hRj7ULInOXkyHEQ3Hx6RqO9bB+EvSyQHht1CFDiomdAXJWqHh5lfvVmf2QS8s
+	DjAU9LckPeJas2wic9glKP8POzOm4HfRemcazZwrOhV0Itus/d6/68AuI6tzcg==
 From: Marek Lindner <marek.lindner@mailbox.org>
-To: b.a.t.m.a.n@lists.open-mesh.org
-Cc: b.a.t.m.a.n@lists.open-mesh.org, sw@simonwunderlich.de,
- antonio@mandelbit.com, sven@narfation.org, Andrey <norn@parahub.io>
+To: b.a.t.m.a.n@lists.open-mesh.org, Andrey <norn@parahub.io>
+Cc: sw@simonwunderlich.de, antonio@mandelbit.com,
+ Sven Eckelmann <sven@narfation.org>,
+ Linus =?UTF-8?B?TMO8c3Npbmc=?= <linus.luessing@c0d3.blue>
 Subject: Re: [PATCH] batman-adv: bat_v: replace a router without metric for
  the
  interface
-Date: Sun, 20 Dec 2026 05:52:28 +0100
-Message-ID: <5532737.pYTLVKaXyH@voltaire>
-In-Reply-To: <714e7029-0ba7-cd0d-7ce4-12a5cca900eb@parahub.io>
+Date: Sun, 20 Dec 2026 06:53:12 +0100
+Message-ID: <7517665.WbyNdk4fJJ@voltaire>
+In-Reply-To: <4427937.aeNJFYEL58@sven-desktop>
 References: <26773f50-ca4e-b202-5ccf-26ddfcec187d@parahub.io>
- <6102397.8uLHfb51uz@voltaire>
- <714e7029-0ba7-cd0d-7ce4-12a5cca900eb@parahub.io>
+ <6102397.8uLHfb51uz@voltaire> <4427937.aeNJFYEL58@sven-desktop>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
-X-MBO-RS-ID: dbe2cdd524dfaf16a24
-X-MBO-RS-META: srhtiixnwzskhgro5ug5kn9fdhb54er5
-Message-ID-Hash: ZECXED7FPKL5XYODZC7HXUQT3HWGMBP7
-X-Message-ID-Hash: ZECXED7FPKL5XYODZC7HXUQT3HWGMBP7
+X-MBO-RS-META: uyd7sxcxhwdh9owzos1rmgubpqhax1zu
+X-MBO-RS-ID: 14a979acd29f879fddc
+Message-ID-Hash: 4O3QCZA3VKE22PEV2PHJXT7ITGMMKEY6
+X-Message-ID-Hash: 4O3QCZA3VKE22PEV2PHJXT7ITGMMKEY6
 X-MailFrom: marek.lindner@mailbox.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -112,7 +111,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/ZECXED7FPKL5XYODZC7HXUQT3HWGMBP7/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/4O3QCZA3VKE22PEV2PHJXT7ITGMMKEY6/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -126,37 +125,33 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Saturday, 19 December 2026 16:50:07 CET Andrey wrote:
-> > If you do have an understanding of the problem (assuming this isn't all AI
-> > slop) can you describe in your own words, why the re-broadcast suppression
-> > would be causing B to not forward A's OGMs to C?
+On Saturday, 19 December 2026 11:31:10 CET Sven Eckelmann wrote:
+> The rebroadcast avoidance skips an outgoing interface when the sending
+> neighbor is the only neighbor on it. Forwarding the OGM there would only
+> echo it back to the sender. batadv_hardif_no_broadcast() reports this case
+> as BATADV_HARDIF_BCAST_DUPFWD, or as BATADV_HARDIF_BCAST_DUPORIG when the
+> sender is also the originator.
 > 
-> The bug was found by an AI coding assistant, while it tested mesh over
-> the cable on a virtual copy of my setup. The analysis is its work too,
-> as v1 said, and it also drafted this reply, except the paragraph below.
+> The skip also leaves out the metric. No batadv_neigh_ifinfo is created for
+> this neighbor and this interface.
 
-Thanks for confirming my impression. Your testing as well as your attempts to 
-fix the problem are much appreciated. You may not be aware how misleading and 
-time consuming AI generated patch descriptions can be. Nobody wants to work 
-through this non-sense in their spare time. For the next time, can I suggest 
-the following description:
+IMHO this is the real issue that should be addressed.
 
-"Hi, I am seeing problem X under the following conditions : 
-<problem description>
+The broadcast suppression is meant to reduce the packets sent over the wire / 
+wireless and not leave internal structures in an inconsistent state. As far as 
+I can judge from the debug logs, generally the suppression works as intended.
 
-<random AI agent> has proposed the attached fix which appears to be working in 
-my setup but I have no idea why. Can somebody please review this change."
+Rough outline of the new suppression handling:
 
-That'll help save us time.
+in batadv_v_ogm_process()
+ - netdev_for_each_lower_private_rcu()
+   - batadv_v_ogm_process_per_outif() [remove batadv_v_ogm_forward()]
+   - batadv_hardif_no_broadcast()
+   - if BATADV_HARDIF_BCAST_OK && forward = true invoke batadv_v_ogm_forward()
 
+@Linus: Any objections or thoughts?
 
-> In my own words, why I care: I am building a universal mesh network for
-> parahub.io, and I have built a test setup in my house. I want the
-> routers to run the mesh over the cable instead of the radio, for better
-> performance, and this bug is on my way.
-
-Glad you found & reported this issue. I'll look into Sven's email and your 
-debug logs before sharing my opinion on the issue. 
+@Sven: Do you agree this approach would resolve the issue reported by Andrey?
 
 Cheers,
 Marek
