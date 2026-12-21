@@ -2,95 +2,108 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8918C606A337
-	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 15:55:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9439860895DD
+	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=parahub.io header.i=@parahub.io header.a=rsa-sha256 header.s=dkim header.b=EdxuuO0w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 29FA784955
-	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 16:55:48 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 4066B82728
+	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 18:25:21 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1797868548;
- b=gxsmrjLu5yCLKGtJcBby7pXmAe1b3T0qI9jY5yDOc+AdpLTyUB1VwfKGWpXss7H5gaKer
- MOAxCRlCdYwLqLQ/5k2mTTDp1+JyDQBQU5675sOnPKGVjJ5cXgL9ipN9I35W6pmogOt9zuL
- Llsb8Vn+hSPqVh5SMtjxiQlcFiB6/QU=
+ t=1797873921;
+ b=0oWmLHRVG1fg1Px1EjHnR71ea6pay+J/2VmPHe+PFK75OXJ/Sa5VR82ln46o3YTttqDAa
+ U9HYoEaUFBfsMSGb4T0Dbwy+9SEaK6CiQXHs5ne/qapgcW4fF9Et21XYe6Z2+yYnOisxF+k
+ 1k75vsyXS9ykArA9w/FgcY9JBPU3twM=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1797868548; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1797873921; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=1AIIHVvFD/cfAqaSL7fFbPcNS9hlAB4VM+HzhrhZ6NM=;
- b=Y+o3X43m4C0QhqQaczZSNO20bxZMNo/g70g6+gjr6EvECfdeArgBN+Dj1lDWmYh3ZZubo
- pSZ3PLouSkggZd8A1pYpenv9qYa2i4TxdMK/HaMjGOPGIJ1VW/6hRUVA9lWxuTvKnGyjrpU
- tcH7LqnR4+Zac5+noNYExiFj0NqYwJQ=
+ list-archive; bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+ b=ibdzenIMow5Kua+mZ5KsGmcpETJXJNix+eAMRSnc062WHfxrxkSFJyEgR3mR65EOP5bJ9
+ v1eMrgYUMR08S4ytWyPrHpwrr3Ai0Tq5mMthWFRDOA914GCh7H3r98/MsCMeB56YsQFPygA
+ FuLdRYG2lQxoVaSe35t94al7+Aas+sc=
 ARC-Authentication-Results: i=2; open-mesh.org;
- dkim=pass header.d=parahub.io;
+ dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass header.from=parahub.io policy.dmarc=none
-Authentication-Results: open-mesh.org; dkim=pass header.d=parahub.io;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: open-mesh.org; dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=parahub.io policy.dmarc=none
-Received: from mail.parahub.io (parahub.io [144.76.137.108])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id AE08C80110
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 21 Dec 2026 16:55:23 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797868534;
-	b=fJNwKP+dMomtBhEDBXbW76Zj2FzZH1mL5lYbvM7bTANGyIwPdvwCTgDZiNvSY/StHZgpw0
-	qKHoCWH3XwMNmrAfrdalcWwt7DYCKW57+CBymMnhgi4w9qeNzOl1D4tYesx0i7nLSeCtiS
-	bbbRlHR2PcjgIK+0900BxtTRb7splfg=
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+	by diktynna.open-mesh.org (Postfix) with ESMTPS id 34EDB805AD
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 21 Dec 2026 18:24:56 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797873906;
+	b=vEaGbhuoixQhlcku2gjG54ZLxWbuuD5JhB3RMJxH8GzulDsyMN7EJminfQacc+vXnm4roy
+	bMP347N1LnESdaxeBMkSSDBZowGOVF/FrMTDTiO648OnvVPJ0ZJrrTTGQOAK0JtB7H64Hi
+	sZT2Oz+J2lPV223WuSDrNaa3c1bH32c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1797868534;
+	s=20121; t=1797873906;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1AIIHVvFD/cfAqaSL7fFbPcNS9hlAB4VM+HzhrhZ6NM=;
-	b=kkXV5hWlv1T99C0WrQSynJxLhensZURrm4J/VuOCT6jvAVpogZ/zjQEx5Ao8kJVohhmF0q
-	Urf3PHxjSavqyBCDz64Q69eDqx6IxsKDS4rx8SR2GEtWJJRNvphXLERW3nXq3CeUdFnK0G
-	qQXX0iODbgC7Xw3FWhTEVFtpJwFzFfk=
+	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+	b=nLlGXHvN+ntNimt5BZzCNVIKW6B9NbyCWV6ACPMbAD6MUvNh06mZj6m7/S1W++jX/RciWA
+	4gQ7lIra7jXF+26UE3NZEiIrOpevRMs2bVMc5ut5RS6XRT4VMElvyImC3zs4aI/ADAZIyJ
+	tsa5NHngTQboMzx2qET6O+mjEzAubWk=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=parahub.io header.s=dkim header.b=EdxuuO0w;
-	spf=pass (diktynna.open-mesh.org: domain of norn@parahub.io designates
- 144.76.137.108 as permitted sender) smtp.mailfrom=norn@parahub.io;
-	dmarc=pass (policy=none) header.from=parahub.io
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPA id 7A4DE706E29;
-	Mon, 21 Dec 2026 15:55:22 +0000 (WET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parahub.io; s=dkim;
-	t=1797868523; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=1AIIHVvFD/cfAqaSL7fFbPcNS9hlAB4VM+HzhrhZ6NM=;
-	b=EdxuuO0waYKIo0edT9U0r1vDv6/ld/KJwJglU8lTS3qSC4qwgMMG0466ZsE1Efzn6GKcY0
-	vjxWhKH6xv70wB/IL6vbihkoms+T6kS+PF1d39i63AlP3PyL1aUdp8P6c5/r6KOvWyCpxT
-	PYRCswIP0RUWucxKntmGJdqRrW3oeniGvGbtwckma/Wx3aANNfkpyVVw9dUPPVSAFIyKLL
-	FuZAms5YTv/nVcXdYGjeJ6rA87ATdbUe/FaQCi5fBONFLVmKlxrjsjGMQymh4xc+9noYht
-	gRGnWI7S5D/Bube8y0QrcjQSVr4fTLNab75XWReEIAmEG0nOz/sARSY85GRkOg==
-From: "Andrey" <norn@parahub.io>
-In-Reply-To: <7495323.DvuYhMxLoT@sven-desktop>
-Content-Type: text/plain; charset="utf-8"
-References: <26773f50-ca4e-b202-5ccf-26ddfcec187d@parahub.io>
- <4427937.aeNJFYEL58@sven-desktop> <7517665.WbyNdk4fJJ@voltaire>
- <7495323.DvuYhMxLoT@sven-desktop>
-Date: Mon, 21 Dec 2026 15:55:22 +0000
-Cc: b.a.t.m.a.n@lists.open-mesh.org,
- "Marek Lindner" <marek.lindner@mailbox.org>, sw@simonwunderlich.de,
- antonio@mandelbit.com,
- =?utf-8?q?Linus_L=C3=BCssing?= <linus.luessing@c0d3.blue>
-To: "Sven Eckelmann" <sven@narfation.org>
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dS6SvLxd;
+	spf=pass (diktynna.open-mesh.org: domain of sashal@kernel.org designates
+ 2600:3c04:e001:324:0:1991:8:25 as permitted sender)
+ smtp.mailfrom=sashal@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6A15D623D4;
+	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10781F000DA;
+	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873894;
+	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dS6SvLxdZwP5YpmegqaP3XFD9N6IhjxS34WG5NCWUfxFA/NPXt4IiZqqRCaYjZ8Bn
+	 uOuRVHXat3KbV5rCmWNTwID5jmaMCXwQZSstjdkfmDOIuU5K4h1cGGSdQCqd2lMD29
+	 jykwjxT80ql9c91VWuavVSWqpGtQnH7SI678AxvhGFiimlfmHUA88R64OsGc4Z8tGA
+	 0Z5jexOC0HjBmsS26XYOOu7WOqx6mzufJziNtw2//hW6AMDvjS+UxhyRzC5Pve5iV6
+	 jNrzIL/jPrCn6u2Ud7LYtBAr6I9vQte2G91hTkf7MyuVz+o9EHyex+bILQPuWWq2HO
+	 jC4/3gqbu83bw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Sven Eckelmann <sven@narfation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	mareklindner@neomailbox.ch,
+	sw@simonwunderlich.de,
+	a@unstable.cc,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	b.a.t.m.a.n@lists.open-mesh.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] batman-adv: tt: remove only the entry which
+ was looked up from the hash
+Date: Mon, 21 Dec 2026 11:54:52 -0500
+Message-ID: <20261221171316.1184659-377-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <4f8ffd71-0cf5-be0e-5203-75b45f746b34@parahub.io>
-Subject: =?utf-8?q?Re=3A?= [PATCH]
- =?utf-8?q?batman-adv=3A?==?utf-8?q?_bat=5Fv=3A?=
- replace a router without metric for the interface
-User-Agent: SOGoMail 5.12.13
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: None
-Message-ID-Hash: 6IBV7ZCWNGZUCQF4YPNHZDFYSZYV7H2J
-X-Message-ID-Hash: 6IBV7ZCWNGZUCQF4YPNHZDFYSZYV7H2J
-X-MailFrom: norn@parahub.io
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: 2334EIT3XDCC7YQVM54FU23GMEAP3Q2X
+X-Message-ID-Hash: 2334EIT3XDCC7YQVM54FU23GMEAP3Q2X
+X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-1;
@@ -103,70 +116,450 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/6IBV7ZCWNGZUCQF4YPNHZDFYSZYV7H2J/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/2334EIT3XDCC7YQVM54FU23GMEAP3Q2X/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
 List-Owner: <mailto:b.a.t.m.a.n-owner@lists.open-mesh.org>
 List-Post: <mailto:b.a.t.m.a.n@lists.open-mesh.org>
 List-Subscribe: <mailto:b.a.t.m.a.n-join@lists.open-mesh.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, 20 December 2026 08:10:58 CET Sven Eckelmann wrote:
-> /* batadv=5Fv=5Fogm=5Fprocess(), per hard=5Fiface */
-> forward =3D batadv=5Fv=5Fogm=5Fprocess=5Fper=5Foutif(..., hard=5Fifac=
-e);
-> if (forward) {
->         ret =3D batadv=5Fhardif=5Fno=5Fbroadcast(hard=5Fiface, ogm=5F=
-packet->orig,
->                                          hardif=5Fneigh->orig);
->         if (ret =3D=3D BATADV=5FHARDIF=5FBCAST=5FOK)
->                 batadv=5Fv=5Fogm=5Fforward(..., hard=5Fiface);
->         else
->                 /* existing debug message */
-> }
-[...]
-> Of course, the actual implementation has to be fleshed out and checke=
-d.
+From: Sven Eckelmann <sven@narfation.org>
 
-Thank you both. Marek, understood about the descriptions, and sorry for
-the time it took you. I will write it the way you suggested.
+[ Upstream commit bbfb0d2cf03538d3db0580849720bc5fe773d515 ]
 
-In my tests this resolves the issue. The AI assistant wrote the change
-in the form above and ran the tests. I cannot judge the code, only the
-results. All in network namespaces, batman-adv main (154c1017),
-Debian 13, kernel 6.12:
+batadv_hash_remove() searches a bucket with a compare callback and unlinks
+the first matching entry. batadv_compare_tt() matches any entry for the
+same MAC address and VLAN, not the object which was passed in, and the
+callers in batadv_tt_local_remove() and batadv_tt_global_free() are not
+serialized against the rest of the translation table in any way.
 
-- The four-node test from v1: 3 of 3 runs fine. C keeps hearing A and
-  the ping works. The unmodified module fails.
-- Three rounds of removing and re-adding B's interface towards D, with =
-a
-  ping between every pair of nodes: all pass. With the unmodified modul=
-e
-  4 of 12 fail after each removal.
-- My own case, a tunnel over the house cable as an extra batman port
-  between two nodes of a four-node mesh, 3 of 3 runs each. When the
-  tunnel port is removed, a ping across the mesh keeps working. With th=
-e
-  unmodified module it fails. When a node's two radio ports are removed
-  and added again, the route returns to the tunnel within 10 s. With th=
-e
-  unmodified module it stays on the radio.
+So when the looked up entry was already unlinked by another context and a
+new entry for the same client was added in the meantime, these two
+functions unlink that new entry instead.
 
-One difference in B's log: with the change, C no longer sends A's OGMs
-back to B. Before, B received such a copy every second.
+Add batadv_compare_tt_entry(), which matches the very object which is
+searched for, and use it for both removals. Nothing is unlinked when the
+entry is gone already, batadv_hash_remove() then simply returns NULL and
+only the reference of the calling context is dropped.
 
-Unless you would rather write it yourselves, I will send this as v2 onc=
-e
-Linus has had a chance to answer, in the form Marek suggested.
+As a side effect the returned hlist_node can no longer belong to a
+different object, so both functions can operate on the entry they were
+given.
 
-Regards,
-Andrey
+Signed-off-by: Sven Eckelmann <sven@narfation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-(Drafted with the assistant, as before.)
+LLM Generated explanations, may be completely bogus:
+
+The whole-tree mainline search timed out with no data. A narrower lookup
+of `net/batman-adv/translation-table.c` had already found the commit, so
+the timeout does not change the result.
+
+The buggy translation-table removal path is still present in this 7.3.6
+tree, and the mainline fix applies cleanly. It stops a live client entry
+from being unlinked when an older lookup races with a replacement.
+
+## Phase 1: Commit message forensics
+
+**Step 1.1:** Record: [batman-adv: tt] [remove] [unlink only the
+translation-table object that was looked up, instead of any entry with
+the same MAC and VLAN]
+
+**Step 1.2:** The message as given has one tag: `Signed-off-by: Sven
+Eckelmann <sven@narfation.org>`. Sven Eckelmann is a batman-adv
+maintainer (`MAINTAINERS`). There is no `Reported-by:`, `Tested-by:`,
+`Reviewed-by:`, `Link:`, or `Cc: stable` in that text. The same change
+in mainline is `bbfb0d2cf035` ("batman-adv: tt: remove only the entry
+which was looked up from the hash", authored and committed 2026-08-30).
+The out-of-tree batman-adv.git copy (`742a0e3573e5`) adds `Fixes:
+af912d77181f ("batman-adv: protect tt_local_entry from concurrent delete
+events")`. That standalone hash is this tree's `ef72706a0543`, which is
+an ancestor of `HEAD`.
+
+**Step 1.3:** Record: `batadv_hash_remove()` unlinks the first bucket
+entry for which the compare callback returns true. `batadv_compare_tt()`
+matches MAC plus VLAN, so a lookup that has already lost the race
+unlinks a newer entry for the same client. Symptom: that newer entry
+disappears from the local or global translation table. Root cause:
+`batadv_tt_local_remove()` and `batadv_tt_global_free()` are not
+serialized with the rest of the table between lookup and removal.
+
+**Step 1.4:** Record: This is an explicit race fix. The subject is a
+removal of the wrong object, and the body describes the interleaving.
+
+## Phase 2: Diff analysis
+
+**Step 2.1:** Record: `net/batman-adv/translation-table.c`, +26/−12. New
+static helper `batadv_compare_tt_entry()`. Modified functions:
+`batadv_tt_global_free()`, `batadv_tt_local_remove()`. Single-file,
+surgical.
+
+**Step 2.2:** Record:
+- Compare helper: `batadv_compare_tt()` stays key-based (MAC and VLAN)
+  for inserts and lookups. The new helper returns true only when `node
+  == &tt->hash_entry`.
+- `batadv_tt_global_free()`: removal uses the identity compare. On
+  success it drops the hash reference on the object it was given. If
+  that object is already gone, it returns without dropping another
+  reference.
+- `batadv_tt_local_remove()`: same identity removal for the immediate
+  purge of a `BATADV_TT_CLIENT_NEW` entry. The lookup reference is still
+  dropped on the `out` path.
+
+**Step 2.3:** Record: Race / logic fix. Key compare during a non-atomic
+lookup-then-remove unlinks a successor object. Identity compare makes
+`batadv_hash_remove()` a no-op when the looked-up object is already
+unlinked. `batadv_hash_add()` still uses `batadv_compare_tt()`, so
+duplicate MAC/VLAN inserts stay rejected.
+
+**Step 2.4:** Record: The change is obviously correct for this tree.
+`hash_entry` is embedded in `struct batadv_tt_common_entry`
+(`net/batman-adv/types.h`). The caller holds a kref, so the pointer is
+stable. A successful remove still drops exactly the hash reference; the
+caller's lookup reference is dropped by `batadv_tt_global_del()`,
+`batadv_tt_local_add()`, and the `out` label of
+`batadv_tt_local_remove()`. `batadv_tt_local_entry_put(NULL)` is already
+safe. No new lock, so no new deadlock. `git apply --check` succeeds
+(hunk offsets only).
+
+## Phase 3: Git history
+
+**Step 3.1:** Record: `git blame` places the key-based
+`batadv_hash_remove()` calls in `f131a56880d1` (global, 2019-02-23) and
+`3d65b9accab4` / `ef72706a0543` (local, 2019 and 2015).
+`batadv_compare_tt()` has matched MAC and VLAN since 2011–2015. Both
+2019 commits are ancestors of `HEAD`.
+
+**Step 3.2:** Record: Those 2019 commits already describe this window.
+`f131a56880d1` says `batadv_tt_global_free()` is not protected against
+another modification between search and `batadv_hash_remove()`, so the
+removed object may not be the needle, and putting the needle underflows
+the refcount (`Reported-by: Martin Weinelt <martin@linuxlounge.net>`,
+"refcount_t: underflow; use-after-free"). They fixed the underflow by
+putting whichever object was actually unlinked. They left the key
+compare in place, so the successor entry is still unlinked. This commit
+closes that remaining hole.
+
+**Step 3.3:** Record: Recent history of this file in 7.3.6 includes
+later TT fixes (`326bea8dbc9d` and neighbors, dated 2026-11-17) stacked
+on code that still has the 2019 remove path. `git log --grep` for this
+subject and for `compare_tt_entry` under `net/batman-adv/` is empty.
+Standalone fix; not a "patch X/Y" series. Mainline later refactors the
+same functions (2026-08-30 extracts and 2026-09 lock-ordering cleanups).
+Those refactors are not in this tree and are not prerequisites: the pre-
+refactor functions here match the patch.
+
+**Step 3.4:** Record: Sven Eckelmann is a listed batman-adv maintainer
+and the author of the 2019 refcount fixes and of the TT fixes already in
+this tree.
+
+**Step 3.5:** Record: Depends only on `batadv_hash_remove()`,
+`batadv_choose_tt()`, and the embedded `hash_entry`. All of those exist
+here. `git merge-base --is-ancestor bbfb0d2cf035 HEAD` fails, so the fix
+itself is absent.
+
+## Phase 4: Mailing list and external research
+
+**Step 4.1:** Record: `b4 dig` could not be used because `bbfb0d2cf035`
+is not an object in this repository. lore.kernel.org returned an Anubis
+challenge (403). The commit text was taken from mainline cgit and from
+git.open-mesh.org. Mainline log order shows this change immediately
+before unrelated TT refactors, not as a patch that was replaced by a
+later revision.
+
+**Step 4.2:** Record: Mainline committer is Sven Eckelmann.
+`MAINTAINERS` lists Marek Lindner, Simon Wunderlich, Antonio Quartulli,
+and Sven Eckelmann, with the list `b.a.t.m.a.n@lists.open-mesh.org`.
+Reviewer mail on lore was not retrieved.
+
+**Step 4.3:** Record: No new bug-report URL on this commit. The same
+window was user-reported in 2019 as a refcount underflow
+(`f131a56880d1`).
+
+**Step 4.4:** Record: In mainline this commit stands alone. Follow-up
+refactor commits are not required for the identity compare.
+
+**Step 4.5:** Record: No stable-list discussion was retrieved. The
+mainline message has no `Cc: stable` line. That absence is not treated
+as a negative signal.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: `batadv_compare_tt_entry()` added.
+`batadv_tt_global_free()` and `batadv_tt_local_remove()` modified.
+
+**Step 5.2:** Record:
+- `batadv_tt_global_free()` is called from `batadv_tt_local_add()` (roam
+  canceled) and from `batadv_tt_global_del()` (last originator gone, or
+  client roamed to this node).
+- `batadv_tt_local_add()` is the mesh transmit path (`batadv` xmit in
+  `mesh-interface.c`), plus VLAN and MAC-address updates.
+- `batadv_tt_global_del()` runs from `_batadv_tt_update_changes()`,
+  which applies TT changes from OGMs and full-table responses.
+- `batadv_tt_local_remove()` is also called from
+  `batadv_tt_global_add()`, multicast listener retract, MAC address
+  change, and VLAN teardown.
+
+**Step 5.3:** Record: Removal takes the per-bucket `spin_lock_bh` inside
+`batadv_hash_remove()` (`net/batman-adv/hash.h`) and then
+`hlist_del_rcu()`. The lookup uses `rcu_read_lock()` plus
+`kref_get_unless_zero()`. Release is `kfree_rcu()`. Concurrent unlinkers
+that do not go through these two functions hold the same bucket lock
+only for their own `hlist_del_rcu()`: `batadv_tt_global_purge()` from
+the delayed `batadv_tt_purge` worker, `batadv_tt_global_del_orig()`, and
+the table-free paths.
+
+**Step 5.4:** Record: Reachable from ordinary mesh traffic and from the
+periodic TT worker. No single lock is held from
+`batadv_tt_global_hash_find()` / `batadv_tt_local_hash_find()` until
+`batadv_hash_remove()`. `tt.commit_lock` covers commit of the changelog,
+not these removals. After the looked-up object is unlinked,
+`batadv_hash_add()` accepts a new object for that MAC and VLAN because
+its compare no longer sees the old one. The stale
+`batadv_hash_remove(batadv_compare_tt)` then unlinks that new object.
+
+**Step 5.5:** Record: The only `batadv_hash_remove()` callers in
+`translation-table.c` are these two. Other `batadv_compare_tt()` uses
+are inserts, where key matching is the intended duplicate check. Bridge-
+loop-avoidance has its own hash and is untouched.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
+`PATCHLEVEL 3`, `SUBLEVEL 6`). `batadv_compare_tt_entry()` is absent.
+Both remove sites still pass `batadv_compare_tt`. The bug has been in
+this lineage since the 2019 refcount fixes.
+
+**Step 6.2:** Record: Clean apply. `git apply --check` succeeded; hunk 2
+offset −3, hunk 3 offset +22. The functions still have the pre-refactor
+shape this diff was written against.
+
+**Step 6.3:** Record: No other commit in this tree's `net/batman-adv/`
+history fixes this wrong-object unlink. The 2019 commits fixed only the
+refcount side of the same race.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: `net/batman-adv/`, `CONFIG_BATMAN_ADV`. Important
+for mesh users, peripheral for everyone else.
+
+**Step 7.2:** Record: Active. This file has maintainer fixes through
+2026-11-17 in this tree, and the same subsystem continued in mainline
+after 7.3 branched.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Users of batman-adv meshes. The translation table
+is the client forwarding database.
+
+**Step 8.2:** Record: Normal mesh operation. A global entry is looked
+up, then a purge or `batadv_tt_global_del_orig()` unlinks it, then a TT
+add inserts a replacement, then `batadv_tt_global_free()` removes the
+replacement. The local immediate-purge path does the same for
+`BATADV_TT_CLIENT_NEW` entries while `batadv_tt_local_add()` runs from
+transmit. The 2019 underflow report shows this window has been hit. It
+is not an unprivileged privilege-escalation primitive; mesh peers and
+local traffic exercise it as part of the protocol.
+
+**Step 8.3:** Record: The successor entry is removed from the hash and
+its hash reference is dropped. Lookups take a kref and free uses
+`kfree_rcu()`, so this remaining bug is a lost forwarding entry rather
+than another refcount underflow. Effect is client blackholing until a
+later announcement or packet recreates the entry. Severity HIGH for that
+mesh client, not a kernel oops.
+
+**Step 8.4:** Record: Benefit is high for batman-adv users and zero
+elsewhere. Risk is very low: one file, under 40 lines, pointer equality,
+no API or lock-order change, already in mainline since 2026-08-30.
+Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real race, previously seen as a refcount underflow,
+still able to delete a live TT entry; tiny maintainer fix; present buggy
+code; clean apply; in mainline. Against: optional mesh config;
+consequence is lost connectivity rather than a panic; no `Cc: stable`
+and no new reporter on this specific follow-up; lore review thread not
+retrieved. Unresolved: the lore thread itself.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Pointer identity is locally
+   verifiable; the change has been in mainline since 2026-08-30.
+2. Fixes a real bug that affects users? PASS. Wrong TT entry removed
+   during roaming, OGM updates, and the purge worker.
+3. Important issue? PASS. Lost mesh forwarding entry ("oh, that's not
+   good"), same window as a reported refcount underflow. Severity HIGH
+   for affected clients.
+4. Small and contained? PASS. +26/−12, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. `git apply --check` succeeded on
+   v7.3.6.
+
+**Step 9.3:** Record: No device-id, quirk, devicetree, build, or
+documentation exception. It qualifies as a bug fix.
+
+**Step 9.4:** Backport it to this tree. The 2019 fixes stopped the
+refcount underflow and left the key compare, so a stale removal still
+deletes the client that replaced the looked-up entry. This tree still
+has that code, and the mainline fix drops only the object the caller
+actually holds.
+
+Verification:
+- [Phase 1] Parsed the given message: subsystem `batman-adv: tt`, action
+  `remove`, only `Signed-off-by: Sven Eckelmann`. No `Reported-by`,
+  `Fixes:`, or `Cc: stable` in that text.
+- [Phase 1] Mainline cgit `bbfb0d2cf03538d3db0580849720bc5fe773d515`
+  matches this diff, including index `88aeefa97db6e..66456a2d45e26`,
+  dated 2026-08-30. Found via the file-scoped log of `translation-
+  table.c`, not the timed-out whole-tree search.
+- [Phase 1] open-mesh `742a0e3573e53034b39491bea416fec22afd4e90` is the
+  same change plus `Fixes: af912d77181f`.
+- [Phase 2] Read `batadv_compare_tt()`, `batadv_tt_global_free()`,
+  `batadv_tt_local_remove()`, and `batadv_hash_remove()` in this tree.
+  Key compare unlinks the first MAC+VLAN match under the bucket lock.
+- [Phase 2] `struct batadv_tt_common_entry` embeds `hash_entry`
+  (`types.h`). Release paths use `kfree_rcu()`.
+- [Phase 2] `git apply --check` succeeded on the current file.
+- [Phase 3] `git blame` on the remove sites: `f131a56880d1`,
+  `3d65b9accab4`, `ef72706a0543`. `git merge-base --is-ancestor`
+  confirms both 2019 commits and `ef72706a0543` are in `HEAD`.
+  `bbfb0d2cf035` is not.
+- [Phase 3] `git show -s f131a56880d1` and `3d65b9accab4`: user-reported
+  refcount underflow when the removed object is not the needle.
+  `Reported-by: Martin Weinelt`.
+- [Phase 3] `git log --oneline -30 -- net/batman-adv/translation-
+  table.c` and `git log --grep` for this subject: fix not present.
+  Author's recent commits are other TT fixes by Sven Eckelmann.
+- [Phase 4] lore fetch blocked by Anubis. `b4 dig` not run: commit
+  object is not local. Commit text verified via kernel.org and open-mesh
+  cgit. Mainline file history lists this commit before later refactors
+  that are absent here.
+- [Phase 4] Whole-repository mainline subject search timed out after 30
+  seconds with 0 bytes. The file-scoped log succeeded and is the source
+  used above.
+- [Phase 5] Callers: `batadv_tt_local_add` from mesh xmit;
+  `batadv_tt_global_del` from `_batadv_tt_update_changes`;
+  `batadv_tt_local_remove` from global add, multicast retract, MAC
+  change, VLAN destroy. Purge worker calls `batadv_tt_global_purge`,
+  which `hlist_del_rcu`s under the bucket lock.
+- [Phase 5] No `commit_lock` or bucket lock held across lookup and
+  `batadv_hash_remove()` in these two functions.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `batadv_compare_tt_entry`
+  grep: no matches. Blob `HEAD:net/batman-adv/translation-table.c` is
+  `ed8dcb8a66b1`, different from the patch's preimage, but the hunks
+  still apply.
+- [Phase 7] `MAINTAINERS` batman-adv entry lists Sven Eckelmann.
+- [Phase 8] Failure mode verified as unlink plus `batadv_tt_*_entry_put`
+  of the matched object. After 2019 that put matches the unlinked
+  object, so the leftover bug is deletion of the replacement client.
+- UNVERIFIED: lore review comments, `Tested-by`, and any stable-list
+  discussion. Those gaps do not change the code-level result.
+
+**YES**
+
+ net/batman-adv/translation-table.c | 38 ++++++++++++++++++++----------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
+
+diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
+index ed8dcb8a66b13..2fd4b7702a999 100644
+--- a/net/batman-adv/translation-table.c
++++ b/net/batman-adv/translation-table.c
+@@ -95,6 +95,26 @@ static bool batadv_compare_tt(const struct hlist_node *node, const void *data2)
+ 	return (tt1->vid == tt2->vid) && batadv_compare_eth(data1, data2);
+ }
+ 
++/**
++ * batadv_compare_tt_entry() - check if a hash node is a specific TT entry
++ * @node: the list element pointer of the TT entry stored in the bucket
++ * @data2: pointer to the tt_common_entry which is looked for
++ *
++ * Unlike batadv_compare_tt(), this only matches the very object which is
++ * passed as @data2 and not just any entry for the same TT client. It is meant
++ * for batadv_hash_remove() callers which must not unlink an entry they did not
++ * look up themselves.
++ *
++ * Return: true if @node belongs to @data2, false otherwise
++ */
++static bool batadv_compare_tt_entry(const struct hlist_node *node,
++				    const void *data2)
++{
++	const struct batadv_tt_common_entry *tt = data2;
++
++	return node == &tt->hash_entry;
++}
++
+ /**
+  * batadv_choose_tt() - return the index of the tt entry in the hash table
+  * @data: pointer to the tt_common_entry object to map
+@@ -572,7 +592,6 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
+ 				  struct batadv_tt_global_entry *tt_global,
+ 				  const char *message)
+ {
+-	struct batadv_tt_global_entry *tt_removed_entry;
+ 	struct hlist_node *tt_removed_node;
+ 
+ 	batadv_dbg(BATADV_DBG_TT, bat_priv,
+@@ -580,18 +599,16 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
+ 		   tt_global->common.addr,
+ 		   batadv_print_vid(tt_global->common.vid), message);
+ 
++	/* remove exactly this object when still present in hash */
+ 	tt_removed_node = batadv_hash_remove(bat_priv->tt.global_hash,
+-					     batadv_compare_tt,
++					     batadv_compare_tt_entry,
+ 					     batadv_choose_tt,
+ 					     &tt_global->common);
+ 	if (!tt_removed_node)
+ 		return;
+ 
+ 	/* drop reference of remove hash entry */
+-	tt_removed_entry = hlist_entry(tt_removed_node,
+-				       struct batadv_tt_global_entry,
+-				       common.hash_entry);
+-	batadv_tt_global_entry_put(tt_removed_entry);
++	batadv_tt_global_entry_put(tt_global);
+ }
+ 
+ /**
+@@ -1314,7 +1331,6 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+ 			   unsigned short vid, const char *message,
+ 			   bool roaming)
+ {
+-	struct batadv_tt_local_entry *tt_removed_entry;
+ 	struct batadv_tt_local_entry *tt_local_entry;
+ 	struct hlist_node *tt_removed_node;
+ 	u16 curr_flags = BATADV_NO_FLAGS;
+@@ -1347,18 +1363,16 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+ 	 */
+ 	batadv_tt_local_event(bat_priv, tt_local_entry, BATADV_TT_CLIENT_DEL);
+ 
++	/* remove exactly this object when still present in hash */
+ 	tt_removed_node = batadv_hash_remove(bat_priv->tt.local_hash,
+-					     batadv_compare_tt,
++					     batadv_compare_tt_entry,
+ 					     batadv_choose_tt,
+ 					     &tt_local_entry->common);
+ 	if (!tt_removed_node)
+ 		goto out;
+ 
+ 	/* drop reference of remove hash entry */
+-	tt_removed_entry = hlist_entry(tt_removed_node,
+-				       struct batadv_tt_local_entry,
+-				       common.hash_entry);
+-	batadv_tt_local_entry_put(tt_removed_entry);
++	batadv_tt_local_entry_put(tt_local_entry);
+ 
+ out:
+ 	batadv_tt_local_entry_put(tt_local_entry);
+-- 
+2.53.0
 
