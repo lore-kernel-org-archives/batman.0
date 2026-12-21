@@ -1,30 +1,30 @@
 Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9439860895DD
-	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CF06126327
+	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 4066B82728
-	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 18:25:21 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 12FA680376
+	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 18:35:38 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1797873921;
- b=0oWmLHRVG1fg1Px1EjHnR71ea6pay+J/2VmPHe+PFK75OXJ/Sa5VR82ln46o3YTttqDAa
- U9HYoEaUFBfsMSGb4T0Dbwy+9SEaK6CiQXHs5ne/qapgcW4fF9Et21XYe6Z2+yYnOisxF+k
- 1k75vsyXS9ykArA9w/FgcY9JBPU3twM=
+ t=1797874538;
+ b=FIeiv+NCkPoLLGC4VXvaK7itImzBUoLqvMZGN5hfGPmUUFhH+CrVgZbuJmzAX5v3I2mzv
+ ewwlwR4hnwab4Ublx0BuvYFBufULSyvj2rUEeGQ4VShaBIY4Kgw5zUEmGBvbozuRkk0uKXu
+ JPUw4q+jB2Wxb+7v917bl48lStiepQU=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1797873921; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1797874538; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
- b=ibdzenIMow5Kua+mZ5KsGmcpETJXJNix+eAMRSnc062WHfxrxkSFJyEgR3mR65EOP5bJ9
- v1eMrgYUMR08S4ytWyPrHpwrr3Ai0Tq5mMthWFRDOA914GCh7H3r98/MsCMeB56YsQFPygA
- FuLdRYG2lQxoVaSe35t94al7+Aas+sc=
+ list-archive; bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
+ b=x910gCQrqSuhoTshrMIQTmSunKeQrq+CE0RZ3ZPr5Fd0j9OeXRuiQBwWJ08hvy3SN4LIJ
+ 9J7Z3UbS6bki1GWLm+bgacbRWxItvHjg4rigUXn3Nff2HDW7u9DEchxOeebQtv4Y7fdVoNr
+ ApSCCD3nJxAbrG5CmDq+Chq0rSyhmUo=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -32,50 +32,51 @@ ARC-Authentication-Results: i=2; open-mesh.org;
 Authentication-Results: open-mesh.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id 34EDB805AD
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 21 Dec 2026 18:24:56 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797873906;
-	b=vEaGbhuoixQhlcku2gjG54ZLxWbuuD5JhB3RMJxH8GzulDsyMN7EJminfQacc+vXnm4roy
-	bMP347N1LnESdaxeBMkSSDBZowGOVF/FrMTDTiO648OnvVPJ0ZJrrTTGQOAK0JtB7H64Hi
-	sZT2Oz+J2lPV223WuSDrNaa3c1bH32c=
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+	by diktynna.open-mesh.org (Postfix) with ESMTPS id 7C043812AB
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 21 Dec 2026 18:35:21 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797874521;
+	b=NCT813Ziu8ueNPlDFVtzSpc3NK9Ax/l5SpsiWvZTdLhox6uc3bTWE/JuGRIfLzyJ44mRDs
+	7afwCUt7z5NiKSiDINZbK9coyUhxoLMgavVphv5mxHkkbCi53styrtfjCgahBsG1cecqhz
+	vUGY+QxjkkDe0VP6RgM7jkdcMmE/E6Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1797873906;
+	s=20121; t=1797874521;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
-	b=nLlGXHvN+ntNimt5BZzCNVIKW6B9NbyCWV6ACPMbAD6MUvNh06mZj6m7/S1W++jX/RciWA
-	4gQ7lIra7jXF+26UE3NZEiIrOpevRMs2bVMc5ut5RS6XRT4VMElvyImC3zs4aI/ADAZIyJ
-	tsa5NHngTQboMzx2qET6O+mjEzAubWk=
+	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
+	b=HVAQriwjhFVJ3oLayt0DG40uuixPKcRpfwqpdLO87VXqyxX2DQWiE+y0O5a1RJpM7zhBlf
+	BsBEY465n9f5baXvOGJxoYLZcsQtSsIIVwSS2xHsF8lXLzWrv6tJoEl2m7pDEh+ONt35sO
+	3B0kHtSq3vVQ70awOAHxoVLbIM+evmw=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dS6SvLxd;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bBT29cbe;
 	spf=pass (diktynna.open-mesh.org: domain of sashal@kernel.org designates
- 2600:3c04:e001:324:0:1991:8:25 as permitted sender)
+ 2600:3c0a:e001:78e:0:1991:8:25 as permitted sender)
  smtp.mailfrom=sashal@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6A15D623D4;
-	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10781F000DA;
-	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D4CA240D58;
+	Mon, 21 Dec 2026 17:35:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375231F000D9;
+	Mon, 21 Dec 2026 17:35:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873894;
-	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+	s=k20260515; t=1797874519;
+	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dS6SvLxdZwP5YpmegqaP3XFD9N6IhjxS34WG5NCWUfxFA/NPXt4IiZqqRCaYjZ8Bn
-	 uOuRVHXat3KbV5rCmWNTwID5jmaMCXwQZSstjdkfmDOIuU5K4h1cGGSdQCqd2lMD29
-	 jykwjxT80ql9c91VWuavVSWqpGtQnH7SI678AxvhGFiimlfmHUA88R64OsGc4Z8tGA
-	 0Z5jexOC0HjBmsS26XYOOu7WOqx6mzufJziNtw2//hW6AMDvjS+UxhyRzC5Pve5iV6
-	 jNrzIL/jPrCn6u2Ud7LYtBAr6I9vQte2G91hTkf7MyuVz+o9EHyex+bILQPuWWq2HO
-	 jC4/3gqbu83bw==
+	b=bBT29cbeUH4R2auutb4HV73p0v5sGTf7h8ngvvJUt/CKqGe9rzetFR9EWd54CeSSC
+	 cHOqg9sTSfD9q2WoUuruEzfLEgtGEmLdERiyy/qDcBqEJhGSt9FR/A4pbai9e1/Ddx
+	 nHKt5mz/BJsd/+6PvpyweoHgFTOa3SQ87PXAsNpTIQ0hqaD4Cq4VSiFndoYoKp5s2K
+	 9tsRlqRW5JyElLoqRYjrVYDl9dibvignLd1++CGxcXJr855sroORJ6KEAgvW+/lGyf
+	 H+9pPQvIxIETHA4YD6SXY7gGi78hY0bRZU5pNo4zaLtbVU0crX/frAyXg1J6mFAxB6
+	 TnRnxTdOVZPow==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Sven Eckelmann <sven@narfation.org>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	mareklindner@neomailbox.ch,
 	sw@simonwunderlich.de,
@@ -87,10 +88,10 @@ Cc: Sven Eckelmann <sven@narfation.org>,
 	b.a.t.m.a.n@lists.open-mesh.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] batman-adv: tt: remove only the entry which
- was looked up from the hash
-Date: Mon, 21 Dec 2026 11:54:52 -0500
-Message-ID: <20261221171316.1184659-377-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] batman-adv: bat_v: fix bonding candidate
+ selection
+Date: Mon, 21 Dec 2026 12:00:29 -0500
+Message-ID: <20261221171316.1184659-714-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -101,8 +102,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 2334EIT3XDCC7YQVM54FU23GMEAP3Q2X
-X-Message-ID-Hash: 2334EIT3XDCC7YQVM54FU23GMEAP3Q2X
+Message-ID-Hash: P6FQKVERVZKU7LU5I7BG5JCWY33ZUCZL
+X-Message-ID-Hash: P6FQKVERVZKU7LU5I7BG5JCWY33ZUCZL
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -116,450 +117,376 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/2334EIT3XDCC7YQVM54FU23GMEAP3Q2X/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/P6FQKVERVZKU7LU5I7BG5JCWY33ZUCZL/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
 List-Owner: <mailto:b.a.t.m.a.n-owner@lists.open-mesh.org>
 List-Post: <mailto:b.a.t.m.a.n@lists.open-mesh.org>
 List-Subscribe: <mailto:b.a.t.m.a.n-join@lists.open-mesh.org>
-X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_NONE,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Sven Eckelmann <sven@narfation.org>
 
-[ Upstream commit bbfb0d2cf03538d3db0580849720bc5fe773d515 ]
+[ Upstream commit 77f653e6f7223634111366a1f5b6b0340770105e ]
 
-batadv_hash_remove() searches a bucket with a compare callback and unlinks
-the first matching entry. batadv_compare_tt() matches any entry for the
-same MAC address and VLAN, not the object which was passed in, and the
-callers in batadv_tt_local_remove() and batadv_tt_global_free() are not
-serialized against the rest of the translation table in any way.
+batadv_v_neigh_is_sob() implements the metric (throughput) similarity check
+as:
 
-So when the looked up entry was already unlinked by another context and a
-new entry for the same client was added in the meantime, these two
-functions unlink that new entry instead.
+  neigh2 (the reference) has a better throughput than 3/4 of the neigh1
+  (candidate) throughput
 
-Add batadv_compare_tt_entry(), which matches the very object which is
-searched for, and use it for both removals. Nothing is unlinked when the
-entry is gone already, batadv_hash_remove() then simply returns NULL and
-only the reference of the calling context is dropped.
+But this results in a selection of bonding candidates in
+batadv_find_router() which have a really low throughput. But the goal must
+be to select candidates which have a good throughput.
 
-As a side effect the returned hlist_node can no longer belong to a
-different object, so both functions can operate on the entry they were
-given.
+The neigh1/neigh2 operands must be swapped in the comparison to use the
+reference as such and select only neighbor+interface combinations with good
+throughput.
 
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The whole-tree mainline search timed out with no data. A narrower lookup
-of `net/batman-adv/translation-table.c` had already found the commit, so
-the timeout does not change the result.
-
-The buggy translation-table removal path is still present in this 7.3.6
-tree, and the mainline fix applies cleanly. It stops a live client entry
-from being unlinked when an older lookup races with a replacement.
+The bonding check in this tree is inverted. With B.A.T.M.A.N. V and
+bonding enabled, `batadv_find_router()` accepts next hops of arbitrarily
+low throughput. The patch swaps the comparison so a candidate must be
+above three quarters of the reference, which matches the callback
+contract and the B.A.T.M.A.N. IV implementation. It is a four-line logic
+fix and applies to the code in this checkout.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [batman-adv: tt] [remove] [unlink only the
-translation-table object that was looked up, instead of any entry with
-the same MAC and VLAN]
+**Step 1.1.** Subject: `batman-adv: bat_v: fix bonding candidate
+selection`. Subsystem is batman-adv B.A.T.M.A.N. V. The verb is "fix".
+The claim is that neighbor bonding picks the wrong throughput
+candidates.
 
-**Step 1.2:** The message as given has one tag: `Signed-off-by: Sven
-Eckelmann <sven@narfation.org>`. Sven Eckelmann is a batman-adv
-maintainer (`MAINTAINERS`). There is no `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Link:`, or `Cc: stable` in that text. The same change
-in mainline is `bbfb0d2cf035` ("batman-adv: tt: remove only the entry
-which was looked up from the hash", authored and committed 2026-08-30).
-The out-of-tree batman-adv.git copy (`742a0e3573e5`) adds `Fixes:
-af912d77181f ("batman-adv: protect tt_local_entry from concurrent delete
-events")`. That standalone hash is this tree's `ef72706a0543`, which is
-an ancestor of `HEAD`.
+**Step 1.2.** Tags in the candidate message:
+- `Reported-by: Sashiko <sashiko-bot@kernel.org>` (automated reviewer,
+  not a user or syzbot)
+- `Signed-off-by: Sven Eckelmann <sven@narfation.org>` (author; also a
+  batman-adv maintainer)
 
-**Step 1.3:** Record: `batadv_hash_remove()` unlinks the first bucket
-entry for which the compare callback returns true. `batadv_compare_tt()`
-matches MAC plus VLAN, so a lookup that has already lost the race
-unlinks a newer entry for the same client. Symptom: that newer entry
-disappears from the local or global translation table. Root cause:
-`batadv_tt_local_remove()` and `batadv_tt_global_free()` are not
-serialized with the rest of the table between lookup and removal.
+No `Fixes:`, no `Cc: stable`, no `Tested-by`, no `Reviewed-by`. The
+absence of `Fixes:` and `Cc: stable` is expected for this review and is
+not a negative signal. The mailing-list copy also carries `Signed-off-
+by: Simon Wunderlich <sw@simonwunderlich.de>` (maintainer pull).
 
-**Step 1.4:** Record: This is an explicit race fix. The subject is a
-removal of the wrong object, and the body describes the interleaving.
+**Step 1.3.** `batadv_v_neigh_is_sob()` treats the candidate (`neigh1`)
+as the reference and accepts `neigh2` when its throughput is above three
+quarters of the candidate. `batadv_find_router()` then keeps neighbors
+whose throughput is very low. The operands need to be swapped so only
+good neighbor and interface pairs are bonding candidates. No crash,
+oops, or version range is stated. The failure mode is wrong next-hop
+selection.
+
+**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
+commit body describes an inverted comparison and the user-visible
+result.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `net/batman-adv/translation-table.c`, +26/−12. New
-static helper `batadv_compare_tt_entry()`. Modified functions:
-`batadv_tt_global_free()`, `batadv_tt_local_remove()`. Single-file,
-surgical.
+**Step 2.1.** One file, `net/batman-adv/bat_v.c`. The functional change
+is four lines in `batadv_v_neigh_is_sob()` plus a kernel-doc update.
+Scope is a single-function logic fix. The stat on the list is 5
+insertions and 5 deletions.
 
-**Step 2.2:** Record:
-- Compare helper: `batadv_compare_tt()` stays key-based (MAC and VLAN)
-  for inserts and lookups. The new helper returns true only when `node
-  == &tt->hash_entry`.
-- `batadv_tt_global_free()`: removal uses the identity compare. On
-  success it drops the hash reference on the object it was given. If
-  that object is already gone, it returns without dropping another
-  reference.
-- `batadv_tt_local_remove()`: same identity removal for the immediate
-  purge of a `BATADV_TT_CLIENT_NEW` entry. The lookup reference is still
-  dropped on the `out` path.
+**Step 2.2.** Before, the threshold is `ifinfo1->bat_v.throughput -
+throughput/4` (three quarters of the candidate) and the function returns
+true when `ifinfo2->bat_v.throughput > threshold`. After, the threshold
+is taken from `ifinfo2` (the reference) and the function returns true
+when `ifinfo1->bat_v.throughput > threshold`. The path is the bonding
+candidate check, not probe or error cleanup.
 
-**Step 2.3:** Record: Race / logic fix. Key compare during a non-atomic
-lookup-then-remove unlinks a successor object. Identity compare makes
-`batadv_hash_remove()` a no-op when the looked-up object is already
-unlinked. `batadv_hash_add()` still uses `batadv_compare_tt()`, so
-duplicate MAC/VLAN inserts stay rejected.
+**Step 2.3.** Logic/correctness. The callback contract in `types.h` says
+`is_similar_or_better` is true when neigh1 is similar or better than
+neigh2. `batadv_find_router()` calls it as `(cand_router,
+cand->if_outgoing, router, recv_if)`, so neigh1 is the candidate and
+neigh2 is the selected router. B.A.T.M.A.N. IV implements that order in
+`batadv_iv_ogm_neigh_is_sob()` (`diff >
+-BATADV_TQ_SIMILARITY_THRESHOLD`). The V helper does the opposite: a
+candidate of throughput 10 against a router of 100 yields threshold 7
+and `100 > 7`, so the bad candidate is accepted. A candidate of 200
+against a router of 100 yields threshold 150 and `100 > 150`, so the
+better candidate is rejected. After the swap, the candidate must be
+strictly above three quarters of the reference.
 
-**Step 2.4:** Record: The change is obviously correct for this tree.
-`hash_entry` is embedded in `struct batadv_tt_common_entry`
-(`net/batman-adv/types.h`). The caller holds a kref, so the pointer is
-stable. A successful remove still drops exactly the hash reference; the
-caller's lookup reference is dropped by `batadv_tt_global_del()`,
-`batadv_tt_local_add()`, and the `out` label of
-`batadv_tt_local_remove()`. `batadv_tt_local_entry_put(NULL)` is already
-safe. No new lock, so no new deadlock. `git apply --check` succeeds
-(hunk offsets only).
+**Step 2.4.** The swap is obviously correct and matches the only caller
+and the IV callback. No locks, allocations, or API changes. The strict
+`>` is unchanged, so an exact three-quarter value still returns false.
+That mismatch with the words "at least" is pre-existing and is corrected
+only in a later comment patch. Regression risk is limited to nodes that
+already depend on the inverted selection.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame` places the key-based
-`batadv_hash_remove()` calls in `f131a56880d1` (global, 2019-02-23) and
-`3d65b9accab4` / `ef72706a0543` (local, 2019 and 2015).
-`batadv_compare_tt()` has matched MAC and VLAN since 2011–2015. Both
-2019 commits are ancestors of `HEAD`.
+**Step 3.1.** `git blame` shows the comparison lines coming from
+`9786906022eba3` ("batman-adv: B.A.T.M.A.N. V - implement neighbor
+comparison API calls", Antonio Quartulli, author date 2016-01-16, commit
+date 2016-02-29). `git merge-base --is-ancestor 9786906022eba3 HEAD`
+succeeds. The same inverted arithmetic is in that commit's original
+`batadv_v_neigh_is_sob()`.
 
-**Step 3.2:** Record: Those 2019 commits already describe this window.
-`f131a56880d1` says `batadv_tt_global_free()` is not protected against
-another modification between search and `batadv_hash_remove()`, so the
-removed object may not be the needle, and putting the needle underflows
-the refcount (`Reported-by: Martin Weinelt <martin@linuxlounge.net>`,
-"refcount_t: underflow; use-after-free"). They fixed the underflow by
-putting whichever object was actually unlinked. They left the key
-compare in place, so the successor entry is still unlinked. This commit
-closes that remaining hole.
+**Step 3.2.** No `Fixes:` tag. The introducing commit is the one above
+and is in this tree. No intermediate commit changes the comparison. `git
+log --grep='neigh_is_sob' -- net/batman-adv/` only finds `a45e932a3c58e`
+(NULL-deref avoidance), which does not fix the operand order.
 
-**Step 3.3:** Record: Recent history of this file in 7.3.6 includes
-later TT fixes (`326bea8dbc9d` and neighbors, dated 2026-11-17) stacked
-on code that still has the 2019 remove path. `git log --grep` for this
-subject and for `compare_tt_entry` under `net/batman-adv/` is empty.
-Standalone fix; not a "patch X/Y" series. Mainline later refactors the
-same functions (2026-08-30 extracts and 2026-09 lock-ordering cleanups).
-Those refactors are not in this tree and are not prerequisites: the pre-
-refactor functions here match the patch.
+**Step 3.3.** Recent history of `bat_v.c` is style, kernel-doc, and
+unrelated protocol work. This change is not patch `X/Y` in the commit
+subject. On the list it is patch 3 of a 15-patch net-next pull. Patch 4
+only changes "at least" to "more than" in the comment. Patch 5 renames
+variables. Neither is required for the comparison fix.
 
-**Step 3.4:** Record: Sven Eckelmann is a listed batman-adv maintainer
-and the author of the 2019 refcount fixes and of the TT fixes already in
-this tree.
+**Step 3.4.** Sven Eckelmann is listed in `MAINTAINERS` for BATMAN
+ADVANCED and is a regular author of fixes in `net/batman-adv/`. Simon
+Wunderlich, also a maintainer, sent the pull.
 
-**Step 3.5:** Record: Depends only on `batadv_hash_remove()`,
-`batadv_choose_tt()`, and the embedded `hash_entry`. All of those exist
-here. `git merge-base --is-ancestor bbfb0d2cf035 HEAD` fails, so the fix
-itself is absent.
+**Step 3.5.** The diff uses only fields and helpers already in this
+file. It does not depend on the other patches in the series. It can be
+applied alone.
 
-## Phase 4: Mailing list and external research
+## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig` could not be used because `bbfb0d2cf035`
-is not an object in this repository. lore.kernel.org returned an Anubis
-challenge (403). The commit text was taken from mainline cgit and from
-git.open-mesh.org. Mainline log order shows this change immediately
-before unrelated TT refactors, not as a patch that was replaced by a
-later revision.
+**Step 4.1.** `b4` is installed, but the commit is not in this tree, so
+`b4 dig -c <sha>` cannot be run. lore.kernel.org returned an Anubis
+challenge. The thread is on the netdev archive:
 
-**Step 4.2:** Record: Mainline committer is Sven Eckelmann.
-`MAINTAINERS` lists Marek Lindner, Simon Wunderlich, Antonio Quartulli,
-and Sven Eckelmann, with the list `b.a.t.m.a.n@lists.open-mesh.org`.
-Reviewer mail on lore was not retrieved.
+- Cover: https://lists.openwall.net/netdev/2026/08/31/388
+  (`20260831135117.574836-1-sw@simonwunderlich.de`), "pull request for
+  net-next: batman-adv 2026-08-31", described as a cleanup pull
+- Patch: https://lists.openwall.net/netdev/2026/08/31/423 (patch 03/15)
+- Follow-up comment-only patch 04/15 and rename patch 05/15
 
-**Step 4.3:** Record: No new bug-report URL on this commit. The same
-window was user-reported in 2019 as a refcount underflow
-(`f131a56880d1`).
+Simon included this patch in the pull. A review bot asked whether the
+new kernel-doc still says "at least" while the code uses `>`. Sven
+replied that this is out of scope and adjusted in a later patch (patch
+04, comment only). The same review asked for a `Fixes:` tag and a stable
+indication, noting that every kernel containing `9786906022eb` still
+accepts arbitrarily low-throughput bonding candidates. Sven replied that
+he is not allowed to add `Fixes:` lines on patches targeting net-next.
+That is a process constraint, not a rejection of the bug. No NAK.
 
-**Step 4.4:** Record: In mainline this commit stands alone. Follow-up
-refactor commits are not required for the identity compare.
+**Step 4.2.** Recipients were netdev, the batman-adv list, David Miller,
+Eric Dumazet, Jakub Kicinski, Paolo Abeni, Simon Horman, and Sven. The
+maintainer sent it.
 
-**Step 4.5:** Record: No stable-list discussion was retrieved. The
-mainline message has no `Cc: stable` line. That absence is not treated
-as a negative signal.
+**Step 4.3.** `Reported-by` is Sashiko, an automated review bot. No
+syzkaller report, no bugzilla, no human user report. The open-mesh
+changelog for 2026.4 lists this under "bugs squashed" as "bat_v: fix
+bonding candidate selection".
 
-## Phase 5: Code semantic analysis
+**Step 4.4.** The functional fix is self-contained. Patches 04 and 05
+are documentation and renaming. The rest of the 15-patch series is DAT,
+alignment, and translation-table work and does not touch this
+comparison.
 
-**Step 5.1:** Record: `batadv_compare_tt_entry()` added.
-`batadv_tt_global_free()` and `batadv_tt_local_remove()` modified.
+**Step 4.5.** No stable-list thread was found. The only stable
+discussion is the netdev review above. lore search itself was blocked.
 
-**Step 5.2:** Record:
-- `batadv_tt_global_free()` is called from `batadv_tt_local_add()` (roam
-  canceled) and from `batadv_tt_global_del()` (last originator gone, or
-  client roamed to this node).
-- `batadv_tt_local_add()` is the mesh transmit path (`batadv` xmit in
-  `mesh-interface.c`), plus VLAN and MAC-address updates.
-- `batadv_tt_global_del()` runs from `_batadv_tt_update_changes()`,
-  which applies TT changes from OGMs and full-table responses.
-- `batadv_tt_local_remove()` is also called from
-  `batadv_tt_global_add()`, multicast listener retract, MAC address
-  change, and VLAN teardown.
+## Phase 5: Code semantics
 
-**Step 5.3:** Record: Removal takes the per-bucket `spin_lock_bh` inside
-`batadv_hash_remove()` (`net/batman-adv/hash.h`) and then
-`hlist_del_rcu()`. The lookup uses `rcu_read_lock()` plus
-`kref_get_unless_zero()`. Release is `kfree_rcu()`. Concurrent unlinkers
-that do not go through these two functions hold the same bucket lock
-only for their own `hlist_del_rcu()`: `batadv_tt_global_purge()` from
-the delayed `batadv_tt_purge` worker, `batadv_tt_global_del_orig()`, and
-the table-free paths.
+**Step 5.1.** The only modified function is `batadv_v_neigh_is_sob()`.
+It is installed as `batadv_batman_v.neigh.is_similar_or_better`.
 
-**Step 5.4:** Record: Reachable from ordinary mesh traffic and from the
-periodic TT worker. No single lock is held from
-`batadv_tt_global_hash_find()` / `batadv_tt_local_hash_find()` until
-`batadv_hash_remove()`. `tt.commit_lock` covers commit of the changelog,
-not these removals. After the looked-up object is unlinked,
-`batadv_hash_add()` accepts a new object for that MAC and VLAN because
-its compare no longer sees the old one. The stale
-`batadv_hash_remove(batadv_compare_tt)` then unlinks that new object.
+**Step 5.2.** The only call of `is_similar_or_better` is
+`batadv_find_router()` in `net/batman-adv/routing.c`. That runs only
+when `recv_if == BATADV_IF_DEFAULT` (NULL) and `bat_priv->bonding` is
+set. Callers that pass NULL, and therefore can bond, include locally
+originated unicast in `batadv_send_skb_unicast()` (`send.c`), ICMP echo
+replies, the throughput meter, and TVLV. Forwarded unicast passes the
+receive interface, so bonding is skipped. `BATADV_IF_DEFAULT` is NULL
+and is a real ifinfo key, not an error. Throughput for that key is the
+`u32` path metric written from OGMv2.
 
-**Step 5.5:** Record: The only `batadv_hash_remove()` callers in
-`translation-table.c` are these two. Other `batadv_compare_tt()` uses
-are inserts, where key matching is the intended duplicate check. Bridge-
-loop-avoidance has its own hash and is untouched.
+**Step 5.3.** The helper gets two `batadv_neigh_ifinfo` objects,
+compares `bat_v.throughput`, and puts both references. No allocation and
+no locks of its own.
+
+**Step 5.4.** Reachable from the mesh transmit path when a user sets the
+routing algorithm to `BATMAN_V` and enables bonding. The default
+algorithm is `BATMAN_IV` (`bat_algo.c`) and bonding is initialized to 0
+(`mesh-interface.c`). `CONFIG_BATMAN_ADV_BATMAN_V` defaults to y but is
+described in Kconfig as experimental and not compatible with IV. An
+unprivileged process cannot enable this by itself. It requires the
+ability to configure the mesh interface.
+
+**Step 5.5.** The IV callback already uses candidate-versus-reference
+order. No other V site has this inverted threshold.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
-`PATCHLEVEL 3`, `SUBLEVEL 6`). `batadv_compare_tt_entry()` is absent.
-Both remove sites still pass `batadv_compare_tt`. The bug has been in
-this lineage since the 2019 refcount fixes.
+**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `net/batman-adv/bat_v.c` still has the
+old comparison:
 
-**Step 6.2:** Record: Clean apply. `git apply --check` succeeded; hunk 2
-offset −3, hunk 3 offset +22. The functions still have the pre-refactor
-shape this diff was written against.
+```543:546:net/batman-adv/bat_v.c
+        threshold = ifinfo1->bat_v.throughput / 4;
+        threshold = ifinfo1->bat_v.throughput - threshold;
 
-**Step 6.3:** Record: No other commit in this tree's `net/batman-adv/`
-history fixes this wrong-object unlink. The 2019 commits fixed only the
-refcount side of the same race.
+        ret = ifinfo2->bat_v.throughput > threshold;
+```
+
+The bug has been in this lineage since the 2016 introduction of the V
+neighbor API.
+
+**Step 6.2.** The pre-image text matches this file, including the
+kernel-doc sentence being replaced. Expected to apply cleanly. Line
+numbers differ slightly from the patch context, but the function body
+matches.
+
+**Step 6.3.** `git log --grep` on `net/batman-adv/` shows no earlier fix
+of this comparison.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: `net/batman-adv/`, `CONFIG_BATMAN_ADV`. Important
-for mesh users, peripheral for everyone else.
+**Step 7.1.** Networking, batman-adv mesh routing. Criticality is
+important for mesh users and peripheral for everyone else. It is not in
+`drivers/staging`.
 
-**Step 7.2:** Record: Active. This file has maintainer fixes through
-2026-11-17 in this tree, and the same subsystem continued in mainline
-after 7.3 branched.
+**Step 7.2.** The subsystem is actively maintained. The file's recent
+commits are mostly maintenance, while the broken comparison has been
+stable since 2016.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Users of batman-adv meshes. The translation table
-is the client forwarding database.
+**Step 8.1.** Config-specific: `CONFIG_BATMAN_ADV` plus `BATMAN_V`
+selected as the routing algorithm, plus bonding enabled, plus more than
+one candidate neighbor. Defaults do not hit it.
 
-**Step 8.2:** Record: Normal mesh operation. A global entry is looked
-up, then a purge or `batadv_tt_global_del_orig()` unlinks it, then a TT
-add inserts a replacement, then `batadv_tt_global_free()` removes the
-replacement. The local immediate-purge path does the same for
-`BATADV_TT_CLIENT_NEW` entries while `batadv_tt_local_add()` runs from
-transmit. The 2019 underflow report shows this window has been hit. It
-is not an unprivileged privilege-escalation primitive; mesh peers and
-local traffic exercise it as part of the protocol.
+**Step 8.2.** Trigger is ordinary locally originated traffic once those
+settings are on. It is not a rare race. It is not reachable by an
+unprivileged user who cannot configure the mesh.
 
-**Step 8.3:** Record: The successor entry is removed from the hash and
-its hash reference is dropped. Lookups take a kref and free uses
-`kfree_rcu()`, so this remaining bug is a lost forwarding entry rather
-than another refcount underflow. Effect is client blackholing until a
-later announcement or packet recreates the entry. Severity HIGH for that
-mesh client, not a kernel oops.
+**Step 8.3.** Failure mode is wrong next hop. A share of that node's own
+traffic is sent over neighbors that can be far below the selected
+router, including very low throughput. That is severe throughput loss
+and practical packet loss on those flows. It is not an oops, deadlock,
+memory corruption, or privilege boundary. Severity is high for users of
+the feature and none for the default configuration.
 
-**Step 8.4:** Record: Benefit is high for batman-adv users and zero
-elsewhere. Risk is very low: one file, under 40 lines, pointer equality,
-no API or lock-order change, already in mainline since 2026-08-30.
-Benefit outweighs risk.
+**Step 8.4.** Benefit is restoring the bonding rule that already exists
+for B.A.T.M.A.N. IV: only similar or better links are used. Risk is very
+low: four arithmetic lines, no new state, no effect when bonding is off.
+The behavior change is the fix.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: real race, previously seen as a refcount underflow,
-still able to delete a live TT entry; tiny maintainer fix; present buggy
-code; clean apply; in mainline. Against: optional mesh config;
-consequence is lost connectivity rather than a panic; no `Cc: stable`
-and no new reporter on this specific follow-up; lore review thread not
-retrieved. Unresolved: the lore thread itself.
+**For:** The comparison is inverted relative to its only caller, the
+ops-table comment, and the IV implementation. It has been wrong since
+the feature was added and is still wrong in v7.3.6. When bonding is on,
+candidates with arbitrarily low throughput are accepted and much better
+ones can be rejected. The fix is tiny, obviously correct, maintainer-
+authored, and carried in the maintainer's pull. It needs no other patch.
+The project changelog lists it as a bug fix. The missing `Fixes:` tag is
+because the series was sent to net-next, which the author said does not
+allow that tag.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Pointer identity is locally
-   verifiable; the change has been in mainline since 2026-08-30.
-2. Fixes a real bug that affects users? PASS. Wrong TT entry removed
-   during roaming, OGM updates, and the purge worker.
-3. Important issue? PASS. Lost mesh forwarding entry ("oh, that's not
-   good"), same window as a reported refcount underflow. Severity HIGH
-   for affected clients.
-4. Small and contained? PASS. +26/−12, one file.
+**Against:** Bonding defaults off, the default algorithm is still IV,
+and Kconfig calls V experimental. The report is from a review bot, not a
+user, and the bug sat unnoticed since 2016. The cover letter calls the
+batch a cleanup pull. It does not fix a crash, hang, or memory-safety
+bug.
+
+**Unresolved:** lore.kernel.org could not be fetched directly (Anubis).
+No separate stable-list discussion was found. No human reproduction
+report was found. The openwall copy of the patch and Sven's reply were
+fetched.
+
+**Stable rules:**
+1. Obviously correct and tested? PASS. The arithmetic matches the caller
+   and the IV callback. No separate `Tested-by`. The maintainer
+   submitted it.
+2. Fixes a real bug that affects users? PASS. Bonding on V selects bad
+   next hops for locally originated traffic.
+3. Important? PASS as an "oh, that's not good" misroute of user traffic
+   onto arbitrarily poor links. It is not an oops or a security bug.
+4. Small and contained? PASS. One function, about ten lines with
+   context.
 5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. `git apply --check` succeeded on
-   v7.3.6.
+6. Applies to this tree? PASS. The buggy code is present and the pre-
+   image matches.
 
-**Step 9.3:** Record: No device-id, quirk, devicetree, build, or
-documentation exception. It qualifies as a bug fix.
+**Exception category:** None. This is a normal bug fix.
 
-**Step 9.4:** Backport it to this tree. The 2019 fixes stopped the
-refcount underflow and left the key compare, so a stale removal still
-deletes the client that replaced the looked-up entry. This tree still
-has that code, and the mainline fix drops only the object the caller
-actually holds.
+The users who turn bonding on are the ones this path exists for, and for
+them the feature currently does the opposite of what it is specified to
+do. The patch does not change any other configuration.
 
 Verification:
-- [Phase 1] Parsed the given message: subsystem `batman-adv: tt`, action
-  `remove`, only `Signed-off-by: Sven Eckelmann`. No `Reported-by`,
-  `Fixes:`, or `Cc: stable` in that text.
-- [Phase 1] Mainline cgit `bbfb0d2cf03538d3db0580849720bc5fe773d515`
-  matches this diff, including index `88aeefa97db6e..66456a2d45e26`,
-  dated 2026-08-30. Found via the file-scoped log of `translation-
-  table.c`, not the timed-out whole-tree search.
-- [Phase 1] open-mesh `742a0e3573e53034b39491bea416fec22afd4e90` is the
-  same change plus `Fixes: af912d77181f`.
-- [Phase 2] Read `batadv_compare_tt()`, `batadv_tt_global_free()`,
-  `batadv_tt_local_remove()`, and `batadv_hash_remove()` in this tree.
-  Key compare unlinks the first MAC+VLAN match under the bucket lock.
-- [Phase 2] `struct batadv_tt_common_entry` embeds `hash_entry`
-  (`types.h`). Release paths use `kfree_rcu()`.
-- [Phase 2] `git apply --check` succeeded on the current file.
-- [Phase 3] `git blame` on the remove sites: `f131a56880d1`,
-  `3d65b9accab4`, `ef72706a0543`. `git merge-base --is-ancestor`
-  confirms both 2019 commits and `ef72706a0543` are in `HEAD`.
-  `bbfb0d2cf035` is not.
-- [Phase 3] `git show -s f131a56880d1` and `3d65b9accab4`: user-reported
-  refcount underflow when the removed object is not the needle.
-  `Reported-by: Martin Weinelt`.
-- [Phase 3] `git log --oneline -30 -- net/batman-adv/translation-
-  table.c` and `git log --grep` for this subject: fix not present.
-  Author's recent commits are other TT fixes by Sven Eckelmann.
-- [Phase 4] lore fetch blocked by Anubis. `b4 dig` not run: commit
-  object is not local. Commit text verified via kernel.org and open-mesh
-  cgit. Mainline file history lists this commit before later refactors
-  that are absent here.
-- [Phase 4] Whole-repository mainline subject search timed out after 30
-  seconds with 0 bytes. The file-scoped log succeeded and is the source
-  used above.
-- [Phase 5] Callers: `batadv_tt_local_add` from mesh xmit;
-  `batadv_tt_global_del` from `_batadv_tt_update_changes`;
-  `batadv_tt_local_remove` from global add, multicast retract, MAC
-  change, VLAN destroy. Purge worker calls `batadv_tt_global_purge`,
-  which `hlist_del_rcu`s under the bucket lock.
-- [Phase 5] No `commit_lock` or bucket lock held across lookup and
-  `batadv_hash_remove()` in these two functions.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `batadv_compare_tt_entry`
-  grep: no matches. Blob `HEAD:net/batman-adv/translation-table.c` is
-  `ed8dcb8a66b1`, different from the patch's preimage, but the hunks
-  still apply.
-- [Phase 7] `MAINTAINERS` batman-adv entry lists Sven Eckelmann.
-- [Phase 8] Failure mode verified as unlink plus `batadv_tt_*_entry_put`
-  of the matched object. After 2019 that put matches the unlinked
-  object, so the leftover bug is deletion of the replacement client.
-- UNVERIFIED: lore review comments, `Tested-by`, and any stable-list
-  discussion. Those gaps do not change the code-level result.
+- [Phase 1] Parsed the candidate message: fix subject, `Reported-by:
+  Sashiko`, `Signed-off-by: Sven Eckelmann`. No `Fixes:` or `Cc:
+  stable`.
+- [Phase 2] Diff is four comparison lines plus kernel-doc in
+  `batadv_v_neigh_is_sob()`. Confirmed against the local function body.
+- [Phase 2] Caller in `routing.c` passes `(cand_router,
+  cand->if_outgoing, router, recv_if)`. `types.h` defines neigh1 as the
+  one that should be similar or better. IV uses that order
+  (`bat_iv_ogm.c`).
+- [Phase 3] `git blame`: comparison from `9786906022eba3` (2016). `git
+  merge-base --is-ancestor` confirms it is in HEAD. `git show` of that
+  commit shows the same inverted threshold.
+- [Phase 3] `git log --grep` on `net/batman-adv/` found no prior operand
+  fix. Author is a listed batman-adv maintainer.
+- [Phase 4] Openwall patch 03/15 matches this diff. Patch 04 is comment-
+  only. Sven declined `Fixes:` because the target was net-next, and did
+  not dispute the bug. lore fetch blocked by Anubis. `b4 dig` not run
+  because the commit is not in this tree.
+- [Phase 5] `is_similar_or_better` is only called from
+  `batadv_find_router()`, and only when `bonding` is set and `recv_if`
+  is NULL. Bonding default is 0. Default algorithm string is
+  `BATMAN_IV`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Lines 543–546 of
+  `net/batman-adv/bat_v.c` still contain the buggy comparison. No
+  conflicting fix in this file's history.
+- [Phase 8] Failure mode is selection of arbitrarily low-throughput
+  bonding candidates for locally originated mesh traffic. Not a crash.
+- UNVERIFIED: No human bug report or runtime test log was found. No
+  stable-list thread was retrieved.
 
 **YES**
 
- net/batman-adv/translation-table.c | 38 ++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 12 deletions(-)
+ net/batman-adv/bat_v.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index ed8dcb8a66b13..2fd4b7702a999 100644
---- a/net/batman-adv/translation-table.c
-+++ b/net/batman-adv/translation-table.c
-@@ -95,6 +95,26 @@ static bool batadv_compare_tt(const struct hlist_node *node, const void *data2)
- 	return (tt1->vid == tt2->vid) && batadv_compare_eth(data1, data2);
- }
+diff --git a/net/batman-adv/bat_v.c b/net/batman-adv/bat_v.c
+index 0c27447cf6889..2d3045733db1d 100644
+--- a/net/batman-adv/bat_v.c
++++ b/net/batman-adv/bat_v.c
+@@ -519,8 +519,8 @@ static int batadv_v_neigh_cmp(struct batadv_neigh_node *neigh1,
+  * @neigh2: second neighbour to compare
+  * @if_outgoing2: outgoing interface to use for @neigh2
+  *
+- * Return: true if the throughput of @neigh2 is at least 3/4 of the
+- *  @neigh1 throughput
++ * Return: true if the throughput of @neigh1 is at least 3/4 of the
++ *  @neigh2 throughput
+  */
+ static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
+ 				  struct batadv_hard_iface *if_outgoing1,
+@@ -540,10 +540,10 @@ static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
+ 	if (!ifinfo2)
+ 		goto err_ifinfo2;
  
-+/**
-+ * batadv_compare_tt_entry() - check if a hash node is a specific TT entry
-+ * @node: the list element pointer of the TT entry stored in the bucket
-+ * @data2: pointer to the tt_common_entry which is looked for
-+ *
-+ * Unlike batadv_compare_tt(), this only matches the very object which is
-+ * passed as @data2 and not just any entry for the same TT client. It is meant
-+ * for batadv_hash_remove() callers which must not unlink an entry they did not
-+ * look up themselves.
-+ *
-+ * Return: true if @node belongs to @data2, false otherwise
-+ */
-+static bool batadv_compare_tt_entry(const struct hlist_node *node,
-+				    const void *data2)
-+{
-+	const struct batadv_tt_common_entry *tt = data2;
-+
-+	return node == &tt->hash_entry;
-+}
-+
- /**
-  * batadv_choose_tt() - return the index of the tt entry in the hash table
-  * @data: pointer to the tt_common_entry object to map
-@@ -572,7 +592,6 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
- 				  struct batadv_tt_global_entry *tt_global,
- 				  const char *message)
- {
--	struct batadv_tt_global_entry *tt_removed_entry;
- 	struct hlist_node *tt_removed_node;
+-	threshold = ifinfo1->bat_v.throughput / 4;
+-	threshold = ifinfo1->bat_v.throughput - threshold;
++	threshold = ifinfo2->bat_v.throughput / 4;
++	threshold = ifinfo2->bat_v.throughput - threshold;
  
- 	batadv_dbg(BATADV_DBG_TT, bat_priv,
-@@ -580,18 +599,16 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
- 		   tt_global->common.addr,
- 		   batadv_print_vid(tt_global->common.vid), message);
+-	ret = ifinfo2->bat_v.throughput > threshold;
++	ret = ifinfo1->bat_v.throughput > threshold;
  
-+	/* remove exactly this object when still present in hash */
- 	tt_removed_node = batadv_hash_remove(bat_priv->tt.global_hash,
--					     batadv_compare_tt,
-+					     batadv_compare_tt_entry,
- 					     batadv_choose_tt,
- 					     &tt_global->common);
- 	if (!tt_removed_node)
- 		return;
- 
- 	/* drop reference of remove hash entry */
--	tt_removed_entry = hlist_entry(tt_removed_node,
--				       struct batadv_tt_global_entry,
--				       common.hash_entry);
--	batadv_tt_global_entry_put(tt_removed_entry);
-+	batadv_tt_global_entry_put(tt_global);
- }
- 
- /**
-@@ -1314,7 +1331,6 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
- 			   unsigned short vid, const char *message,
- 			   bool roaming)
- {
--	struct batadv_tt_local_entry *tt_removed_entry;
- 	struct batadv_tt_local_entry *tt_local_entry;
- 	struct hlist_node *tt_removed_node;
- 	u16 curr_flags = BATADV_NO_FLAGS;
-@@ -1347,18 +1363,16 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
- 	 */
- 	batadv_tt_local_event(bat_priv, tt_local_entry, BATADV_TT_CLIENT_DEL);
- 
-+	/* remove exactly this object when still present in hash */
- 	tt_removed_node = batadv_hash_remove(bat_priv->tt.local_hash,
--					     batadv_compare_tt,
-+					     batadv_compare_tt_entry,
- 					     batadv_choose_tt,
- 					     &tt_local_entry->common);
- 	if (!tt_removed_node)
- 		goto out;
- 
- 	/* drop reference of remove hash entry */
--	tt_removed_entry = hlist_entry(tt_removed_node,
--				       struct batadv_tt_local_entry,
--				       common.hash_entry);
--	batadv_tt_local_entry_put(tt_removed_entry);
-+	batadv_tt_local_entry_put(tt_local_entry);
- 
- out:
- 	batadv_tt_local_entry_put(tt_local_entry);
+ 	batadv_neigh_ifinfo_put(ifinfo2);
+ err_ifinfo2:
 -- 
 2.53.0
 
