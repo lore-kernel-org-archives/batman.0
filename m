@@ -1,110 +1,107 @@
 Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CF06126327
-	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8294606A338
+	for <batman@archiver.kernel.org>; Tue, 22 Dec 2026 03:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=G6WHrCAd
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 12FA680376
-	for <batman@archiver.kernel.org>; Mon, 21 Dec 2026 18:35:38 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 722DB820F9
+	for <batman@archiver.kernel.org>; Tue, 22 Dec 2026 04:42:29 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1797874538;
- b=FIeiv+NCkPoLLGC4VXvaK7itImzBUoLqvMZGN5hfGPmUUFhH+CrVgZbuJmzAX5v3I2mzv
- ewwlwR4hnwab4Ublx0BuvYFBufULSyvj2rUEeGQ4VShaBIY4Kgw5zUEmGBvbozuRkk0uKXu
- JPUw4q+jB2Wxb+7v917bl48lStiepQU=
+ t=1797910949;
+ b=DnWn0a4GOH6pTldr2VzjEdnGc2zrB/gJOs+5ejAXTp4tsePG7LLohawFt3desnWBoUTCx
+ ff8lwe64vzxdXXSjl1Ax8VMF74CEjLWNfgz6B6sCgEqzEp8kHqJPf750r0mXPyv4Y4om5H/
+ ySfQdHN5ODrCJMWi0Ukit46IIaNhZyI=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1797874538; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1797910949; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
- b=x910gCQrqSuhoTshrMIQTmSunKeQrq+CE0RZ3ZPr5Fd0j9OeXRuiQBwWJ08hvy3SN4LIJ
- 9J7Z3UbS6bki1GWLm+bgacbRWxItvHjg4rigUXn3Nff2HDW7u9DEchxOeebQtv4Y7fdVoNr
- ApSCCD3nJxAbrG5CmDq+Chq0rSyhmUo=
+ list-archive; bh=9eIoWXsZDwVZBfnSlHkYy1sS1Z8MnULohs2Qyb9Lg1Y=;
+ b=XWISrfGrG2TcuKHJaH+0UEXe2n6nT2C3IkZQGcTATz3G895FFnU9ZsdmZmBXJOSsLo/CW
+ V1lRQY+ckEVqUuOzAFR9VPF8cYbAV6UAJgGkxk5WnZGWtfyd1/Da8seYDMyNwbOzJhXtmVM
+ iF0isQKuagudxJtteqVY9wm2X+Bs5VM=
 ARC-Authentication-Results: i=2; open-mesh.org;
- dkim=pass header.d=kernel.org;
+ dkim=pass header.d=mailbox.org;
  arc=pass;
- dmarc=pass header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: open-mesh.org; dkim=pass header.d=kernel.org;
+ dmarc=pass header.from=mailbox.org policy.dmarc=reject
+Authentication-Results: open-mesh.org; dkim=pass header.d=mailbox.org;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id 7C043812AB
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Mon, 21 Dec 2026 18:35:21 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797874521;
-	b=NCT813Ziu8ueNPlDFVtzSpc3NK9Ax/l5SpsiWvZTdLhox6uc3bTWE/JuGRIfLzyJ44mRDs
-	7afwCUt7z5NiKSiDINZbK9coyUhxoLMgavVphv5mxHkkbCi53styrtfjCgahBsG1cecqhz
-	vUGY+QxjkkDe0VP6RgM7jkdcMmE/E6Y=
+ dmarc=pass (Used From Domain Record) header.from=mailbox.org policy.dmarc=reject
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org
+ [IPv6:2001:67c:2050:0:465::102])
+	by diktynna.open-mesh.org (Postfix) with ESMTPS id E3B50836EC
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Tue, 22 Dec 2026 04:42:04 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1797910935;
+	b=PlFhUCAHtFdyHk16oTVDh6L9BJxAZJK0lNcnU/O3UC9+r2Dnd8OuarEzYfNLIP4GAXQoEa
+	s2eF4zmqJ2A2+fInXw6lVOr3KgxTnIppPmgA4uN9W0/CF1CYzzLQqZsq7rM2mdy6Oc9CyD
+	lUcx1nOKSAUVAUA2QIDsI8yVhwuTgCQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1797874521;
+	s=20121; t=1797910935;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
-	b=HVAQriwjhFVJ3oLayt0DG40uuixPKcRpfwqpdLO87VXqyxX2DQWiE+y0O5a1RJpM7zhBlf
-	BsBEY465n9f5baXvOGJxoYLZcsQtSsIIVwSS2xHsF8lXLzWrv6tJoEl2m7pDEh+ONt35sO
-	3B0kHtSq3vVQ70awOAHxoVLbIM+evmw=
+	bh=9eIoWXsZDwVZBfnSlHkYy1sS1Z8MnULohs2Qyb9Lg1Y=;
+	b=Em5gxbeyaTtSeidXGWq/+CQRLiSS+MvLpKsVpFTouq28VK/YdE58UqAPWgrl6s0LftOzKB
+	S+nglINBnu0wO1D+cXXfja1OuuMOlaw4mHXyk0S44KR7WammMZG0sB+q0p/5xO1M3mBiMr
+	JxuoJreUWDND/ee0zVKifattlse9bwY=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bBT29cbe;
-	spf=pass (diktynna.open-mesh.org: domain of sashal@kernel.org designates
- 2600:3c0a:e001:78e:0:1991:8:25 as permitted sender)
- smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D4CA240D58;
-	Mon, 21 Dec 2026 17:35:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375231F000D9;
-	Mon, 21 Dec 2026 17:35:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874519;
-	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bBT29cbeUH4R2auutb4HV73p0v5sGTf7h8ngvvJUt/CKqGe9rzetFR9EWd54CeSSC
-	 cHOqg9sTSfD9q2WoUuruEzfLEgtGEmLdERiyy/qDcBqEJhGSt9FR/A4pbai9e1/Ddx
-	 nHKt5mz/BJsd/+6PvpyweoHgFTOa3SQ87PXAsNpTIQ0hqaD4Cq4VSiFndoYoKp5s2K
-	 9tsRlqRW5JyElLoqRYjrVYDl9dibvignLd1++CGxcXJr855sroORJ6KEAgvW+/lGyf
-	 H+9pPQvIxIETHA4YD6SXY7gGi78hY0bRZU5pNo4zaLtbVU0crX/frAyXg1J6mFAxB6
-	 TnRnxTdOVZPow==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Sven Eckelmann <sven@narfation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	mareklindner@neomailbox.ch,
-	sw@simonwunderlich.de,
-	a@unstable.cc,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	b.a.t.m.a.n@lists.open-mesh.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] batman-adv: bat_v: fix bonding candidate
- selection
-Date: Mon, 21 Dec 2026 12:00:29 -0500
-Message-ID: <20261221171316.1184659-714-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass header.d=mailbox.org header.s=mail20150812 header.b=G6WHrCAd;
+	spf=pass (diktynna.open-mesh.org: domain of marek.lindner@mailbox.org
+ designates 2001:67c:2050:0:465::102 as permitted sender)
+ smtp.mailfrom=marek.lindner@mailbox.org;
+	dmarc=pass (policy=reject) header.from=mailbox.org
+Received: from smtp1.mailbox.org (smtp1.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits)
+ server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jtgsx6DsDzKp5q;
+	Tue, 22 Dec 2026 04:41:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812;
+	t=1797910917;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9eIoWXsZDwVZBfnSlHkYy1sS1Z8MnULohs2Qyb9Lg1Y=;
+	b=G6WHrCAdeDww8uL9+4wFU/ERfJlVZkJfLoYRXmqS098VUl5Yx+2MwPa2rbsLsNCmnMTIJJ
+	PtxTUfwQJLhUUfYEmbkRz2AEENYiJImX/jp57FNAB/talny6jL6DGpMH5LNVtjWsk5RO0e
+	W+5qns+ipyoaW390LFHHxFsMqG0PsrpOQkYUEUQVqmVrp0eBd8pa4KDSIdSS4EpkNIfr+r
+	kVrQBojbrGBI27lVNZkRrZipqZf18cwBtjOFuUSMSB5HMd+SkT1OaxVtLGIu1p0yKxFchN
+	Ha3HZxIJ0tRzoNhqdRTldunAjVFnIBjc94F0ZVjUoqGh27IZEl3a0chQDuTcbw==
+From: Marek Lindner <marek.lindner@mailbox.org>
+To: Sven Eckelmann <sven@narfation.org>, b.a.t.m.a.n@lists.open-mesh.org
+Cc: b.a.t.m.a.n@lists.open-mesh.org, sw@simonwunderlich.de,
+ antonio@mandelbit.com,
+ Linus =?UTF-8?B?TMO8c3Npbmc=?= <linus.luessing@c0d3.blue>,
+ Andrey <norn@parahub.io>
+Subject: Re: [PATCH] batman-adv: bat_v: replace a router without metric for
+ the
+ interface
+Date: Tue, 22 Dec 2026 04:41:44 +0100
+Message-ID: <10827241.gtipl9YmvM@voltaire>
+In-Reply-To: <4f8ffd71-0cf5-be0e-5203-75b45f746b34@parahub.io>
+References: <26773f50-ca4e-b202-5ccf-26ddfcec187d@parahub.io>
+ <7495323.DvuYhMxLoT@sven-desktop>
+ <4f8ffd71-0cf5-be0e-5203-75b45f746b34@parahub.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Message-ID-Hash: P6FQKVERVZKU7LU5I7BG5JCWY33ZUCZL
-X-Message-ID-Hash: P6FQKVERVZKU7LU5I7BG5JCWY33ZUCZL
-X-MailFrom: sashal@kernel.org
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+X-MBO-RS-ID: 3c7b579dfb1ddec311a
+X-MBO-RS-META: trrrq3jho8r7jubpysi3f75oo6bag77f
+Message-ID-Hash: TDK5OOONM7CTVTDCJMD4PXXUQLGZHIN7
+X-Message-ID-Hash: TDK5OOONM7CTVTDCJMD4PXXUQLGZHIN7
+X-MailFrom: marek.lindner@mailbox.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
  header-match-b.a.t.m.a.n.lists.open-mesh.org-1;
@@ -117,376 +114,82 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/P6FQKVERVZKU7LU5I7BG5JCWY33ZUCZL/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/TDK5OOONM7CTVTDCJMD4PXXUQLGZHIN7/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
 List-Owner: <mailto:b.a.t.m.a.n-owner@lists.open-mesh.org>
 List-Post: <mailto:b.a.t.m.a.n@lists.open-mesh.org>
 List-Subscribe: <mailto:b.a.t.m.a.n-join@lists.open-mesh.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_NONE,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sven Eckelmann <sven@narfation.org>
-
-[ Upstream commit 77f653e6f7223634111366a1f5b6b0340770105e ]
-
-batadv_v_neigh_is_sob() implements the metric (throughput) similarity check
-as:
-
-  neigh2 (the reference) has a better throughput than 3/4 of the neigh1
-  (candidate) throughput
-
-But this results in a selection of bonding candidates in
-batadv_find_router() which have a really low throughput. But the goal must
-be to select candidates which have a good throughput.
-
-The neigh1/neigh2 operands must be swapped in the comparison to use the
-reference as such and select only neighbor+interface combinations with good
-throughput.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Sven Eckelmann <sven@narfation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-The bonding check in this tree is inverted. With B.A.T.M.A.N. V and
-bonding enabled, `batadv_find_router()` accepts next hops of arbitrarily
-low throughput. The patch swaps the comparison so a candidate must be
-above three quarters of the reference, which matches the callback
-contract and the B.A.T.M.A.N. IV implementation. It is a four-line logic
-fix and applies to the code in this checkout.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1.** Subject: `batman-adv: bat_v: fix bonding candidate
-selection`. Subsystem is batman-adv B.A.T.M.A.N. V. The verb is "fix".
-The claim is that neighbor bonding picks the wrong throughput
-candidates.
-
-**Step 1.2.** Tags in the candidate message:
-- `Reported-by: Sashiko <sashiko-bot@kernel.org>` (automated reviewer,
-  not a user or syzbot)
-- `Signed-off-by: Sven Eckelmann <sven@narfation.org>` (author; also a
-  batman-adv maintainer)
-
-No `Fixes:`, no `Cc: stable`, no `Tested-by`, no `Reviewed-by`. The
-absence of `Fixes:` and `Cc: stable` is expected for this review and is
-not a negative signal. The mailing-list copy also carries `Signed-off-
-by: Simon Wunderlich <sw@simonwunderlich.de>` (maintainer pull).
-
-**Step 1.3.** `batadv_v_neigh_is_sob()` treats the candidate (`neigh1`)
-as the reference and accepts `neigh2` when its throughput is above three
-quarters of the candidate. `batadv_find_router()` then keeps neighbors
-whose throughput is very low. The operands need to be swapped so only
-good neighbor and interface pairs are bonding candidates. No crash,
-oops, or version range is stated. The failure mode is wrong next-hop
-selection.
-
-**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
-commit body describes an inverted comparison and the user-visible
-result.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** One file, `net/batman-adv/bat_v.c`. The functional change
-is four lines in `batadv_v_neigh_is_sob()` plus a kernel-doc update.
-Scope is a single-function logic fix. The stat on the list is 5
-insertions and 5 deletions.
-
-**Step 2.2.** Before, the threshold is `ifinfo1->bat_v.throughput -
-throughput/4` (three quarters of the candidate) and the function returns
-true when `ifinfo2->bat_v.throughput > threshold`. After, the threshold
-is taken from `ifinfo2` (the reference) and the function returns true
-when `ifinfo1->bat_v.throughput > threshold`. The path is the bonding
-candidate check, not probe or error cleanup.
-
-**Step 2.3.** Logic/correctness. The callback contract in `types.h` says
-`is_similar_or_better` is true when neigh1 is similar or better than
-neigh2. `batadv_find_router()` calls it as `(cand_router,
-cand->if_outgoing, router, recv_if)`, so neigh1 is the candidate and
-neigh2 is the selected router. B.A.T.M.A.N. IV implements that order in
-`batadv_iv_ogm_neigh_is_sob()` (`diff >
--BATADV_TQ_SIMILARITY_THRESHOLD`). The V helper does the opposite: a
-candidate of throughput 10 against a router of 100 yields threshold 7
-and `100 > 7`, so the bad candidate is accepted. A candidate of 200
-against a router of 100 yields threshold 150 and `100 > 150`, so the
-better candidate is rejected. After the swap, the candidate must be
-strictly above three quarters of the reference.
-
-**Step 2.4.** The swap is obviously correct and matches the only caller
-and the IV callback. No locks, allocations, or API changes. The strict
-`>` is unchanged, so an exact three-quarter value still returns false.
-That mismatch with the words "at least" is pre-existing and is corrected
-only in a later comment patch. Regression risk is limited to nodes that
-already depend on the inverted selection.
-
-## Phase 3: Git history
-
-**Step 3.1.** `git blame` shows the comparison lines coming from
-`9786906022eba3` ("batman-adv: B.A.T.M.A.N. V - implement neighbor
-comparison API calls", Antonio Quartulli, author date 2016-01-16, commit
-date 2016-02-29). `git merge-base --is-ancestor 9786906022eba3 HEAD`
-succeeds. The same inverted arithmetic is in that commit's original
-`batadv_v_neigh_is_sob()`.
-
-**Step 3.2.** No `Fixes:` tag. The introducing commit is the one above
-and is in this tree. No intermediate commit changes the comparison. `git
-log --grep='neigh_is_sob' -- net/batman-adv/` only finds `a45e932a3c58e`
-(NULL-deref avoidance), which does not fix the operand order.
-
-**Step 3.3.** Recent history of `bat_v.c` is style, kernel-doc, and
-unrelated protocol work. This change is not patch `X/Y` in the commit
-subject. On the list it is patch 3 of a 15-patch net-next pull. Patch 4
-only changes "at least" to "more than" in the comment. Patch 5 renames
-variables. Neither is required for the comparison fix.
-
-**Step 3.4.** Sven Eckelmann is listed in `MAINTAINERS` for BATMAN
-ADVANCED and is a regular author of fixes in `net/batman-adv/`. Simon
-Wunderlich, also a maintainer, sent the pull.
-
-**Step 3.5.** The diff uses only fields and helpers already in this
-file. It does not depend on the other patches in the series. It can be
-applied alone.
-
-## Phase 4: Mailing list
-
-**Step 4.1.** `b4` is installed, but the commit is not in this tree, so
-`b4 dig -c <sha>` cannot be run. lore.kernel.org returned an Anubis
-challenge. The thread is on the netdev archive:
-
-- Cover: https://lists.openwall.net/netdev/2026/08/31/388
-  (`20260831135117.574836-1-sw@simonwunderlich.de`), "pull request for
-  net-next: batman-adv 2026-08-31", described as a cleanup pull
-- Patch: https://lists.openwall.net/netdev/2026/08/31/423 (patch 03/15)
-- Follow-up comment-only patch 04/15 and rename patch 05/15
-
-Simon included this patch in the pull. A review bot asked whether the
-new kernel-doc still says "at least" while the code uses `>`. Sven
-replied that this is out of scope and adjusted in a later patch (patch
-04, comment only). The same review asked for a `Fixes:` tag and a stable
-indication, noting that every kernel containing `9786906022eb` still
-accepts arbitrarily low-throughput bonding candidates. Sven replied that
-he is not allowed to add `Fixes:` lines on patches targeting net-next.
-That is a process constraint, not a rejection of the bug. No NAK.
-
-**Step 4.2.** Recipients were netdev, the batman-adv list, David Miller,
-Eric Dumazet, Jakub Kicinski, Paolo Abeni, Simon Horman, and Sven. The
-maintainer sent it.
-
-**Step 4.3.** `Reported-by` is Sashiko, an automated review bot. No
-syzkaller report, no bugzilla, no human user report. The open-mesh
-changelog for 2026.4 lists this under "bugs squashed" as "bat_v: fix
-bonding candidate selection".
-
-**Step 4.4.** The functional fix is self-contained. Patches 04 and 05
-are documentation and renaming. The rest of the 15-patch series is DAT,
-alignment, and translation-table work and does not touch this
-comparison.
-
-**Step 4.5.** No stable-list thread was found. The only stable
-discussion is the netdev review above. lore search itself was blocked.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** The only modified function is `batadv_v_neigh_is_sob()`.
-It is installed as `batadv_batman_v.neigh.is_similar_or_better`.
-
-**Step 5.2.** The only call of `is_similar_or_better` is
-`batadv_find_router()` in `net/batman-adv/routing.c`. That runs only
-when `recv_if == BATADV_IF_DEFAULT` (NULL) and `bat_priv->bonding` is
-set. Callers that pass NULL, and therefore can bond, include locally
-originated unicast in `batadv_send_skb_unicast()` (`send.c`), ICMP echo
-replies, the throughput meter, and TVLV. Forwarded unicast passes the
-receive interface, so bonding is skipped. `BATADV_IF_DEFAULT` is NULL
-and is a real ifinfo key, not an error. Throughput for that key is the
-`u32` path metric written from OGMv2.
-
-**Step 5.3.** The helper gets two `batadv_neigh_ifinfo` objects,
-compares `bat_v.throughput`, and puts both references. No allocation and
-no locks of its own.
-
-**Step 5.4.** Reachable from the mesh transmit path when a user sets the
-routing algorithm to `BATMAN_V` and enables bonding. The default
-algorithm is `BATMAN_IV` (`bat_algo.c`) and bonding is initialized to 0
-(`mesh-interface.c`). `CONFIG_BATMAN_ADV_BATMAN_V` defaults to y but is
-described in Kconfig as experimental and not compatible with IV. An
-unprivileged process cannot enable this by itself. It requires the
-ability to configure the mesh interface.
-
-**Step 5.5.** The IV callback already uses candidate-versus-reference
-order. No other V site has this inverted threshold.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `net/batman-adv/bat_v.c` still has the
-old comparison:
-
-```543:546:net/batman-adv/bat_v.c
-        threshold = ifinfo1->bat_v.throughput / 4;
-        threshold = ifinfo1->bat_v.throughput - threshold;
-
-        ret = ifinfo2->bat_v.throughput > threshold;
-```
-
-The bug has been in this lineage since the 2016 introduction of the V
-neighbor API.
-
-**Step 6.2.** The pre-image text matches this file, including the
-kernel-doc sentence being replaced. Expected to apply cleanly. Line
-numbers differ slightly from the patch context, but the function body
-matches.
-
-**Step 6.3.** `git log --grep` on `net/batman-adv/` shows no earlier fix
-of this comparison.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Networking, batman-adv mesh routing. Criticality is
-important for mesh users and peripheral for everyone else. It is not in
-`drivers/staging`.
-
-**Step 7.2.** The subsystem is actively maintained. The file's recent
-commits are mostly maintenance, while the broken comparison has been
-stable since 2016.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Config-specific: `CONFIG_BATMAN_ADV` plus `BATMAN_V`
-selected as the routing algorithm, plus bonding enabled, plus more than
-one candidate neighbor. Defaults do not hit it.
-
-**Step 8.2.** Trigger is ordinary locally originated traffic once those
-settings are on. It is not a rare race. It is not reachable by an
-unprivileged user who cannot configure the mesh.
-
-**Step 8.3.** Failure mode is wrong next hop. A share of that node's own
-traffic is sent over neighbors that can be far below the selected
-router, including very low throughput. That is severe throughput loss
-and practical packet loss on those flows. It is not an oops, deadlock,
-memory corruption, or privilege boundary. Severity is high for users of
-the feature and none for the default configuration.
-
-**Step 8.4.** Benefit is restoring the bonding rule that already exists
-for B.A.T.M.A.N. IV: only similar or better links are used. Risk is very
-low: four arithmetic lines, no new state, no effect when bonding is off.
-The behavior change is the fix.
-
-## Phase 9: Synthesis
-
-**For:** The comparison is inverted relative to its only caller, the
-ops-table comment, and the IV implementation. It has been wrong since
-the feature was added and is still wrong in v7.3.6. When bonding is on,
-candidates with arbitrarily low throughput are accepted and much better
-ones can be rejected. The fix is tiny, obviously correct, maintainer-
-authored, and carried in the maintainer's pull. It needs no other patch.
-The project changelog lists it as a bug fix. The missing `Fixes:` tag is
-because the series was sent to net-next, which the author said does not
-allow that tag.
-
-**Against:** Bonding defaults off, the default algorithm is still IV,
-and Kconfig calls V experimental. The report is from a review bot, not a
-user, and the bug sat unnoticed since 2016. The cover letter calls the
-batch a cleanup pull. It does not fix a crash, hang, or memory-safety
-bug.
-
-**Unresolved:** lore.kernel.org could not be fetched directly (Anubis).
-No separate stable-list discussion was found. No human reproduction
-report was found. The openwall copy of the patch and Sven's reply were
-fetched.
-
-**Stable rules:**
-1. Obviously correct and tested? PASS. The arithmetic matches the caller
-   and the IV callback. No separate `Tested-by`. The maintainer
-   submitted it.
-2. Fixes a real bug that affects users? PASS. Bonding on V selects bad
-   next hops for locally originated traffic.
-3. Important? PASS as an "oh, that's not good" misroute of user traffic
-   onto arbitrarily poor links. It is not an oops or a security bug.
-4. Small and contained? PASS. One function, about ten lines with
-   context.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The buggy code is present and the pre-
-   image matches.
-
-**Exception category:** None. This is a normal bug fix.
-
-The users who turn bonding on are the ones this path exists for, and for
-them the feature currently does the opposite of what it is specified to
-do. The patch does not change any other configuration.
-
-Verification:
-- [Phase 1] Parsed the candidate message: fix subject, `Reported-by:
-  Sashiko`, `Signed-off-by: Sven Eckelmann`. No `Fixes:` or `Cc:
-  stable`.
-- [Phase 2] Diff is four comparison lines plus kernel-doc in
-  `batadv_v_neigh_is_sob()`. Confirmed against the local function body.
-- [Phase 2] Caller in `routing.c` passes `(cand_router,
-  cand->if_outgoing, router, recv_if)`. `types.h` defines neigh1 as the
-  one that should be similar or better. IV uses that order
-  (`bat_iv_ogm.c`).
-- [Phase 3] `git blame`: comparison from `9786906022eba3` (2016). `git
-  merge-base --is-ancestor` confirms it is in HEAD. `git show` of that
-  commit shows the same inverted threshold.
-- [Phase 3] `git log --grep` on `net/batman-adv/` found no prior operand
-  fix. Author is a listed batman-adv maintainer.
-- [Phase 4] Openwall patch 03/15 matches this diff. Patch 04 is comment-
-  only. Sven declined `Fixes:` because the target was net-next, and did
-  not dispute the bug. lore fetch blocked by Anubis. `b4 dig` not run
-  because the commit is not in this tree.
-- [Phase 5] `is_similar_or_better` is only called from
-  `batadv_find_router()`, and only when `bonding` is set and `recv_if`
-  is NULL. Bonding default is 0. Default algorithm string is
-  `BATMAN_IV`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Lines 543–546 of
-  `net/batman-adv/bat_v.c` still contain the buggy comparison. No
-  conflicting fix in this file's history.
-- [Phase 8] Failure mode is selection of arbitrarily low-throughput
-  bonding candidates for locally originated mesh traffic. Not a crash.
-- UNVERIFIED: No human bug report or runtime test log was found. No
-  stable-list thread was retrieved.
-
-**YES**
-
- net/batman-adv/bat_v.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/net/batman-adv/bat_v.c b/net/batman-adv/bat_v.c
-index 0c27447cf6889..2d3045733db1d 100644
---- a/net/batman-adv/bat_v.c
-+++ b/net/batman-adv/bat_v.c
-@@ -519,8 +519,8 @@ static int batadv_v_neigh_cmp(struct batadv_neigh_node *neigh1,
-  * @neigh2: second neighbour to compare
-  * @if_outgoing2: outgoing interface to use for @neigh2
-  *
-- * Return: true if the throughput of @neigh2 is at least 3/4 of the
-- *  @neigh1 throughput
-+ * Return: true if the throughput of @neigh1 is at least 3/4 of the
-+ *  @neigh2 throughput
-  */
- static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
- 				  struct batadv_hard_iface *if_outgoing1,
-@@ -540,10 +540,10 @@ static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
- 	if (!ifinfo2)
- 		goto err_ifinfo2;
- 
--	threshold = ifinfo1->bat_v.throughput / 4;
--	threshold = ifinfo1->bat_v.throughput - threshold;
-+	threshold = ifinfo2->bat_v.throughput / 4;
-+	threshold = ifinfo2->bat_v.throughput - threshold;
- 
--	ret = ifinfo2->bat_v.throughput > threshold;
-+	ret = ifinfo1->bat_v.throughput > threshold;
- 
- 	batadv_neigh_ifinfo_put(ifinfo2);
- err_ifinfo2:
--- 
-2.53.0
+On Monday, 21 December 2026 16:55:22 CET Andrey wrote:
+> Thank you both. Marek, understood about the descriptions, and sorry for
+> the time it took you. I will write it the way you suggested.
+
+All good! We all started with a first patch at some point. :-)
+
+
+> In my tests this resolves the issue. The AI assistant wrote the change
+> in the form above and ran the tests. I cannot judge the code, only the
+> results.
+
+Feel free to send the patch to the list for review. Linus can weigh in at any 
+point, no need to wait.
+
+My suggestion for the patch wording (feel free to extend / modify):
+
+batman-adv: keep state consistent when suppressing protocol broadcasts
+
+The protocol broadcast suppression is intended to reduce unnecessary packets 
+transmitted over wired and wireless networks. 
+
+The current handling of broadcast suppression prevents protocol messages from 
+being processed, leading to inconsistent internal states and divergent views 
+of the network topology.
+
+This patch ensures that protocol messages are always processed before applying 
+broadcast suppression. 
+
+
+> - The four-node test from v1: 3 of 3 runs fine. C keeps hearing A and
+>   the ping works. The unmodified module fails.
+> - Three rounds of removing and re-adding B's interface towards D, with a
+>   ping between every pair of nodes: all pass. With the unmodified module
+>   4 of 12 fail after each removal.
+> - My own case, a tunnel over the house cable as an extra batman port
+>   between two nodes of a four-node mesh, 3 of 3 runs each. When the
+>   tunnel port is removed, a ping across the mesh keeps working. With the
+>   unmodified module it fails. When a node's two radio ports are removed
+>   and added again, the route returns to the tunnel within 10 s. With the
+>   unmodified module it stays on the radio.
+
+Thanks for testing & confirming the fix!
+
+
+> One difference in B's log: with the change, C no longer sends A's OGMs
+> back to B. Before, B received such a copy every second.
+
+The broadcast suppression understands A's OGMs have arrived at C via B and 
+therefore these OGMs do not need to be re-broadcasted towards B. 
+
+In short: That is what we would expect when everything works as intended.
+
+
+> Unless you would rather write it yourselves, I will send this as v2 once
+> Linus has had a chance to answer, in the form Marek suggested.
+
+Minor nitpick: I'd restart at "v1" because the code change is rather different 
+and so is the subject. 
+
+Cheers,
+Marek
+
+
+
 
