@@ -2,29 +2,29 @@ Received: from diktynna.open-mesh.org (diktynna.open-mesh.org [136.243.236.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7879606A31A
-	for <batman@archiver.kernel.org>; Sat, 26 Dec 2026 17:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9452F606A31A
+	for <batman@archiver.kernel.org>; Sat, 26 Dec 2026 17:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=parahub.io header.i=@parahub.io header.a=rsa-sha256 header.s=dkim header.b=TLSL80FP
+	dkim=pass (2048-bit key) header.d=parahub.io header.i=@parahub.io header.a=rsa-sha256 header.s=dkim header.b=D1UEVEBi
 Received: from diktynna.open-mesh.org (localhost [IPv6:::1])
-	by diktynna.open-mesh.org (Postfix) with ESMTP id 7FC4181218
-	for <batman@archiver.kernel.org>; Sat, 26 Dec 2026 18:07:55 +0100 (CET)
+	by diktynna.open-mesh.org (Postfix) with ESMTP id 3B028844E8
+	for <batman@archiver.kernel.org>; Sat, 26 Dec 2026 18:08:25 +0100 (CET)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=open-mesh.org; s=20121;
- t=1798304875;
- b=ddXWGQzFN9Q2b+Dvd9UF9jkjKwlLbDyP0Z+CSbdteuajG3LaQPotsCsCps0mYaFm04a+t
- lIVgutN4V6/OuOIDr5pm6MX3HV6kcvgWfV0Vifn7oAKotpe1QcW1BQtIg+fvCtZazPfcVuD
- E+OyTiJhM23VdMYiix45ABEGg0xdh0Y=
+ t=1798304905;
+ b=NBhFIUEbw1JDiHDz/OLGGo2MqeFbUKtH33FehA9UJdzMb25+SfwUu1vHpEXcXXNye1An0
+ 2hB3f0Wx95VsJgLcUXXhPSRolsit4SWAu3Q+dxMUEU5s+d5qyNo6GbGeOgcbJiR9bQNymQ+
+ AMC2v9rVCnhaIQMnzGJ2uPkO41dDUSo=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=open-mesh.org; s=20121; t=1798304875; h=from : sender : reply-to :
+ d=open-mesh.org; s=20121; t=1798304905; h=from : sender : reply-to :
  subject : date : message-id : to : cc : mime-version : content-type :
  content-transfer-encoding : content-id : content-description :
  resent-date : resent-from : resent-sender : resent-to : resent-cc :
  resent-message-id : in-reply-to : references : list-id : list-help :
  list-unsubscribe : list-subscribe : list-post : list-owner :
- list-archive; bh=d1215mIDKNGgpCIT43vY9jmJqaIPO4Mb2Hk6t46d1no=;
- b=uLEoGC2d1K1FmxA9pNS1ofzwAKpbJzSgTYJt8jfSa7FZo2OHkcMJ8YRGeX1V7s6HRBD2/
- R7EyEOKMw9ZrQzAcedyl36UJ25ceuui1JVKr9AUBxdcW/C1LkkTNHRokTRBqrl1wlZHRIz9
- qXQ+GUg1emk+9Hbwf9pUsLy5DLU00K8=
+ list-archive; bh=g2DewFPOX8vpNl1dL7AiyMNzoTz3/Xx7ELi3KSEiYTg=;
+ b=akfdda4ZSOm9jWXuSlY7dd2cxm8nDrqAyq2LcM6A1/fAIsPoVFWJ65mHHu6rXkDzPyQRU
+ Au+g/RyiNacYKycFEbYyvsxJ38tYY8Mv4lS8th/wNmAhBFPoWkAX4Wo9rWHYVoSkxCkY3Bn
+ fl0y6i+XVf1UWoY/Wp3CpPMzjPyRP5E=
 ARC-Authentication-Results: i=2; open-mesh.org;
  dkim=pass header.d=parahub.io;
  arc=pass;
@@ -33,55 +33,55 @@ Authentication-Results: open-mesh.org; dkim=pass header.d=parahub.io;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=parahub.io policy.dmarc=none
 Received: from mail.parahub.io (parahub.io [144.76.137.108])
-	by diktynna.open-mesh.org (Postfix) with ESMTPS id 923AB80CDB
-	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 26 Dec 2026 18:07:22 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1798304852;
-	b=IaBzh+s2gMq7rU+EcPMkXKGeMRrLDziEthAPwIKz/W3nQzTxW5t8uXLKIfMxuMkskNa3Tk
-	t6vZU49joxK0KBCf9MVGby2w4qZK8ZIPKyzYijIpUCTJtZ2uThUP0X0HUe/0LxzhnC8Rbl
-	Q36taR5zkjVOcxd5auvbuNCnrAIneXk=
+	by diktynna.open-mesh.org (Postfix) with ESMTPS id A87DD84365
+	for <b.a.t.m.a.n@lists.open-mesh.org>; Sat, 26 Dec 2026 18:07:35 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; d=open-mesh.org; s=20121; cv=none; t=1798304866;
+	b=0WFNgD51iyJSHUEOIINM643WZN8ahe5/V5cOr7OFuA4hTZAiqZ2eFE0cLzv3xgJt6BHcLW
+	sTU8KrQYgiGsINqRPSRGFIvMpHF4gx4XHOihofkMeyNnDFcv0Xk69ETZSLIGE16WONfm2i
+	5n5zksug3IYdZHhIureBFrvpSyE/QNA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=open-mesh.org;
-	s=20121; t=1798304852;
+	s=20121; t=1798304866;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
-	bh=d1215mIDKNGgpCIT43vY9jmJqaIPO4Mb2Hk6t46d1no=;
-	b=vCTiOofsRo8xMIMHLnmi8D8bnlPyrfOXS7iu9MwfwnRn+JlUPkAmbrJVxK8mSpBxVydP/F
-	0aVe1w/jVbnUM2k9nTTUe0DJks0a5I8J90Mg5k/GStCP79WBvspvQ/eKvLLzbXSQBPwq7g
-	ot98HUORzkjrTvw2+r3CrKC/+BgWcV4=
+	bh=g2DewFPOX8vpNl1dL7AiyMNzoTz3/Xx7ELi3KSEiYTg=;
+	b=392L1N29VKL0oWptnXJ1+sjdx0jscipQ9wkf0Mf0zSfbxtNG/fwZ6kdlSthzjmXJlRoeKM
+	uDp5zcMb2Gvf0A4LXAKTSk4eLKxYSVkywMXbWQZCiK0KEaYHfmWoYAIrQUVX0TW25sU/GF
+	wjnxhMB2jgQW1aedlC9tyGgUYhrUAns=
 ARC-Authentication-Results: i=1;
 	diktynna.open-mesh.org;
-	dkim=pass header.d=parahub.io header.s=dkim header.b=TLSL80FP;
+	dkim=pass header.d=parahub.io header.s=dkim header.b=D1UEVEBi;
 	spf=pass (diktynna.open-mesh.org: domain of norn@parahub.io designates
  144.76.137.108 as permitted sender) smtp.mailfrom=norn@parahub.io;
 	dmarc=pass (policy=none) header.from=parahub.io
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPA id B1AE574C864;
-	Sat, 26 Dec 2026 17:07:21 +0000 (WET)
+ with ESMTPA id 405A274C5A0;
+	Sat, 26 Dec 2026 17:07:35 +0000 (WET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parahub.io; s=dkim;
-	t=1798304842; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=d1215mIDKNGgpCIT43vY9jmJqaIPO4Mb2Hk6t46d1no=;
-	b=TLSL80FPlJEUCzQeGfdWNQurMQJAh0lPHOKdHiEEltD9h8D5NEFuHOP1NdKFxT7mH4VcH2
-	AFrUtfCmp4aiQ2ZqtoucECyWYYNHoQQnOYWSRKbyEbD6qycHdZcvRHv10nQvDE2gP7TK9u
-	bZRXvqJY8AiQsOLA87zzvjMe+Z+TVRWSnxzwViUzO/CaWmGJ3NSMfRAnpKb07HMLuVBWdi
-	XqkKjGuGhg/YkLNuIP+O6ZIg6dkFHKGuU2fTOGd+9Ax8fBw0qZB/yJMPdNa/G6YYJIeQt+
-	gqbCTSH3gsh7RKJlX+beky4mnI2GYx+N+tbS+H0wuQWB9MshdYOSi4JpWsLsDg==
+	t=1798304855; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=g2DewFPOX8vpNl1dL7AiyMNzoTz3/Xx7ELi3KSEiYTg=;
+	b=D1UEVEBirMXPpHUP3KCgY4cISy+JftM83Oah25/UqNVf5Sv/wsAezJVHGuGsr8eXPiG/Ph
+	u6mvIwcZLS05KB0u16kB+3/SRguFpwN3TNx6XkZDvrfcTdQYbcEUbTDGsIwXIC2fT2nWNb
+	7W9bOybWmgADE8KwQ2Efz5BK223pFb9m5bWQYxcmCctjYa/ZhwE/kqQmeXODYhFEzldebz
+	kjMWy5nLxLSnQjwx9PDZTlkcoYoKowdPgaKpPD0z3gJSRduqCeLFu6hD3/Wro8iDsXpfBu
+	K8VXCQhgBRQHVVmw92UXg+O83I6Lx2oFj5CvFp//TsG3CR3eXaoapHe5MI6mVA==
 From: "Andrey" <norn@parahub.io>
 Content-Type: text/plain; charset="utf-8"
-Date: Sat, 26 Dec 2026 17:07:21 +0000
+Date: Sat, 26 Dec 2026 17:07:35 +0000
 Cc: marek.lindner@mailbox.org, sw@simonwunderlich.de, antonio@mandelbit.com,
  sven@narfation.org, linus.luessing@c0d3.blue
 To: b.a.t.m.a.n@lists.open-mesh.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <ec3fe730-6524-6404-570a-4690eaa43f18@parahub.io>
+Message-ID: <7e28b4e9-0b88-1e0e-4593-72abaff41a8d@parahub.io>
 Subject: [RFC PATCH batadv] =?utf-8?q?batman-adv=3A?==?utf-8?q?_bat=5Fv=3A?=
- skip
- the route update for suppressed OGMs
+ drop
+ the metric for suppressed OGMs
 User-Agent: SOGoMail 5.12.14
 Content-Transfer-Encoding: quoted-printable
 X-Last-TLS-Session-Version: None
-Message-ID-Hash: 3UIIDX6RPOTEESLDITHSTADBLKKIWDTF
-X-Message-ID-Hash: 3UIIDX6RPOTEESLDITHSTADBLKKIWDTF
+Message-ID-Hash: 2OJ35S7ST3KOVQSXTFLMIRWOXCHIU5MX
+X-Message-ID-Hash: 2OJ35S7ST3KOVQSXTFLMIRWOXCHIU5MX
 X-MailFrom: norn@parahub.io
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-b.a.t.m.a.n.lists.open-mesh.org-0;
@@ -95,7 +95,7 @@ Precedence: list
 List-Id: The list for a Better Approach To Mobile Ad-hoc Networking
  <b.a.t.m.a.n.lists.open-mesh.org>
 Archived-At: 
- <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/3UIIDX6RPOTEESLDITHSTADBLKKIWDTF/>
+ <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/message/2OJ35S7ST3KOVQSXTFLMIRWOXCHIU5MX/>
 List-Archive: 
  <https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/>
 List-Help: <mailto:b.a.t.m.a.n-request@lists.open-mesh.org?subject=help>
@@ -129,15 +129,12 @@ O to U. U sends them back to A until the TTL expires. This lasts about =
 seconds.
 
 Move the suppression check back before the processing. For a suppressed
-OGM, only update the metric, not the route. A neighbor which already is=
- the
-router stays the router.
+OGM, remove the metric which its sender still has for the interface. A
+router without metric is replaced by the next neighbor which has one.
 
-This does not cover all cases. batadv=5Fpurge=5Forig=5Fnode() can still=
- select
-the neighbor. And with more than one neighbor on an interface, nothing =
-is
-suppressed and the loop stays.
+This does not cover all cases. With more than one neighbor on an interf=
+ace,
+nothing is suppressed and the loop stays.
 
 Sashiko reported the loop for the patch named above. It was reproduced =
 in
@@ -148,11 +145,11 @@ Closes: https://sashiko.dev/#/patchset/3a140f8f-2549-ac0c-77ac-5152fa42=
 efc9%40parahub.io?part=3D1
 Signed-off-by: Andrey Perliev <norn@parahub.io>
 ---
-RFC, not meant to be applied as it is. This is the first of two ideas f=
-or
-the loop, as Marek asked. The second one is "batman-adv: bat=5Fv: drop =
-the
-metric for suppressed OGMs".
+RFC, not meant to be applied as it is. This is the second of two ideas =
+for
+the loop, as Marek asked. The first one is "batman-adv: bat=5Fv: skip t=
+he
+route update for suppressed OGMs".
 A third idea covers more cases: "batman-adv: wait for a newer OGM when =
 the
 router was purged".
@@ -166,9 +163,9 @@ works (6 of 6 tests).
 Longest outage between A and O, and number of rings that loop:
 
                                       with that patch  and this one
-  nothing happened before             10 s,  0 of 8    0.4 s, 0 of 8
-  link A - O was slower before         5 s,  8 of 8    0.7 s, 0 of 8
-  U and B lost an interface before     5 s,  5 of 11     5 s, 6 of 8
+  nothing happened before             10 s,  0 of 8    0.2 s, 0 of 8
+  link A - O was slower before         5 s,  8 of 8    0.5 s, 0 of 8
+  U and B lost an interface before     5 s,  5 of 11     1 s, 0 of 8
   two neighbors on every interface     6 s,  8 of 8      6 s, 8 of 8
 
 With bonding, packets use both of two equal ways again, as before that
@@ -180,15 +177,94 @@ The AI assistant (Claude) wrote the change and ran the tests. I can jud=
 ge
 the results, but not the code.
 
- net/batman-adv/bat=5Fv=5Fogm.c | 29 +++++++++++++++++------------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ net/batman-adv/bat=5Fv=5Fogm.c | 75 ++++++++++++++++++++++++++--------=
+----
+ 1 file changed, 52 insertions(+), 23 deletions(-)
 
 diff --git a/net/batman-adv/bat=5Fv=5Fogm.c b/net/batman-adv/bat=5Fv=5F=
 ogm.c
-index af11cc09..2a741780 100644
+index af11cc09..3df7b7d4 100644
 --- a/net/batman-adv/bat=5Fv=5Fogm.c
 +++ b/net/batman-adv/bat=5Fv=5Fogm.c
-@@ -951,16 +951,6 @@ static void batadv=5Fv=5Fogm=5Fprocess(const struc=
+@@ -756,19 +756,24 @@ static bool batadv=5Fv=5Fogm=5Froute=5Fupdate(str=
+uct batadv=5Fpriv *bat=5Fpriv,
+ 		router=5Fifinfo =3D batadv=5Fneigh=5Fifinfo=5Fget(router, if=5Foutgo=
+ing);
+ 		neigh=5Fifinfo =3D batadv=5Fneigh=5Fifinfo=5Fget(neigh=5Fnode, if=5F=
+outgoing);
+=20
+-		/* if these are not allocated, something is wrong. */
+-		if (!router=5Fifinfo || !neigh=5Fifinfo)
++		/* if this is not allocated, something is wrong. */
++		if (!neigh=5Fifinfo)
+ 			goto out;
+=20
+-		neigh=5Flast=5Fseqno =3D neigh=5Fifinfo->bat=5Fv.last=5Fseqno;
+-		router=5Flast=5Fseqno =3D router=5Fifinfo->bat=5Fv.last=5Fseqno;
+-		neigh=5Fseq=5Fdiff =3D neigh=5Flast=5Fseqno - router=5Flast=5Fseqno;
+-		router=5Fthroughput =3D router=5Fifinfo->bat=5Fv.throughput;
+-		neigh=5Fthroughput =3D neigh=5Fifinfo->bat=5Fv.throughput;
+-
+-		if (neigh=5Fseq=5Fdiff < BATADV=5FOGM=5FMAX=5FORIGDIFF &&
+-		    router=5Fthroughput >=3D neigh=5Fthroughput)
+-			goto out;
++		/* Suppressed OGMs leave no metric. A router without one is
++		 * replaced by any neighbor which has one.
++		 */
++		if (router=5Fifinfo) {
++			neigh=5Flast=5Fseqno =3D neigh=5Fifinfo->bat=5Fv.last=5Fseqno;
++			router=5Flast=5Fseqno =3D router=5Fifinfo->bat=5Fv.last=5Fseqno;
++			neigh=5Fseq=5Fdiff =3D neigh=5Flast=5Fseqno - router=5Flast=5Fseqno=
+;
++			router=5Fthroughput =3D router=5Fifinfo->bat=5Fv.throughput;
++			neigh=5Fthroughput =3D neigh=5Fifinfo->bat=5Fv.throughput;
++
++			if (neigh=5Fseq=5Fdiff < BATADV=5FOGM=5FMAX=5FORIGDIFF &&
++			    router=5Fthroughput >=3D neigh=5Fthroughput)
++				goto out;
++		}
+ 	}
+=20
+ 	batadv=5Fupdate=5Froute(bat=5Fpriv, orig=5Fnode, if=5Foutgoing, neigh=
+=5Fnode);
+@@ -861,6 +866,31 @@ batadv=5Fv=5Fogm=5Faggr=5Fpacket(int buff=5Fpos, i=
+nt packet=5Flen,
+ 	return next=5Fbuff=5Fpos <=3D packet=5Flen;
+ }
+=20
++/**
++ * batadv=5Fv=5Fogm=5Fmetric=5Fremove() - remove the metric of a neigh=
+bour
++ * @neigh=5Fnode: the neigh=5Fnode through which the OGM has been rece=
+ived
++ * @if=5Foutgoing: the interface for which the metric should be remove=
+d
++ *
++ * The metric would not be updated anymore, but still look valid.
++ */
++static void batadv=5Fv=5Fogm=5Fmetric=5Fremove(struct batadv=5Fneigh=5F=
+node *neigh=5Fnode,
++				       struct batadv=5Fhard=5Fiface *if=5Foutgoing)
++{
++	struct batadv=5Fneigh=5Fifinfo *neigh=5Fifinfo;
++	struct hlist=5Fnode *node=5Ftmp;
++
++	spin=5Flock=5Fbh(&neigh=5Fnode->ifinfo=5Flock);
++	hlist=5Ffor=5Feach=5Fentry=5Fsafe(neigh=5Fifinfo, node=5Ftmp,
++				  &neigh=5Fnode->ifinfo=5Flist, list) {
++		if (neigh=5Fifinfo->if=5Foutgoing !=3D if=5Foutgoing)
++			continue;
++
++		hlist=5Fdel=5Frcu(&neigh=5Fifinfo->list);
++		batadv=5Fneigh=5Fifinfo=5Fput(neigh=5Fifinfo);
++	}
++	spin=5Funlock=5Fbh(&neigh=5Fnode->ifinfo=5Flock);
++}
++
+ /**
+  * batadv=5Fv=5Fogm=5Fprocess() - process an incoming batman v OGM
+  * @skb: the skb containing the OGM
+@@ -951,16 +981,6 @@ static void batadv=5Fv=5Fogm=5Fprocess(const struc=
 t sk=5Fbuff *skb, int ogm=5Foffset,
  		if (!kref=5Fget=5Funless=5Fzero(&hard=5Fiface->refcount))
  			continue;
@@ -207,18 +283,12 @@ hdr,
  		ret =3D batadv=5Fhardif=5Fno=5Fbroadcast(hard=5Fiface,
  						 ogm=5Fpacket->orig,
  						 hardif=5Fneigh->orig);
-@@ -986,12 +976,27 @@ static void batadv=5Fv=5Fogm=5Fprocess(const stru=
-ct sk=5Fbuff *skb, int ogm=5Foffset,
+@@ -986,12 +1006,21 @@ static void batadv=5Fv=5Fogm=5Fprocess(const str=
+uct sk=5Fbuff *skb, int ogm=5Foffset,
  				   ogm=5Fpacket->orig, hard=5Fiface->net=5Fdev->name,
  				   type);
 =20
-+			/* Only keep the metric up to date. The only neighbor
-+			 * on this interface must not become the router for
-+			 * its own packets.
-+			 */
-+			batadv=5Fv=5Fogm=5Fmetric=5Fupdate(bat=5Fpriv, ogm=5Fpacket,
-+						   orig=5Fnode, neigh=5Fnode,
-+						   if=5Fincoming, hard=5Fiface);
++			batadv=5Fv=5Fogm=5Fmetric=5Fremove(neigh=5Fnode, hard=5Fiface);
 +
  			batadv=5Fhardif=5Fput(hard=5Fiface);
  			continue;
